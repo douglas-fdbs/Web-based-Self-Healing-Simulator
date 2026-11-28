@@ -139,8 +139,11 @@ Lista atualizada em 28/11/2026. Os itens do TCC que não foram implementados e o
 
 | Item do TCC | Motivo |
 |---|---|
-| Proteções diferencial (87) e de linha da SE AQZ, e as funções 51NS, 46 e de condutor partido citadas nos ajustes de campo | não constam da Tab. 4.13 nem dos ensaios do Cap. 5 |
-| Coordenação de sequência (79SEQ), rearme após bloqueio (79RSLD) e supervisão de fechamento (79CLS) | não foram usados nos ensaios; o bloqueio só termina por comando ou pelo SRA |
+| Proteções diferencial (R3), de sobrecorrente do lado de 69 kV (R4) e de saída de linha (R5) da SE AQZ (Fig. 4.4), e as funções 51NS, 46 e de condutor partido citadas nos ajustes de campo | não constam da Tab. 4.13 nem dos ensaios do Cap. 5 |
+| Cálculo dos ajustes a partir dos critérios (Tabs. 4.9 a 4.12, feito no TCC em planilha Excel) | o simulador usa os ajustes prontos da Tab. 4.13 e só verifica os critérios (VALIDACAO, seções 5 e 6.2); não há uma ferramenta que gere os ajustes |
+| Lógicas internas do SEL-751 descritas nas seções 3.3.3 e 3.3.4: tempo mínimo de trip (TDURD), falha de fechamento (CFD), supervisão de religamento (79CLS e 79CLSD), coordenação de sequência (79SEQ) e rearme após bloqueio (79RSLD) | não foram usadas nos ensaios; trip e fechamento são instantâneos e o bloqueio só termina por comando ou pelo SRA |
+| Configuração de engenharia do Cap. 5 (arquivos SCL/CID, mapeamento de virtual bits no AcSELerator e da mala) | o simulador usa diretamente os datasets da Tab. 5.1, sem gerar arquivos de configuração |
+| Transformadores de instrumento além do dimensionamento (saturação de TC, seção 2.6) | o TCC só dimensiona os TCs (Tab. 4.8), o que o simulador reproduz |
 | Rede Ethernet redundante da arquitetura proposta | a perda de mensagens GOOSE é simulada como total ou nula, sem switches, VLAN ou prioridade |
 | Capacidade dos transformadores na recomposição | o TCC usa só a ampacidade dos cabos e faltam dados das SEs ESB e AGF |
 | Primeira topologia (Fig. 4.1, Nobre, 2013) | implementada nas versões iniciais e removida a pedido da equipe |
