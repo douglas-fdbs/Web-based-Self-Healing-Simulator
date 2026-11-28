@@ -377,3 +377,14 @@ A ET 2078 deixa as distâncias entre os berços a cargo do fabricante (nota 2 da
 - `README.md`: árvore da estrutura do repositório no formato da Equipe 2, referência às normas da Enel e nota de que `fontes/` e `assets/img/` não estão sob a licença MIT.
 
 A pasta `docs/` manteve o nome (a Equipe 2 usa `documentacao/`) para não quebrar os links já publicados.
+
+### 19.1 Pranchas técnicas no estilo da Equipe 2
+
+**Pedido:** deixar as figuras das estruturas mais vivas, como a prancha do simulador da Equipe 2 (folha com moldura, cores, cotas definidas e legenda), chegando o mais perto possível dela.
+
+As figuras em preto e branco do TCC deram lugar a pranchas em SVG no mesmo estilo: folha branca com moldura dupla, cotas com setas e rótulo em caixa, fases A, B e C em vermelho, azul e verde, isoladores de pino em porcelana marrom, poste e cruzeta de concreto, linha de terra hachurada e selo com o nome da estrutura e a DMG. Na rede compacta: poste lateral, braço tipo C de aço, mensageiro (M), espaçador de polímero marrom com centro vazado e aletas, e cabos com cobertura. Abaixo de cada prancha há uma legenda. A figura original do TCC continua no painel, recolhida em "Figura original do TCC", e aparece aberta no tutorial.
+
+Duas diferenças em relação à prancha da Equipe 2, porque ela diverge do TCC:
+
+- Na N1 da Equipe 2 o poste fica a cerca de 1,0 m da fase A e 0,2 m da fase B, com a cruzeta deslocada. O TCC dá 900 mm e 300 mm; aqui o poste fica nessas posições e a cruzeta é centrada nele, com as fases externas simétricas (900 mm para cada lado).
+- No espaçador, a figura do TCC é esquemática: as cotas de 130 mm e 400 mm até o mensageiro não fecham com 305 mm entre A e B e 285 mm até C (dariam cerca de 310 mm de A até C, e 200 mm em vez de 260 mm do mensageiro até B). A prancha posiciona as fases por Dab, Dac e Dbc, que são os valores que entram na DMG, e não mostra as cotas até o mensageiro.

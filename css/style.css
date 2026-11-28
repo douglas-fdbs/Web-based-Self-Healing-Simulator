@@ -567,6 +567,23 @@ h1, h2, h3 { letter-spacing: -.01em; }
 .struct-et2078 .struct-box img { max-width: 440px; }
 .struct-fig figcaption { line-height: 1.4; }
 
+/* pranchas técnicas das estruturas (folha branca nos dois temas) */
+.cad-fig { margin: 0; display: flex; flex-direction: column; gap: 6px; }
+.cad { width: 100%; height: auto; display: block; border-radius: 6px; box-shadow: 0 1px 3px rgba(15, 23, 42, .18); }
+.cad text { font-family: var(--font-body); }
+.cad-dim { font-size: 13px; font-weight: 600; fill: #0f172a; }
+.cad-sm { font-size: 11px; fill: #475569; font-family: var(--font-mono) !important; }
+.cad-ph { font-size: 10.5px; font-weight: 800; }
+.cad-t1 { font-size: 10.4px; font-weight: 700; fill: #0f172a; letter-spacing: .02em; }
+.cad-t2 { font-size: 9.6px; fill: #334155; letter-spacing: .02em; }
+.cad-t3 { font-size: 11.5px; font-weight: 700; fill: #0369a1; }
+.cad-leg { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: .76rem; color: var(--muted); }
+.cad-leg-i { display: inline-flex; align-items: center; gap: 5px; }
+.cad-leg-dot { width: 9px; height: 9px; border-radius: 50%; border: 2.5px solid; background: #fff; box-sizing: border-box; display: inline-block; }
+.cad-leg-sq { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+.struct-orig summary { cursor: pointer; color: var(--muted); }
+.struct-orig[open] summary { margin-bottom: 6px; }
+
 /* tutoriais em formato de documento */
 .tut { grid-template-columns: 250px minmax(0, 1fr); }
 .tut-link { font-size: .86rem; }

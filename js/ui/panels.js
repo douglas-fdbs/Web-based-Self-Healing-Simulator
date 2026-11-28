@@ -917,6 +917,160 @@
       el('figcaption', { class: 'small muted' }, caption || SRC_TCC));
   }
 
+  // Pranchas técnicas das estruturas, no estilo de folha CAD (moldura, cotas
+  // e selo), como no simulador da Equipe 2. A geometria segue as cotas do TCC:
+  // N1 com isoladores a 900 mm à esquerda do poste e a 300 e 900 mm à direita
+  // (cruzeta centrada no poste); espaçador com Dab = 305 mm e Dac = Dbc = 285 mm.
+  let cadSeq = 0;
+  const CAD = { ink: '#1e293b', line: '#64748b', frame: '#94a3b8', concrete: '#d3d9e1', steel: '#64748b', porcelain: '#8a3414', porcelain2: '#a8441c', polymer: '#7a3510', fin: '#d97706', blue: '#0369a1', ph: { a: '#dc2626', b: '#2563eb', c: '#16a34a' } };
+
+  function cadSheet(w, h, title) {
+    const S = SH.ui.svg;
+    const id = `cad${++cadSeq}`;
+    const svg = S('svg', { viewBox: `0 0 ${w} ${h}`, class: 'cad', role: 'img', 'aria-label': title });
+    const defs = S('defs', {}, S('marker', { id: `${id}a`, viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 7, markerHeight: 7, orient: 'auto-start-reverse' },
+      S('path', { d: 'M0,1.5 L10,5 L0,8.5 Z', fill: CAD.ink })));
+    svg.append(defs,
+      S('rect', { x: 3, y: 3, width: w - 6, height: h - 6, fill: '#fff', stroke: CAD.frame, 'stroke-width': 2 }),
+      S('rect', { x: 8, y: 8, width: w - 16, height: h - 16, fill: 'none', stroke: CAD.frame, 'stroke-width': 0.7 }));
+    const g = (attrs = {}) => { const e = S('g', attrs); svg.append(e); return e; };
+    const ext = (x1, y1, x2, y2) => svg.append(S('line', { x1, y1, x2, y2, stroke: CAD.line, 'stroke-width': 0.8, 'stroke-dasharray': '3 2' }));
+    // cota com seta nas duas pontas; rótulo em caixa sobre a linha ou texto pequeno acima
+    const dim = (x1, y1, x2, y2, label, small) => {
+      svg.append(S('line', { x1, y1, x2, y2, stroke: CAD.ink, 'stroke-width': small ? 0.8 : 1, 'marker-start': `url(#${id}a)`, 'marker-end': `url(#${id}a)` }));
+      const mx = (x1 + x2) / 2; const my = (y1 + y2) / 2;
+      if (small) { svg.append(S('text', { x: mx, y: my - 4, 'text-anchor': 'middle', class: 'cad-sm', text: label })); return; }
+      const bw = label.length * 7.3 + 14;
+      svg.append(S('rect', { x: mx - bw / 2, y: my - 10, width: bw, height: 20, rx: 2, fill: '#fff', stroke: CAD.frame, 'stroke-width': 0.9 }),
+        S('text', { x: mx, y: my + 4.6, 'text-anchor': 'middle', class: 'cad-dim', text: label }));
+    };
+    const phase = (x, y, ph, covered) => {
+      if (covered) svg.append(S('circle', { cx: x, cy: y, r: 14, fill: '#111827' }));
+      svg.append(S('circle', { cx: x, cy: y, r: 9.5, fill: '#fff', stroke: CAD.ph[ph], 'stroke-width': 3 }),
+        S('text', { x, y: y + 4, 'text-anchor': 'middle', class: 'cad-ph', fill: CAD.ph[ph], text: ph.toUpperCase() }));
+    };
+    const ground = (x1, x2, y) => {
+      svg.append(S('line', { x1, y1: y, x2, y2: y, stroke: CAD.ink, 'stroke-width': 1.2 }));
+      for (let x = x1 + 4; x < x1 + 70; x += 11) svg.append(S('line', { x1: x, y1: y + 1, x2: x - 6, y2: y + 8, stroke: CAD.ink, 'stroke-width': 0.8 }));
+    };
+    // selo: título, subtítulo e DMG
+    const selo = (x, y, sw, rows) => {
+      const rh = 21;
+      svg.append(S('rect', { x, y, width: sw, height: rh * rows.length, fill: '#f8fafc', stroke: CAD.ink, 'stroke-width': 1.1 }));
+      rows.forEach(([t, cls], i) => {
+        if (i) svg.append(S('line', { x1: x, y1: y + rh * i, x2: x + sw, y2: y + rh * i, stroke: CAD.frame, 'stroke-width': 0.7 }));
+        svg.append(S('text', { x: x + sw / 2, y: y + rh * i + 14.5, 'text-anchor': 'middle', class: cls, text: t }));
+      });
+    };
+    return { svg, g, S, dim, ext, phase, ground, selo };
+  }
+
+  function cadN1() {
+    const c = cadSheet(480, 300, 'Prancha da cruzeta normal N1 com as cotas entre as fases');
+    const { S, svg } = c;
+    const k = 0.15; const P = 240; const X = (mm) => P + mm * k; // poste no eixo, escala 0,15 px/mm
+    const xA = X(-900); const xB = X(300); const xC = X(900);
+    const yArm = 150; const yG = 262; const yPh = 103;
+    c.ground(16, 272, yG);
+    // poste duplo T de concreto, com furação
+    svg.append(S('path', { d: `M${P - 10},${yArm - 26} L${P - 7},${yArm - 30} H${P + 7} L${P + 10},${yArm - 26} L${P + 14},${yG} H${P - 14} Z`, fill: CAD.concrete, stroke: CAD.ink, 'stroke-width': 1.3 }));
+    svg.append(S('line', { x1: P - 6, y1: yArm - 24, x2: P - 9, y2: yG - 2, stroke: '#aeb7c2', 'stroke-width': 0.8 }), S('line', { x1: P + 6, y1: yArm - 24, x2: P + 9, y2: yG - 2, stroke: '#aeb7c2', 'stroke-width': 0.8 }));
+    [yArm - 17, 186, 204, 222, 240].forEach((y) => svg.append(S('circle', { cx: P, cy: y, r: 2.6, fill: '#fff', stroke: CAD.ink, 'stroke-width': 0.9 })));
+    // cruzeta de concreto centrada no poste, mais alta junto ao poste
+    svg.append(S('path', { d: `M${X(-1200)},${yArm} H${X(1200)} V${yArm + 13} L${P + 22},${yArm + 20} H${P - 22} L${X(-1200)},${yArm + 13} Z`, fill: CAD.concrete, stroke: CAD.ink, 'stroke-width': 1.4 }));
+    [-1110, -560, -330, 560, 680, 1110].forEach((mm) => svg.append(S('circle', { cx: X(mm), cy: yArm + 7, r: 2, fill: '#fff', stroke: CAD.ink, 'stroke-width': 0.8 })));
+    svg.append(S('rect', { x: P - 5, y: yArm + 3, width: 10, height: 10, transform: `rotate(45 ${P} ${yArm + 8})`, fill: '#94a3b8', stroke: CAD.ink, 'stroke-width': 1 }),
+      S('circle', { cx: P, cy: yArm + 8, r: 2, fill: CAD.ink }));
+    // isoladores de pino 15 kV (porcelana marrom) com pino e porca sob a cruzeta
+    [[xA, 'a'], [xB, 'b'], [xC, 'c']].forEach(([x, ph]) => {
+      svg.append(S('rect', { x: x - 2.5, y: yArm - 6, width: 5, height: 28, fill: '#94a3b8', stroke: CAD.ink, 'stroke-width': 0.8 }),
+        S('rect', { x: x - 5.5, y: yArm + 21, width: 11, height: 4, fill: '#94a3b8', stroke: CAD.ink, 'stroke-width': 0.8 }));
+      [[17, 10, 144, 135], [15, 9, 134, 125], [12, 7, 124, 116]].forEach(([wb, wt, yb, yt], i) =>
+        svg.append(S('path', { d: `M${x - wb},${yb} L${x + wb},${yb} L${x + wt},${yt} L${x - wt},${yt} Z`, fill: i % 2 ? CAD.porcelain2 : CAD.porcelain, stroke: '#4a1a08', 'stroke-width': 0.8 })));
+      svg.append(S('rect', { x: x - 6, y: 110, width: 12, height: 6, rx: 1.5, fill: CAD.porcelain2, stroke: '#4a1a08', 'stroke-width': 0.8 }));
+      c.phase(x, yPh, ph);
+    });
+    // cotas entre fases (usadas no cálculo) e posição dos isoladores em relação ao poste
+    [xA, xB, xC].forEach((x) => c.ext(x, yPh - 10, x, 28));
+    c.dim(xA, 34, xC, 34, 'Dac = 1,80 m');
+    c.dim(xA, 64, xB, 64, 'Dab = 1,20 m');
+    c.dim(xB, 64, xC, 64, 'Dbc = 0,60 m');
+    [xA, xB, xC].forEach((x) => c.ext(x, yArm + 26, x, 198));
+    c.ext(P, yArm + 21, P, 198);
+    c.dim(xA, 194, P, 194, '900 mm', true);
+    c.dim(P, 194, xB, 194, '300', true);
+    c.dim(xB, 194, xC, 194, '600 mm', true);
+    c.selo(276, 218, 190, [['ESTRUTURA N1 · CABOS NUS', 'cad-t1'], ['CRUZETA DE CONCRETO · TANGENTE', 'cad-t2'], [`DMG = ${fmt.num(dmg('n1'), 4)} m`, 'cad-t3']]);
+    return svg;
+  }
+
+  function cadCompacta() {
+    const c = cadSheet(480, 330, 'Prancha do espaçador da rede compacta com as cotas entre as fases');
+    const { S, svg } = c;
+    const k = 0.5; const xM = 270; const yM = 62; // escala 0,5 px/mm
+    const half = (305 / 2) * k; const yAB = yM + 130 * k;
+    const dy = Math.sqrt(285 * 285 - (305 / 2) ** 2) * k; // altura de C abaixo de A e B, pelas cotas usadas no cálculo
+    const A = [xM - half, yAB]; const B = [xM + half, yAB]; const C = [xM, yAB + dy];
+    c.ground(16, 254, 300);
+    // poste lateral com cavilhas e braço tipo C de aço
+    svg.append(S('path', { d: 'M22,20 L26,14 H46 L50,20 V300 H22 Z', fill: CAD.concrete, stroke: CAD.ink, 'stroke-width': 1.3 }));
+    [34, 128, 160, 192, 224, 256].forEach((y) => svg.append(S('circle', { cx: 36, cy: y, r: 2.6, fill: '#fff', stroke: CAD.ink, 'stroke-width': 0.9 })));
+    [48, 92].forEach((y) => svg.append(S('rect', { x: 14, y: y - 3, width: 10, height: 6, fill: '#475569', stroke: CAD.ink, 'stroke-width': 0.7 }),
+      S('line', { x1: 24, y1: y, x2: 54, y2: y, stroke: CAD.ink, 'stroke-width': 1.2, 'stroke-dasharray': '2 1.5' })));
+    svg.append(S('rect', { x: 50, y: 40, width: 7, height: 60, fill: '#475569', stroke: CAD.ink, 'stroke-width': 1 }),
+      S('rect', { x: 57, y: 44, width: xM - 64, height: 8, fill: CAD.steel, stroke: CAD.ink, 'stroke-width': 1.1 }),
+      S('path', { d: `M57,94 Q140,88 ${xM - 70},52`, fill: 'none', stroke: CAD.steel, 'stroke-width': 6, 'stroke-linecap': 'round' }),
+      S('path', { d: `M57,94 Q140,88 ${xM - 70},52`, fill: 'none', stroke: CAD.ink, 'stroke-width': 0.8 }),
+      S('line', { x1: 120, y1: 52, x2: 120, y2: 84, stroke: CAD.steel, 'stroke-width': 4 }));
+    // grampo do mensageiro na ponta do braço
+    svg.append(S('path', { d: `M${xM - 8},44 h10 a10,10 0 0 1 0,20 h-2`, fill: 'none', stroke: CAD.ink, 'stroke-width': 2.2 }));
+    // espaçador losangular de polímero, com centro vazado e aletas
+    const T = [xM, yM + 14]; const L = [A[0] + 14, yAB]; const R = [B[0] - 14, yAB]; const Bo = [xM, C[1] - 16];
+    const cx = xM; const cy = (T[1] + Bo[1]) / 2;
+    const shrink = (p, f) => [cx + (p[0] - cx) * f, cy + (p[1] - cy) * f];
+    const poly = (pts) => pts.map((p) => p.join(',')).join(' ');
+    svg.append(S('polygon', { points: poly([T, R, Bo, L]), fill: CAD.polymer, stroke: '#3b1606', 'stroke-width': 1.2 }),
+      S('polygon', { points: poly([T, R, Bo, L].map((p) => shrink(p, 0.5))), fill: '#fff', stroke: '#3b1606', 'stroke-width': 1 }));
+    [[T, R], [R, Bo], [Bo, L], [L, T]].forEach(([p, q]) => [0.35, 0.65].forEach((f) => {
+      const x = p[0] + (q[0] - p[0]) * f; const y = p[1] + (q[1] - p[1]) * f;
+      const nx = -(q[1] - p[1]); const ny = q[0] - p[0]; const n = Math.hypot(nx, ny);
+      svg.append(S('line', { x1: x - (nx / n) * 9, y1: y - (ny / n) * 9, x2: x + (nx / n) * 9, y2: y + (ny / n) * 9, stroke: CAD.fin, 'stroke-width': 2 }));
+    }));
+    // braços até os berços das fases e do mensageiro
+    [[T, [xM, yM + 6]], [L, [A[0] + 9, yAB]], [R, [B[0] - 9, yAB]], [Bo, [xM, C[1] - 10]]].forEach(([p, q]) =>
+      svg.append(S('line', { x1: p[0], y1: p[1], x2: q[0], y2: q[1], stroke: CAD.polymer, 'stroke-width': 5 })));
+    svg.append(S('circle', { cx: xM, cy: yM, r: 7.5, fill: '#334155', stroke: CAD.ink, 'stroke-width': 1 }),
+      S('text', { x: xM, y: yM + 3.4, 'text-anchor': 'middle', class: 'cad-ph', fill: '#fff', text: 'M' }));
+    c.phase(A[0], A[1], 'a', true); c.phase(B[0], B[1], 'b', true); c.phase(C[0], C[1], 'c', true);
+    // cotas: Dab acima; Dac e Dbc paralelas às ligações, afastadas para fora
+    c.ext(A[0], A[1] - 12, A[0], 20); c.ext(B[0], B[1] - 12, B[0], 20);
+    c.dim(A[0], 26, B[0], 26, 'Dab = 305 mm');
+    const off = (p, q, sgn, d) => { const vx = q[0] - p[0]; const vy = q[1] - p[1]; const n = Math.hypot(vx, vy); return [-vy / n * d * sgn, vx / n * d * sgn]; };
+    [[A, C, 1, 'Dac = 285 mm'], [B, C, -1, 'Dbc = 285 mm']].forEach(([p, q, sgn, lab]) => {
+      const [ox, oy] = off(p, q, sgn, 34);
+      c.ext(p[0] + ox * 0.35, p[1] + oy * 0.35, p[0] + ox * 1.1, p[1] + oy * 1.1);
+      c.ext(q[0] + ox * 0.35, q[1] + oy * 0.35, q[0] + ox * 1.1, q[1] + oy * 1.1);
+      c.dim(p[0] + ox, p[1] + oy, q[0] + ox, q[1] + oy, lab);
+    });
+    c.selo(294, 248, 172, [['ESPAÇADOR LOSANGULAR', 'cad-t1'], ['REDE COMPACTA 15 kV', 'cad-t2'], [`DMG = ${fmt.num(dmg('compacta'), 4)} m`, 'cad-t3']]);
+    return svg;
+  }
+
+  function cadLegend(kind) {
+    const dot = (color, label, ring) => el('span', { class: 'cad-leg-i' }, el('i', { class: 'cad-leg-dot', style: { borderColor: color, boxShadow: ring ? '0 0 0 3px #111827' : 'none' } }), label);
+    const items = [dot(CAD.ph.a, 'Fase A'), dot(CAD.ph.b, 'Fase B'), dot(CAD.ph.c, 'Fase C')];
+    if (kind === 'n1') items.push(el('span', { class: 'cad-leg-i' }, el('i', { class: 'cad-leg-sq', style: { background: CAD.porcelain } }), 'Isolador de pino 15 kV'));
+    else items.push(el('span', { class: 'cad-leg-i' }, el('i', { class: 'cad-leg-dot', style: { background: '#334155', borderColor: '#334155' } }), 'Mensageiro (M)'),
+      el('span', { class: 'cad-leg-i' }, el('i', { class: 'cad-leg-sq', style: { background: CAD.polymer } }), 'Espaçador polimérico'),
+      el('span', { class: 'cad-leg-i' }, el('i', { class: 'cad-leg-dot', style: { borderColor: '#9ca3af', boxShadow: '0 0 0 3px #111827' } }), 'Cobertura do cabo'));
+    items.push(el('span', { class: 'cad-leg-i muted' }, 'Cotas entre os eixos dos condutores'));
+    return el('div', { class: 'cad-leg' }, items);
+  }
+
+  function structurePlate(kind) {
+    return el('figure', { class: 'cad-fig' }, kind === 'n1' ? cadN1() : cadCompacta(), cadLegend(kind));
+  }
+
   function infoTrecho(app, root) {
     const lf = lastFault(app);
     let sel = app.sel;
@@ -976,7 +1130,8 @@
       const S = STRUCT[k];
       root.append(icCard('Geometria e arranjo dos condutores',
         el('div', { class: 'row' }, pill(S.name), pill(`DMG = ${fmt.num(dmg(k), k === 'n1' ? 2 : 3)} m`), pill(S.net)),
-        structureFig(k),
+        structurePlate(k),
+        el('details', { class: 'struct-orig' }, el('summary', { class: 'small', text: 'Figura original do TCC' }), structureFig(k)),
         icRows([
           ['Estrutura', S.name, 'val'],
           ['Espaçamento entre fases', S.d.map(([n, v]) => `${n} = ${fmt.num(v, k === 'n1' ? 2 : 3)} m`).join(' · '), 'val'],
@@ -1153,9 +1308,12 @@
     } else if (name === 'structures') {
       const grid = el('div', { class: 'tut-structs' });
       ['n1', 'compacta'].forEach((k) => grid.append(el('div', { class: 'tut-fig' },
-        el('p', { class: 'small' }, el('b', { text: STRUCT[k].name }), ` · ${STRUCT[k].net.toLowerCase()} · DMG = ${fmt.num(dmg(k), 3)} m`),
-        structureFig(k))));
-      box.append(grid);
+        el('p', { class: 'small' }, el('b', { text: STRUCT[k].name }), ` · ${STRUCT[k].net.toLowerCase()}`),
+        structurePlate(k))));
+      const orig = el('div', { class: 'tut-structs' });
+      ['n1', 'compacta'].forEach((k) => orig.append(el('div', { class: 'tut-fig' }, structureFig(k))));
+      box.append(grid, el('h4', { class: 'tut-h', text: 'Figuras originais do TCC' }), orig,
+        el('p', { class: 'small muted', text: 'As pranchas acima redesenham essas figuras com as cotas usadas no cálculo das impedâncias. A figura do espaçador no TCC é esquemática: as cotas de 130 mm e 400 mm até o mensageiro não fecham com 305 mm e 285 mm entre as fases (dariam cerca de 310 mm de A até C). As pranchas posicionam as fases por Dab, Dac e Dbc, que são os valores que entram na DMG.' }));
       box.append(el('h4', { class: 'tut-h', text: 'Espaçador losangular no padrão atual da Enel' }),
         el('div', { class: 'tut-fig tut-fig-wide' }, structureFig('et2078',
           el('span', {}, 'Fonte: Enel, Especificação Técnica nº 2078, Espaçadores para Rede Compacta (PM-Br 530.01.3), versão 3, 2022, figura 1. ',
