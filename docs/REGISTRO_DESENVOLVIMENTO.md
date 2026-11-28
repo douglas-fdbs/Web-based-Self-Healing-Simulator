@@ -331,3 +331,24 @@ Os modelos e os números não mudaram: os 25 testes passam e, em `docs/VALIDACAO
 Saíram da tela principal a barra de status, as abas Como usar, Seleção, Eventos, Proteção e IEC 61850 e o rodapé de fontes. O conteúdo foi redistribuído entre o painel, Configurações e Tutoriais. Clicar em um elemento no modo Faltas base só mostra os dados dele; aplicar falta, manobrar ou travar disjuntor passa a ser feito em Inserção manual, como no simulador da Equipe 2.
 
 Os modelos e os resultados não mudaram (25 testes).
+
+## 18. Nona sessão: tela fixa, painel no estilo do simulador da Equipe 2 e tutoriais de ajuda
+
+**Pedido (nove itens):** painel sem rolagem da página, com a rede inteira à vista; chave de correntes de volta; velocidade em controle deslizante; falta escolhida só começa com o play; passo a passo mais animado e didático; informações da falta e trecho da rede no estilo do simulador da Equipe 2, com imagens; tutoriais só com ajuda, sem itens configuráveis nem imagens desproporcionais; interruptor animado de tema; deixar o sistema mais bonito.
+
+| Item | Agora |
+|---|---|
+| Tela | no computador a página não rola: cabeçalho, abas e barra fixos, diagrama ajustado à altura da janela, painel com rolagem interna (testado em 1440×900 e 1366×768) |
+| Correntes | chave "Correntes nos trechos" de volta na legenda, sincronizada com Configurações |
+| Velocidade | botão que abre um controle deslizante de 0,25x a 5x, com marcas em 0,25x, 0,5x, 1x, 2x, 3x e 5x e valores intermediários |
+| Início | escolher uma falta prepara a simulação em t = 0; o play pisca até ser pressionado |
+| Passo a passo | resumo em três cartões e linha de etapas que acende com a animação; o ciclo de religamento é uma serpentina de nós (aberturas, religamentos, bloqueio), com o tempo morto nas ligações; etapas futuras mostram só o título |
+| Informações da falta | cartões com cabeçalho: localização e tipo, impedância de Thévenin no ponto e correntes calculadas, atuação e ajustes do relé que abriu, curva tempo × corrente (relé que atuou ou caminho completo), relés do caminho |
+| Trecho da rede | identificação e topologia (alimentador, suprimento, socorro), condutor e carregamento, desenho da estrutura com cotas e DMG, impedâncias do trecho e por km, chaves de isolamento e socorro |
+| Tutoriais | nove tópicos de ajuda com Anterior e Próximo; tabela de ajustes, parâmetros, critérios e coordenogramas por alimentador saíram dos tutoriais (ficam em Configurações e no painel); gráfico de curvas limitado a 460 px |
+| Tema | interruptor com sol e lua e animação do botão |
+| Aparência | fonte Inter no texto e JetBrains Mono nos números; valores em destaque de cor; pílulas de estado |
+
+### 18.1 Geometria das estruturas
+
+O TCC calculou as impedâncias dos cabos com o arranjo das cruzetas padronizadas da Coelce (cruzeta normal N1 para cabos nus; espaçador da rede compacta para cabo protegido) e mostra as duas com cotas. Na N1, os isoladores ficam a 900 mm à esquerda do poste e a 300 mm e 900 mm à direita: Dab = 1,20 m, Dbc = 0,60 m, Dac = 1,80 m e DMG = 1,090 m. No espaçador, Dab = 305 mm e Dac = 285 mm (Dbc igual por simetria), DMG ≈ 0,292 m. O simulador da Equipe 2 usa os mesmos valores. O desenho é atribuído pelo cabo de cada trecho: Spacer 240 mm² no espaçador e os demais na N1.

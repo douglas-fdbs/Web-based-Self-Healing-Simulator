@@ -56,7 +56,7 @@
         // faixa de legenda
         ctx.strokeStyle = v('--line');
         ctx.beginPath(); ctx.moveTo(12, H + 4); ctx.lineTo(W - 12, H + 4); ctx.stroke();
-        ctx.font = '600 12px "Barlow Semi Condensed", "Arial Narrow", sans-serif';
+        ctx.font = '600 12px "Inter", system-ui, sans-serif';
         ctx.textBaseline = 'middle';
         let x = 16;
         const y = H + 22;
