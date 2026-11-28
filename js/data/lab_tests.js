@@ -270,9 +270,9 @@
     return t50 < t51 ? { t: t50, el: '50' } : { t: t51, el: '51' };
   }
 
-  // Casos do TCC na barra de simulação (short = rótulo do botão; description = dica)
+  // Faltas base (short = rótulo do botão; description = dica)
   const examples = [
-    { id: 'ex-t1', scenario: 'tcc2015', short: 'Falta em T1', title: 'Falta permanente em T1', description: 'Caso de recomposição descrito no TCC: 21I7 religa três vezes e bloqueia; o SRA abre RS1 e fecha RL1, e T2 passa a ser suprido pela SE ESB.', fault: { kind: 'segment', seg: 'T1', x: 0.5, type: '3F' } },
+    { id: 'ex-t1', scenario: 'tcc2015', short: 'Falta em T1', title: 'Falta permanente em T1', description: 'Exemplo de recomposição do estudo: 21I7 religa três vezes e bloqueia; o SRA abre RS1 e fecha RL1, e T2 passa a ser suprido pela SE ESB.', fault: { kind: 'segment', seg: 'T1', x: 0.5, type: '3F' } },
     { id: 'ex-temp', scenario: 'tcc2015', short: 'Temporária em T2', title: 'Falta temporária em T2', description: 'RS1 abre pelo instantâneo, a falta se extingue no tempo morto e o religamento é bem-sucedido.', fault: { kind: 'segment', seg: 'T2', x: 0.3, type: 'FT' }, temporary: true },
     { id: 'ex-t5', scenario: 'tcc2015', short: 'Falta em T5', title: 'Falta permanente em T5', description: '21I6 religa três vezes e bloqueia; o SRA abre RS2 e fecha RL2, e T6 passa a ser suprido pela SE ESB.', fault: { kind: 'segment', seg: 'T5', x: 0.5, type: '3F' } },
     { id: 'ex-t8', scenario: 'tcc2015', short: 'Falta em T8', title: 'Falta permanente em T8', description: '21I5 religa três vezes e bloqueia; o SRA abre RS4 e fecha RL3, e T9 passa a ser suprido pela SE ESB.', fault: { kind: 'segment', seg: 'T8', x: 0.5, type: '3F' } },

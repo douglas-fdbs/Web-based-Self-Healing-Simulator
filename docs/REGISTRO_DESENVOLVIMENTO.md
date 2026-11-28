@@ -311,3 +311,23 @@ Os modelos e os números não mudaram: os 25 testes passam e, em `docs/VALIDACAO
 - **Desfazer/refazer:** "Voltar à operação normal" e o clique em qualquer evento do registro já cobrem o uso, porque a simulação é determinística.
 - **Abas de modo separando falta do TCC e falta manual:** aqui as duas convivem. Os casos ficam na barra e a falta manual é um clique no diagrama, sem trocar de modo.
 - **Tutorial paginado:** o pedido foi manter tópicos clicáveis em vez de páginas.
+
+## 17. Oitava sessão: interface por modos, no modelo do simulador da Equipe 2
+
+**Pedido:** a versão da seção 16 foi recusada ("só poluiu mais"). Trocar "Faltas do TCC" por "Faltas base"; lobby como o da Equipe 2, em que a execução só aparece depois de escolher a falta e o painel lateral só abre depois de iniciá-la; as demais informações de cada falta, coordenograma incluído, ficam nas informações técnicas.
+
+### 17.1 Estrutura nova
+
+| Parte | Conteúdo |
+|---|---|
+| Cabeçalho | nome, Exportar PNG, tema |
+| Abas de modo | Faltas base, Inserção manual, Configurações, Tutoriais |
+| Barra de controles | velocidade e, depois de iniciar uma falta, voltar à operação normal, play/pausa, ir ao fim e relógio; em Faltas base, as nove faltas; em Inserção manual, as ferramentas Inserir falta (tipo, Rf, temporária), Manobrar chaves e Falha de disjuntor |
+| Lobby | só o diagrama com legenda e a barra; o painel e os controles de reprodução ficam ocultos |
+| Informações técnicas | aparece ao iniciar uma falta, recolhível; abas Passo a passo (cartões: falta aplicada, detecção e abertura, ciclo de religamento de cada relé, isolamento, recomposição; registro completo no fim), Informações da falta (local, tipo, correntes no ponto, relés no caminho, coordenograma) e Trecho da rede (dados do trecho, religador ou barramento) |
+| Configurações | página com esquema, self-healing, camadas visuais, conjunto de ajustes, funções IEC 61850 e parâmetros |
+| Tutoriais | página com lista de tópicos à esquerda e o conteúdo à direita (roteiros, leitura, coordenogramas por alimentador, ajustes, critérios, curvas, curtos, TCs, carregamento, ensaios, sobrecorrente, datasets, parâmetros, fontes) |
+
+Saíram da tela principal a barra de status, as abas Como usar, Seleção, Eventos, Proteção e IEC 61850 e o rodapé de fontes. O conteúdo foi redistribuído entre o painel, Configurações e Tutoriais. Clicar em um elemento no modo Faltas base só mostra os dados dele; aplicar falta, manobrar ou travar disjuntor passa a ser feito em Inserção manual, como no simulador da Equipe 2.
+
+Os modelos e os resultados não mudaram (25 testes).

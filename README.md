@@ -8,7 +8,7 @@ A referência principal é o TCC de Mário Sérgio de Lima Rodrigues (UFC, 2015)
 
 **Acesso pela web:** <https://douglas-fdbs.github.io/Web-based-Self-Healing-Simulator/> (GitHub Pages, publicado a partir da branch `main`; veja a seção *Publicação no GitHub Pages*).
 
-**Guia de uso passo a passo:** [`docs/GUIA_DE_USO.md`](docs/GUIA_DE_USO.md) (o resumo está na aba *Como usar* do site, botão *Manual*). Ele explica cada parte da tela, traz roteiros com o que se obtém em cada um e indica onde está cada figura e tabela do TCC.
+**Guia de uso passo a passo:** [`docs/GUIA_DE_USO.md`](docs/GUIA_DE_USO.md) (o resumo está na aba *Tutoriais* do site). Ele explica cada parte da tela, traz roteiros com o que se obtém em cada um e indica onde está cada figura e tabela do TCC.
 
 ## Como executar
 
@@ -43,7 +43,7 @@ Configuração, feita uma vez por quem administra o repositório:
 
 **Rede.** Topologia da Fig. 4.2 do TCC ("Topologia do sistema de distribuição Aquiraz"), com os dados elétricos das Tabs. 4.1 a 4.13 e dos Anexos A e B de Rodrigues (2015).
 
-**Interface.** Organizada como a do simulador da Equipe 2: cabeçalho (Manual, Exportar PNG, tema claro ou escuro), barra de simulação (reprodução com velocidade de 0,25x a 5x, casos do TCC em botões, esquema de proteção e self-healing), diagrama unifilar e painel *Informações técnicas* com as abas Como usar, Seleção, Eventos, Proteção e IEC 61850. Tabelas, gráficos e documentação ficam no Manual (aba *Como usar*), em tópicos que abrem janelas arrastáveis, redimensionáveis e que fecham no X ou com Esc. Os textos do site descrevem o conteúdo sem citar números de figuras e tabelas do TCC.
+**Interface.** Segue a organização do simulador da Equipe 2: cabeçalho (Exportar PNG e tema claro ou escuro), abas de modo (Faltas base, Inserção manual, Configurações e Tutoriais), barra de controles do modo e o diagrama. Ao abrir, o site mostra só o diagrama e as faltas para escolher. Depois de iniciar uma falta aparecem a reprodução (velocidade de 0,25x a 5x) e o painel recolhível *Informações técnicas*, com as abas Passo a passo, Informações da falta (correntes, relés e coordenograma) e Trecho da rede. Configurações e Tutoriais abrem em página própria. Os textos do site descrevem o conteúdo sem citar números de figuras e tabelas do TCC.
 
 **Contingências.** Falta em qualquer ponto de qualquer trecho (clique no diagrama): trifásica, bifásica, fase-terra franca, fase-terra mínima (Rc = 100 Ω) ou com resistência definida pelo usuário; permanente ou temporária. Também perda de subestação, falta no barramento de 13,8 kV da SE AQZ, falha de abertura de disjuntor e comandos manuais de abrir/fechar com intertravamento contra paralelismo.
 
@@ -55,11 +55,11 @@ Configuração, feita uma vez por quem administra o repositório:
 
 **Animação e análises.** Com *Correntes nos trechos* ligado (padrão), corrente de cada trecho e fluxo animado com a cor da subestação que alimenta o trecho. Câmera lenta automática nos transitórios de milissegundos e avanço rápido nos tempos mortos, multiplicados pela velocidade escolhida; arcos das mensagens GOOSE, contagem regressiva do religamento e registro de eventos exportável em CSV. Diagrama exportável em PNG com legenda. Coordenograma do caminho da falta, curtos-circuitos comparados ao TCC, carregamento por trecho e edição dos ajustes.
 
-**Critérios de coordenação.** A janela *Critérios* (aba *Proteção*) verifica as margens de coordenação e a sensibilidade das cadeias de alcance máximo (seção 4.7.1 do TCC) no esquema escolhido e mostra os pares fora do critério.
+**Critérios de coordenação.** A janela *Critérios* (Tutoriais ou painel *Informações da falta*) verifica as margens de coordenação e a sensibilidade das cadeias de alcance máximo (seção 4.7.1 do TCC) no esquema escolhido e mostra os pares fora do critério.
 
 **Gráficos do TCC.** Coordenogramas de fase e neutro das Figs. 4.9 a 4.13 (cadeias de alcance máximo da Fig. 4.6), famílias de curvas IEC e IEEE (Fig. 2.3 e Tab. 2.1), gráficos I × t dos ensaios de sobrecorrente (Figs. A1 a A4) e diagrama de tempos no estilo do Sequenc (Figs. 5.12 a 5.22), com partida, bloqueio recebido, estado do disjuntor, trip, 50BF e religamento de cada relé. A tabela de ajustes mostra o estado do religamento (repouso, ciclo ou bloqueio, Fig. 3.13).
 
-**Ensaios do Capítulo 5.** Os ensaios de laboratório descritos no TCC, os religamentos isolados do Apêndice B, os pontos de sobrecorrente do Apêndice A e cinco ensaios fase-terra que só aparecem nos relatórios da mala de testes (religamento, seletividade lógica e 50BF nos pares AQZ_MT/AQZ, AQZ/RL1 e RL1/RL2) podem ser executados pelo Manual (aba *Como usar*, *Ensaios de laboratório*), com o valor citado no TCC, o valor medido no relatório da mala CE-6006 e o valor simulado.
+**Ensaios do Capítulo 5.** Os ensaios de laboratório descritos no TCC, os religamentos isolados do Apêndice B, os pontos de sobrecorrente do Apêndice A e cinco ensaios fase-terra que só aparecem nos relatórios da mala de testes (religamento, seletividade lógica e 50BF nos pares AQZ_MT/AQZ, AQZ/RL1 e RL1/RL2) podem ser executados em *Tutoriais*, *Ensaios de laboratório*, com o valor citado no TCC, o valor medido no relatório da mala CE-6006 e o valor simulado.
 
 ## Validação
 
@@ -88,7 +88,7 @@ A base do simulador é a que o TCC documenta como final:
 
 Extras, para comparação, sem substituir a base:
 
-- **Anexo B** (ajustes de campo), no seletor *Conjunto de ajustes* da aba *Proteção*. O Anexo B não informa os atrasos do 50/50N: usam-se 0,1 s nos alimentadores (OAP 165/2013) e os atrasos da Tab. 4.13 nos religadores de linha;
+- **Anexo B** (ajustes de campo), em *Configurações*, *Conjunto de ajustes*. O Anexo B não informa os atrasos do 50/50N: usam-se 0,1 s nos alimentadores (OAP 165/2013) e os atrasos da Tab. 4.13 nos religadores de linha;
 - **ajustes do laboratório** (arquivo do SEL-751), só nos ensaios de laboratório.
 
 ## Estrutura
@@ -115,12 +115,12 @@ Os arquivos de `js/core` e `js/data` funcionam tanto no navegador quanto no Node
 
 ## Premissas e limitações
 
-As premissas adotadas onde as fontes não informam o dado aparecem na janela *Fontes e premissas* (link no rodapé do site) e em [`docs/METODOLOGIA.md`](docs/METODOLOGIA.md). As principais:
+As premissas adotadas onde as fontes não informam o dado aparecem em *Tutoriais*, *Fontes e premissas* e em [`docs/METODOLOGIA.md`](docs/METODOLOGIA.md). As principais:
 
 - carga dos trechos T7, T10 e T11 (a Tab. 4.2 informa só o total de 155 A) rateada pelo comprimento;
 - ajustes dos alimentadores das SEs ESB e AGF e do religador RS7 (fora da Tab. 4.13) tirados da planilha de cálculos do autor e dos critérios das Tabs. 4.11 e 4.12;
 - rede radial, correntes de carga somadas em módulo e queda de tensão aproximada (informativa);
-- tempos fixos de interrupção do disjuntor (50 ms) e de transferência GOOSE (3 ms); processamento do relé de 0 ms na simulação livre (cálculo ideal, como no TCC) e de 13 ms nos ensaios, ajustável na aba *Proteção*;
+- tempos fixos de interrupção do disjuntor (50 ms) e de transferência GOOSE (3 ms); processamento do relé de 0 ms na simulação livre (cálculo ideal, como no TCC) e de 13 ms nos ensaios, ajustável em *Configurações*;
 - relés não direcionais, como o SEL-751 nos ensaios do TCC.
 
 Divergências encontradas nas próprias fontes (por exemplo, o comprimento de T9 na Fig. 4.2 e na Tab. 4.5) também estão listadas nessa janela.
