@@ -32,11 +32,11 @@ O site guarda no navegador o tema, a velocidade, o conjunto de ajustes e as opç
 └───────────────────────────────────────────────┴──────────────────────────┘
 ```
 
-Ao abrir, o site mostra só o diagrama e as faltas para escolher. A reprodução e o painel de informações aparecem quando uma falta é iniciada; **⟲** volta à operação normal e fecha o painel. Configurações e Tutoriais abrem em página própria, com o botão **Voltar ao diagrama**.
+Ao abrir, o site mostra só o diagrama e as faltas para escolher. Ao escolher uma falta, aparecem a reprodução e o painel de informações, e a simulação fica parada em t = 0 até você pressionar **▶** (ou a barra de espaço). **⟲** volta à operação normal e fecha o painel. No computador a tela é fixa: o diagrama se ajusta à altura da janela e só o painel rola por dentro. Configurações e Tutoriais abrem em página própria, com o botão **Voltar ao diagrama**.
 
-**Diagrama.** Cada trecho tem a cor da subestação que o alimenta: azul (Aquiraz), roxo (Eusébio) e laranja (Água Fria); cinza tracejado é trecho sem tensão. Quadrado vermelho é chave fechada e verde, aberta. Durante a simulação aparecem o raio no ponto da falta, a corrente de falta em vermelho, os selos **SL** (bloqueio por seletividade lógica) e **BLQ** (religamento bloqueado), a contagem do tempo morto e os arcos das mensagens GOOSE. As correntes dos trechos e o fluxo animado vêm ligados; dá para desligar em Configurações, Camadas visuais.
+**Diagrama.** Cada trecho tem a cor da subestação que o alimenta: azul (Aquiraz), roxo (Eusébio) e laranja (Água Fria); cinza tracejado é trecho sem tensão. Quadrado vermelho é chave fechada e verde, aberta. Durante a simulação aparecem o raio no ponto da falta, a corrente de falta em vermelho, os selos **SL** (bloqueio por seletividade lógica) e **BLQ** (religamento bloqueado), a contagem do tempo morto e os arcos das mensagens GOOSE. As correntes dos trechos e o fluxo animado vêm ligados; a chave **Correntes nos trechos** fica na legenda (e em Configurações).
 
-**Velocidade.** Em **1x** o tempo corre em câmera lenta nos transitórios de milissegundos e acelera nos tempos mortos, com uma pausa curta em cada evento. **2x, 3x e 5x** aceleram tudo nessa proporção; **0,5x e 0,25x** desaceleram.
+**Velocidade.** O botão de velocidade abre um controle deslizante de 0,25x a 5x, com marcas em 0,25x, 0,5x, 1x, 2x, 3x e 5x e valores intermediários. Em **1x** o tempo corre em câmera lenta nos transitórios de milissegundos e acelera nos tempos mortos, com uma pausa curta em cada evento. **2x, 3x e 5x** aceleram tudo nessa proporção; **0,5x e 0,25x** desaceleram.
 
 **Exportar PNG.** Baixa o diagrama no instante exibido, com legenda, instante e esquema.
 
@@ -49,19 +49,19 @@ Ao abrir, o site mostra só o diagrama e as faltas para escolher. A reprodução
 | **Faltas base** | Faltas prontas na barra: T1 (exemplo de recomposição do estudo), temporária em T2, T5, T8, T12 (recomposição parcial), T16, fase-terra mínima em T5, perda da SE ESB e falta na barra AQZ. Passe o mouse sobre o botão para ver o que acontece. |
 | **Inserção manual** | Três ferramentas. **Inserir falta**: escolha tipo, resistência e se é temporária, e clique no ponto do trecho (ou no barramento da SE Aquiraz); a simulação começa na hora. **Manobrar chaves**: clique em um religador para abrir ou fechar, ou no barramento de uma SE para tirá-la ou devolvê-la ao serviço. **Falha de disjuntor**: clique em um religador para travar o disjuntor (o relé dá trip, mas ele não abre) e depois insira uma falta. |
 | **Configurações** | Esquema de proteção (Convencional ou IEC 61850), self-healing, camadas visuais, conjunto de ajustes (do estudo ou de campo), funções IEC 61850 (seletividade lógica, 50BF, instantâneo da barra, bloqueio estendido ao 51, qualidade da mensagem, latência, BFD, somador, perda de mensagens) e parâmetros da simulação. |
-| **Tutoriais** | Tópicos clicáveis: roteiros, leitura dos resultados, coordenogramas por alimentador, tabela de ajustes, critérios de coordenação, famílias de curvas, curtos-circuitos nas barras, TCs, carregamento, ensaios de laboratório, sobrecorrente, datasets GOOSE, parâmetros e fontes. |
+| **Tutoriais** | Só informação de ajuda, em nove tópicos com Anterior e Próximo: visão geral da rede, como usar, proteção de sobrecorrente, religamento, IEC 61850, self-healing, ensaios de laboratório, dados da rede e validação (estruturas, cabos, curtos, TCs) e fontes. O que é configurável fica em Configurações. |
 
 | Aba do painel | Conteúdo |
 |---|---|
-| **Passo a passo** | Falta aplicada, primeiro relé e carga sem suprimento; depois, em cartões: detecção e abertura (elemento e tempo, seletividade lógica, 50BF), ciclo de religamento de cada relé que abriu (aberturas, tempos mortos, religamentos, bloqueio ou sucesso), isolamento e recomposição pelo self-healing. Os cartões ainda não alcançados pela animação ficam apagados. Embaixo: Diagrama de tempos, GOOSE, Copiar CSV e o registro completo de eventos. |
-| **Informações da falta** | Local, tipo, fonte, esquema e ajustes; correntes de curto no ponto (3F, 2F, FT, FTm); relés entre a fonte e a falta, com quem partiu e o primeiro trip; coordenograma do caminho com a corrente marcada; botões para tabela de ajustes, coordenogramas por alimentador e critérios. |
-| **Trecho da rede** | Dados do trecho com falta ou do elemento clicado: suprimento normal e atual, disjuntor de saída, condutor, ampacidade, carga, corrente e margem, impedâncias e manobras do self-healing. Para um religador: estado, RTC, ciclo, grupo ativo, ajustes e o botão Editar ajustes. Para o barramento de uma SE: equivalente e curto na barra. |
+| **Passo a passo** | Corrente de falta, primeiro relé com o ciclo e primeira abertura com o tempo morto; depois, uma linha de etapas que acende conforme a animação: falta aplicada, detecção (elemento e tempo, seletividade lógica, 50BF), ciclo de religamento em serpentina (aberturas, religamentos, tempos mortos nas ligações, bloqueio ou sucesso), isolamento e recomposição. Etapas futuras mostram só o título. Embaixo: Diagrama de tempos, GOOSE, Copiar CSV e o registro completo de eventos. |
+| **Informações da falta** | Cartões com localização e tipo de defeito, impedância de Thévenin no ponto e correntes 3F, 2F, FT e FTm, atuação e ajustes do relé que abriu (curva, dial, pickup, múltiplo, tempo, ciclo), curva tempo × corrente do relé que atuou ou do caminho completo, e os relés entre a fonte e a falta. |
+| **Trecho da rede** | Identificação e topologia (alimentador, suprimento normal, socorro interligado), condutor e carregamento, geometria da estrutura com desenho e DMG (cruzeta normal N1 para cabo nu, espaçador para rede compacta, como no TCC), impedâncias do trecho e por km, e chaves de isolamento e socorro. Para um religador: estado e ajustes, com Editar ajustes. Para o barramento de uma SE: equivalente e curto na barra. |
 
 ## 4. Roteiros passo a passo
 
 ### Roteiro 1. Primeira simulação: falta permanente em T1
 
-1. Em **Faltas base**, clique em **Falta em T1**.
+1. Em **Faltas base**, clique em **Falta em T1** e pressione **▶**.
 2. 21I7 abre pelo instantâneo, religa, abre de novo e, depois de três religamentos, bloqueia. O self-healing abre RS1 e fecha RL1.
 3. **O que você obtém:** T2 passa a ser alimentado pela SE Eusébio (cor roxa), como no exemplo de recomposição do TCC. O **Passo a passo** mostra as quatro aberturas (50, 50, 51, 51) e os tempos mortos de 10 s.
 
@@ -93,7 +93,7 @@ Depois de uma falta, **Informações da falta** mostra o coordenograma do caminh
 
 ### Roteiro 7. Ensaios de laboratório
 
-**Tutoriais**, **Religamento, seletividade lógica e 50BF**: clique em **Executar**. O site volta ao diagrama, anima o ensaio e abre o resultado (valor citado no TCC, medido na mala CE-6006 e simulado, com o diagrama de tempos). **Sobrecorrente: curvas e pontos medidos** mostra os gráficos I × t dos quatro relés.
+**Tutoriais**, **Ensaios de laboratório**: clique em **Executar** e depois em **▶**. O site volta ao diagrama, anima o ensaio e abre o resultado (valor citado no TCC, medido na mala CE-6006 e simulado, com o diagrama de tempos). **Sobrecorrente: curvas e pontos medidos** mostra os gráficos I × t dos quatro relés.
 
 ### Roteiro 8. Ajustes de campo e edição de ajustes
 
@@ -108,17 +108,17 @@ Em **Configurações**, troque para **Ajustes de campo (extra)** e repita os rot
 | Item do TCC | Onde ver no site |
 |---|---|
 | Fig. 4.2 (topologia) e Fig. 4.3 (recomposição) | diagrama; Faltas base, **Falta em T1** |
-| Tabs. 4.1, 4.2, 4.4 a 4.6 (cabos, cargas, impedâncias) | painel, Trecho da rede; dica do diagrama; Tutoriais, Carregamento dos trechos |
-| Tab. 4.7 e Fig. 4.6 (curtos) | Tutoriais, Curtos-circuitos nas barras; painel, Informações da falta, para qualquer ponto |
-| Tab. 4.8 (TCs) | Tutoriais, TCs: curto e carga máximos por relé |
-| Tabs. 4.9 a 4.12 e seção 4.7.3 (critérios e pontos críticos) | Tutoriais, Critérios; roteiro 3 |
-| Tab. 4.13 (ajustes) | Tutoriais, Tabela de ajustes dos relés (base) |
-| Figs. 4.9 a 4.13 (coordenogramas) | Tutoriais, Coordenogramas por alimentador |
-| Fig. 2.3 e Tab. 2.1 (curvas) | Tutoriais, Famílias de curvas de tempo inverso |
+| Tabs. 4.1, 4.2, 4.4 a 4.6 e Fig. 4.5 (cabos, cargas, impedâncias, cruzetas) | painel, Trecho da rede; Tutoriais, Dados da rede e validação |
+| Tab. 4.7 e Fig. 4.6 (curtos) | Tutoriais, Dados da rede e validação; painel, Informações da falta, para qualquer ponto |
+| Tab. 4.8 (TCs) | Tutoriais, Dados da rede e validação |
+| Tabs. 4.9 a 4.12 e seção 4.7.3 (critérios e pontos críticos) | Tutoriais, Proteção de sobrecorrente; painel, Informações da falta, Critérios; roteiro 3 |
+| Tab. 4.13 (ajustes) | Configurações, Tabela de ajustes (base) |
+| Figs. 4.9 a 4.13 (coordenogramas) | painel, Informações da falta, Por alimentador |
+| Fig. 2.3 e Tab. 2.1 (curvas) | Tutoriais, Proteção de sobrecorrente |
 | Cap. 3 (50BF, seletividade lógica, religamento) | Configurações, Funções IEC 61850; roteiros 3 e 4; Passo a passo |
-| Tab. 5.1 (datasets GOOSE) | Tutoriais, Datasets GOOSE |
-| Seção 5.5 e Apêndice A | Tutoriais, Sobrecorrente: curvas e pontos medidos |
-| Seções 5.6 e 5.7, Apêndices B e C | Tutoriais, Religamento, seletividade lógica e 50BF; Diagrama de tempos |
+| Tab. 5.1 (datasets GOOSE) | Tutoriais, IEC 61850 |
+| Seção 5.5 e Apêndice A | Tutoriais, Ensaios de laboratório (sobrecorrente) |
+| Seções 5.6 e 5.7, Apêndices B e C | Tutoriais, Ensaios de laboratório; Diagrama de tempos |
 | Anexo A (ANAFAS) | impedâncias das SEs ESB e AGF (Fontes e premissas) |
 | Anexo B (ajustes de campo) | Configurações, Ajustes de campo (extra) |
 

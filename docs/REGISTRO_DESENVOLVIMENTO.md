@@ -331,3 +331,60 @@ Os modelos e os números não mudaram: os 25 testes passam e, em `docs/VALIDACAO
 Saíram da tela principal a barra de status, as abas Como usar, Seleção, Eventos, Proteção e IEC 61850 e o rodapé de fontes. O conteúdo foi redistribuído entre o painel, Configurações e Tutoriais. Clicar em um elemento no modo Faltas base só mostra os dados dele; aplicar falta, manobrar ou travar disjuntor passa a ser feito em Inserção manual, como no simulador da Equipe 2.
 
 Os modelos e os resultados não mudaram (25 testes).
+
+## 18. Nona sessão: tela fixa, painel no estilo do simulador da Equipe 2 e tutoriais de ajuda
+
+**Pedido (nove itens):** painel sem rolagem da página, com a rede inteira à vista; chave de correntes de volta; velocidade em controle deslizante; falta escolhida só começa com o play; passo a passo mais animado e didático; informações da falta e trecho da rede no estilo do simulador da Equipe 2, com imagens; tutoriais só com ajuda, sem itens configuráveis nem imagens desproporcionais; interruptor animado de tema; deixar o sistema mais bonito.
+
+| Item | Agora |
+|---|---|
+| Tela | no computador a página não rola: cabeçalho, abas e barra fixos, diagrama ajustado à altura da janela, painel com rolagem interna (testado em 1440×900 e 1366×768) |
+| Correntes | chave "Correntes nos trechos" de volta na legenda, sincronizada com Configurações |
+| Velocidade | botão que abre um controle deslizante de 0,25x a 5x, com marcas em 0,25x, 0,5x, 1x, 2x, 3x e 5x e valores intermediários |
+| Início | escolher uma falta prepara a simulação em t = 0; o play pisca até ser pressionado |
+| Passo a passo | resumo em três cartões e linha de etapas que acende com a animação; o ciclo de religamento é uma serpentina de nós (aberturas, religamentos, bloqueio), com o tempo morto nas ligações; etapas futuras mostram só o título |
+| Informações da falta | cartões com cabeçalho: localização e tipo, impedância de Thévenin no ponto e correntes calculadas, atuação e ajustes do relé que abriu, curva tempo × corrente (relé que atuou ou caminho completo), relés do caminho |
+| Trecho da rede | identificação e topologia (alimentador, suprimento, socorro), condutor e carregamento, desenho da estrutura com cotas e DMG, impedâncias do trecho e por km, chaves de isolamento e socorro |
+| Tutoriais | nove tópicos de ajuda com Anterior e Próximo; tabela de ajustes, parâmetros, critérios e coordenogramas por alimentador saíram dos tutoriais (ficam em Configurações e no painel); gráfico de curvas limitado a 460 px |
+| Tema | interruptor com sol e lua e animação do botão |
+| Aparência | fonte Inter no texto e JetBrains Mono nos números; valores em destaque de cor; pílulas de estado |
+
+### 18.1 Geometria das estruturas
+
+O TCC calculou as impedâncias dos cabos com o arranjo das cruzetas padronizadas da Coelce (cruzeta normal N1 para cabos nus; espaçador da rede compacta para cabo protegido) e mostra as duas com cotas. Na N1, os isoladores ficam a 900 mm à esquerda do poste e a 300 mm e 900 mm à direita: Dab = 1,20 m, Dbc = 0,60 m, Dac = 1,80 m e DMG = 1,090 m. No espaçador, Dab = 305 mm e Dac = 285 mm (Dbc igual por simetria), DMG ≈ 0,292 m. O simulador da Equipe 2 usa os mesmos valores. O desenho é atribuído pelo cabo de cada trecho: Spacer 240 mm² no espaçador e os demais na N1.
+
+## 19. Décima sessão: figuras reais das estruturas e pasta de fontes
+
+**Pedido:** explicar por que as estruturas tinham sido desenhadas em vez de usar a imagem do padrão da Coelce/Enel, procurar as imagens reais da cruzeta N1 e do espaçador e adotar no repositório o formato do repositório da Equipe 2, com a pasta `fontes/` (TCC e tarefa do Classroom).
+
+**Por que eram desenhos.** O agente desenhou as estruturas em SVG a partir das cotas do TCC sem procurar as figuras oficiais. O desenho garantia as cotas usadas no cálculo e se adaptava ao tema escuro, mas tinha um ponto fraco: o espaçador era um esquema fora de escala, sem a forma real da peça. Faltou verificar que a própria figura do TCC (adaptada da Coelce) já era a fonte das cotas e podia ser usada com a citação.
+
+**Busca das imagens oficiais.**
+
+| Estrutura | Documento | Situação |
+|---|---|---|
+| Cruzeta N1 (tangente, normal) | desenho 031.042 do padrão PE-C 031 (Coelce/Enel CE, rev. 4, 2016), citado na ET nº 135 da Enel CE (2018) | a ET 135 está no site da Enel, mas o desenho não vem anexado; o PE-C 031 só aparece em cópias de terceiros (Scribd, PDFCoffee), que bloqueiam acesso automatizado e não foram usadas |
+| Espaçador losangular 15 kV | Enel, ET nº 2078 (PM-Br 530.01.3), versão 3, 2022, figura 1; vale para Enel CE, GO, RJ e SP | publicado no site da Enel; a figura foi recortada e entra no tutorial com a fonte e o link |
+
+A ET 2078 deixa as distâncias entre os berços a cargo do fabricante (nota 2 da figura), então ela não traz Dab e Dac e não substitui as cotas do TCC no cálculo das impedâncias.
+
+**O que mudou.**
+
+- Painel *Trecho da rede* e tutorial *Dados da rede e validação*: os desenhos em SVG saíram e entraram os recortes da figura do TCC (cruzeta N1 e espaçador, extraídos do PDF a 300 dpi), com a legenda "Fonte: TCC de Rodrigues (2015), adaptado do padrão de estruturas da Coelce (atual Enel CE)". As figuras ficam sobre fundo branco nos dois temas.
+- Tutorial: figura do espaçador losangular da ET 2078 da Enel, com a fonte e o link do documento, e nota sobre a N1 oficial não publicada.
+- `assets/img/`: as três figuras em PNG de 16 tons de cinza (10 a 54 KiB). O gerador de arquivo único passou a embutir essas imagens como data URI.
+- `fontes/`: TCC (versão pós-defesa, revisão 3) e tarefa do Classroom, os mesmos arquivos do repositório da Equipe 2, com um `README.md` que descreve cada um e lista as normas da Enel só por link.
+- `README.md`: árvore da estrutura do repositório no formato da Equipe 2, referência às normas da Enel e nota de que `fontes/` e `assets/img/` não estão sob a licença MIT.
+
+A pasta `docs/` manteve o nome (a Equipe 2 usa `documentacao/`) para não quebrar os links já publicados.
+
+### 19.1 Pranchas técnicas no estilo da Equipe 2
+
+**Pedido:** deixar as figuras das estruturas mais vivas, como a prancha do simulador da Equipe 2 (folha com moldura, cores, cotas definidas e legenda), chegando o mais perto possível dela.
+
+As figuras em preto e branco do TCC deram lugar a pranchas em SVG no mesmo estilo: folha branca com moldura dupla, cotas com setas e rótulo em caixa, fases A, B e C em vermelho, azul e verde, isoladores de pino em porcelana marrom, poste e cruzeta de concreto, linha de terra hachurada e selo com o nome da estrutura e a DMG. Na rede compacta: poste lateral, braço tipo C de aço, mensageiro (M), espaçador de polímero marrom com centro vazado e aletas, e cabos com cobertura. Abaixo de cada prancha há uma legenda. A figura original do TCC continua no painel, recolhida em "Figura original do TCC", e aparece aberta no tutorial.
+
+Duas diferenças em relação à prancha da Equipe 2, porque ela diverge do TCC:
+
+- Na N1 da Equipe 2 o poste fica a cerca de 1,0 m da fase A e 0,2 m da fase B, com a cruzeta deslocada. O TCC dá 900 mm e 300 mm; aqui o poste fica nessas posições e a cruzeta é centrada nele, com as fases externas simétricas (900 mm para cada lado).
+- No espaçador, a figura do TCC é esquemática: as cotas de 130 mm e 400 mm até o mensageiro não fecham com 305 mm entre A e B e 285 mm até C (dariam cerca de 310 mm de A até C, e 200 mm em vez de 260 mm do mensageiro até B). A prancha posiciona as fases por Dab, Dac e Dbc, que são os valores que entram na DMG, e não mostra as cotas até o mensageiro.

@@ -1,5 +1,5 @@
 /*
- * Gera uma versão do simulador em arquivo HTML único (CSS e JS embutidos),
+ * Gera uma versão do simulador em arquivo HTML único (CSS, JS e imagens embutidos),
  * útil para enviar por e-mail ou abrir sem servidor.
  *
  *   node tools/build-standalone.js                 -> dist/aquiraz-self-healing.html
@@ -22,6 +22,9 @@ html = html.replace(/<script src="(js\/[^"]+)"><\/script>/g, (m, src) => {
   const code = fs.readFileSync(path.join(root, src), 'utf8').replace(/<\/script/gi, '<\\/script');
   return `<script>\n/* ${src} */\n${code}\n</script>`;
 });
+
+// imagens referenciadas pelo código (assets/img/...) entram como data URI
+html = html.replace(/assets\/img\/[\w.-]+\.png/g, (rel) => `data:image/png;base64,${fs.readFileSync(path.join(root, rel)).toString('base64')}`);
 
 if (fragment) {
   const head = html.match(/<head>([\s\S]*?)<\/head>/)[1]

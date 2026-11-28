@@ -8,6 +8,8 @@ A referência principal é o TCC de Mário Sérgio de Lima Rodrigues (UFC, 2015)
 
 **Acesso pela web:** <https://douglas-fdbs.github.io/Web-based-Self-Healing-Simulator/> (GitHub Pages, publicado a partir da branch `main`; veja a seção *Publicação no GitHub Pages*).
 
+**Fontes do trabalho:** a pasta [`fontes/`](fontes/) traz o TCC de Rodrigues (2015) e a tarefa da disciplina no Classroom, como no repositório da Equipe 2.
+
 **Guia de uso passo a passo:** [`docs/GUIA_DE_USO.md`](docs/GUIA_DE_USO.md) (o resumo está na aba *Tutoriais* do site). Ele explica cada parte da tela, traz roteiros com o que se obtém em cada um e indica onde está cada figura e tabela do TCC.
 
 ## Como executar
@@ -43,7 +45,7 @@ Configuração, feita uma vez por quem administra o repositório:
 
 **Rede.** Topologia da Fig. 4.2 do TCC ("Topologia do sistema de distribuição Aquiraz"), com os dados elétricos das Tabs. 4.1 a 4.13 e dos Anexos A e B de Rodrigues (2015).
 
-**Interface.** Segue a organização do simulador da Equipe 2: cabeçalho (Exportar PNG e tema claro ou escuro), abas de modo (Faltas base, Inserção manual, Configurações e Tutoriais), barra de controles do modo e o diagrama. Ao abrir, o site mostra só o diagrama e as faltas para escolher. Depois de iniciar uma falta aparecem a reprodução (velocidade de 0,25x a 5x) e o painel recolhível *Informações técnicas*, com as abas Passo a passo, Informações da falta (correntes, relés e coordenograma) e Trecho da rede. Configurações e Tutoriais abrem em página própria. Os textos do site descrevem o conteúdo sem citar números de figuras e tabelas do TCC.
+**Interface.** Segue a organização do simulador da Equipe 2: cabeçalho (Exportar PNG e tema claro ou escuro), abas de modo (Faltas base, Inserção manual, Configurações e Tutoriais), barra de controles do modo e o diagrama. Ao abrir, o site mostra só o diagrama e as faltas para escolher. Ao escolher uma falta aparecem a reprodução (velocidade de 0,25x a 5x em controle deslizante; a simulação começa no play) e o painel recolhível *Informações técnicas*, com as abas Passo a passo (etapas animadas e religamento em serpentina), Informações da falta (impedância no ponto, relé que atuou, curva tempo × corrente) e Trecho da rede (condutor, carregamento, geometria da estrutura e chaves). No computador a tela é fixa: a rede aparece inteira e só o painel rola. Configurações e Tutoriais abrem em página própria. Os textos do site descrevem o conteúdo sem citar números de figuras e tabelas do TCC.
 
 **Contingências.** Falta em qualquer ponto de qualquer trecho (clique no diagrama): trifásica, bifásica, fase-terra franca, fase-terra mínima (Rc = 100 Ω) ou com resistência definida pelo usuário; permanente ou temporária. Também perda de subestação, falta no barramento de 13,8 kV da SE AQZ, falha de abertura de disjuntor e comandos manuais de abrir/fechar com intertravamento contra paralelismo.
 
@@ -91,24 +93,33 @@ Extras, para comparação, sem substituir a base:
 - **Anexo B** (ajustes de campo), em *Configurações*, *Conjunto de ajustes*. O Anexo B não informa os atrasos do 50/50N: usam-se 0,1 s nos alimentadores (OAP 165/2013) e os atrasos da Tab. 4.13 nos religadores de linha;
 - **ajustes do laboratório** (arquivo do SEL-751), só nos ensaios de laboratório.
 
-## Estrutura
+## Estrutura do repositório
 
-```
-index.html                 interface (abre direto no navegador)
-css/style.css              estilos com tema claro e escuro
-js/core/                   motor de cálculo, sem dependência de interface
-  complex.js               aritmética complexa
-  network.js               grafo da rede, energização, zonas, fluxo de carga
-  shortcircuit.js          curto-circuito por componentes simétricas
-  protection.js            curvas IEC, elementos 50/51, ciclo 79, grupos de ajuste
-  simulator.js             simulador de eventos discretos (proteção, GOOSE, 50BF, 79, SRA)
-  selfhealing.js           localização, isolamento e restauração
-js/data/                   dados da rede, ensaios e conteúdo do Guia, com a origem de cada valor
-js/ui/                     diagrama SVG, gráficos, painéis e janelas flutuantes
-js/app.js                  controlador da interface e reprodução animada
-tests/validation.test.js   validação automática (node --test)
-tools/                     relatório de validação e gerador de arquivo único
-docs/                      guia de uso, metodologia, validação e registro do desenvolvimento
+```text
+Web-based-Self-Healing-Simulator/
+├── index.html                 interface (abre direto no navegador; publicada no GitHub Pages)
+├── css/style.css              estilos com tema claro e escuro
+├── assets/img/                figuras das estruturas (recortes do TCC e da ET 2078 da Enel)
+├── js/
+│   ├── core/                  motor de cálculo, sem dependência de interface
+│   │   ├── complex.js         aritmética complexa
+│   │   ├── network.js         grafo da rede, energização, zonas, fluxo de carga
+│   │   ├── shortcircuit.js    curto-circuito por componentes simétricas
+│   │   ├── protection.js      curvas IEC, elementos 50/51, ciclo 79, grupos de ajuste
+│   │   ├── coordination.js    verificação dos critérios de coordenação
+│   │   ├── simulator.js       simulador de eventos discretos (proteção, GOOSE, 50BF, 79, SRA)
+│   │   └── selfhealing.js     localização, isolamento e restauração
+│   ├── data/                  dados da rede, ensaios e tutoriais, com a origem de cada valor
+│   ├── ui/                    diagrama SVG, gráficos, painéis, janelas e exportação PNG
+│   └── app.js                 controlador da interface e reprodução animada
+├── tests/validation.test.js   validação automática (node --test)
+├── tools/                     relatório de validação e gerador de arquivo único
+├── docs/                      guia de uso, metodologia, validação e registro do desenvolvimento
+├── fontes/                    documentos de base do trabalho
+│   ├── README.md              o que é cada arquivo e normas da Enel referenciadas
+│   ├── Tarefa Classroom.pdf   tarefa da disciplina, com o artigo alvo e a divisão das equipes
+│   └── TCC_MarioSergio_2015_pós defesa (revisão 3).pdf   monografia de base (SE Aquiraz)
+└── README.md
 ```
 
 Os arquivos de `js/core` e `js/data` funcionam tanto no navegador quanto no Node.js, o que permite testar o motor sem a interface.
@@ -131,8 +142,10 @@ Divergências encontradas nas próprias fontes (por exemplo, o comprimento de T9
 - NOBRE, F. W. de M. *Estudo para a definição dos grupos de ajuste da proteção da rede de distribuição Aquiraz*. Monografia (Graduação em Engenharia Elétrica), Universidade Federal do Ceará, Fortaleza, 2013. (Critério de recomposição pela maior carga restabelecida e grupos de ajuste por contingência, adotados no TCC. A primeira topologia, Fig. 4.1, foi implementada nas versões iniciais e removida a pedido da equipe.)
 - VIEIRA, R. B. *Estudo das proteções para implantação no projeto piloto de redes inteligentes da Companhia Energética do Ceará em Aquiraz*. Monografia (Graduação em Engenharia Elétrica), Universidade Federal do Ceará, Fortaleza, 2015. (Citado no TCC como Vieira, 2015.)
 - Pasta ARTIGO_REI (Google Drive da equipe): planilha de cálculos do TCC, arquivo de ajustes dos relés SEL-751 dos ensaios, relatórios da mala Conprove CE-6006, OAP 165/2013 da SE AQZ e estudos do ProteCAD.
+- ENEL. Especificação Técnica nº 2078: *Espaçadores para Rede Compacta (PM-Br 530.01.3)*. Versão 3, 2022. (Figura do espaçador losangular no tutorial de dados.)
+- ENEL DISTRIBUIÇÃO CEARÁ. Especificação Técnica nº 135: *Rede de Distribuição Aérea de Média Tensão*. Versão 1, 2018. (Nomenclatura das estruturas; N1 = cruzeta normal, tangente.)
 - IEC 61850-5 e IEC 61850-8-1 (requisitos de comunicação e mapeamento GOOSE); IEC 60255-151 (curvas de tempo inverso).
 
 ## Licença
 
-MIT.
+Código sob a licença MIT. Os documentos da pasta `fontes/` e as figuras de `assets/img/` (recortes do TCC e da especificação da Enel) pertencem aos seus autores e aparecem aqui como citação, com a fonte indicada.

@@ -85,6 +85,8 @@
   app.setShowCurrents = (v) => {
     app.showCurrents = !!v;
     app.diagram.setShowCurrents(app.showCurrents);
+    const c = $('showCur');
+    if (c) c.checked = app.showCurrents;
   };
 
   // ------------------------------------------------------------- cenário
@@ -164,6 +166,7 @@
   app.siapCtx = () => ({ cause: app.cause });
   app.swLabel = (id) => (app.model.switches[id] ? app.model.switches[id].label || id : id);
   app.hasSim = () => !!(app.result && !app.result.idle);
+  app.isPlaying = () => player.playing;
 
   // barramento da própria SE (alimentado sem passar por trechos)
   app.busSource = (nodeId) => {
@@ -194,7 +197,7 @@
     app.panelOpen = true;
     app.panelCollapsed = false;
     app.infoTab = 'passos';
-    player.load(res, true);
+    player.load(res, false, true); // espera o play
     app.renderAll();
     return res;
   }
@@ -263,7 +266,7 @@
     app.panelOpen = true;
     app.panelCollapsed = false;
     app.infoTab = 'passos';
-    player.load(res, true);
+    player.load(res, false, true);
     app.renderAll();
     app.openWin('ensaio');
   };
@@ -381,14 +384,57 @@
         iconBtn('btnPlay', 'Reproduzir ou pausar (barra de espaço)', player.playing ? ICON.pause : ICON.play, () => togglePlay()),
         iconBtn('btnEnd', 'Ir para o fim da simulação', ICON.end, () => player.toEnd()));
     }
-    const speed = el('select', { id: 'speedSel', 'aria-label': 'Velocidade de reprodução', title: 'Velocidade de reprodução' },
-      [0.25, 0.5, 1, 2, 3, 5].map((v) => el('option', { value: String(v), selected: app.speed === v ? true : null, text: `${String(v).replace('.', ',')}x` })));
-    speed.addEventListener('change', () => { app.speed = Number(speed.value) || 1; SH.ui.storeSet('aqz-sh-speed', app.speed); });
-    box.append(speed);
+    box.append(speedControl());
     if (app.hasSim()) box.append(el('span', { class: 'clock', id: 'clock', text: clockText() }));
     return box;
   }
   const sep = () => el('span', { class: 'tb-sep', 'aria-hidden': 'true' });
+
+  // Velocidade: botão que abre um controle deslizante de 0,25x a 5x. As marcas
+  // ficam igualmente espaçadas e o valor varia continuamente entre elas.
+  const SPEED_TICKS = [0.25, 0.5, 1, 2, 3, 5];
+  const speedFmt = (v) => `${fmt.num(v, v < 1 || v % 1 ? 2 : 0).replace(/,?0+$/, '')}x`;
+  const posOf = (v) => {
+    for (let i = 0; i < SPEED_TICKS.length - 1; i++) {
+      const a = SPEED_TICKS[i]; const b = SPEED_TICKS[i + 1];
+      if (v <= b) return (100 / (SPEED_TICKS.length - 1)) * (i + (v - a) / (b - a));
+    }
+    return 100;
+  };
+  const valOf = (pos) => {
+    const seg = 100 / (SPEED_TICKS.length - 1);
+    const i = Math.min(SPEED_TICKS.length - 2, Math.floor(pos / seg));
+    const f = (pos - i * seg) / seg;
+    const v = SPEED_TICKS[i] + f * (SPEED_TICKS[i + 1] - SPEED_TICKS[i]);
+    return Math.round(v * 20) / 20;
+  };
+  function setSpeed(v) {
+    app.speed = Math.max(0.25, Math.min(5, v));
+    SH.ui.storeSet('aqz-sh-speed', app.speed);
+    document.querySelectorAll('.speed-val').forEach((n) => { n.textContent = speedFmt(app.speed); });
+  }
+  function speedControl() {
+    const wrap = el('div', { class: 'speed' });
+    const btn = el('button', { type: 'button', class: 'btn speed-btn speed-val', 'aria-haspopup': 'true', 'aria-expanded': 'false', title: 'Velocidade da simulação', text: speedFmt(app.speed) });
+    const range = el('input', { type: 'range', min: 0, max: 100, step: 1, value: posOf(app.speed), 'aria-label': 'Velocidade da simulação' });
+    range.addEventListener('input', () => setSpeed(valOf(Number(range.value))));
+    const pop = el('div', { class: 'speed-pop', hidden: true },
+      el('div', { class: 'speed-head' }, el('span', { text: 'Velocidade da simulação' }), el('b', { class: 'speed-val', text: speedFmt(app.speed) })),
+      range,
+      el('div', { class: 'speed-ticks' }, SPEED_TICKS.map((v) => el('button', {
+        type: 'button', class: 'speed-tick', onclick: () => { setSpeed(v); range.value = posOf(v); },
+      }, speedFmt(v)))));
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      pop.hidden = !pop.hidden;
+      btn.setAttribute('aria-expanded', pop.hidden ? 'false' : 'true');
+      if (!pop.hidden) range.focus();
+    });
+    pop.addEventListener('click', (e) => e.stopPropagation());
+    wrap.append(btn, pop);
+    return wrap;
+  }
+  document.addEventListener('click', () => document.querySelectorAll('.speed-pop').forEach((p) => { p.hidden = true; }));
 
   function renderToolbar() {
     const tb = $('toolbar');
@@ -515,6 +561,9 @@
       item(el('span', { class: 'ln', style: { background: 'var(--goose-sl)' } }), 'GOOSE bloqueio'),
       item(el('span', { class: 'ln', style: { background: 'var(--goose-bf)' } }), 'GOOSE 50BF'),
     );
+    const cur = el('input', { type: 'checkbox', id: 'showCur', checked: app.showCurrents ? true : null });
+    cur.addEventListener('change', () => app.setShowCurrents(cur.checked));
+    lg.append(el('label', { class: 'switch legend-sw', for: 'showCur' }, cur, 'Correntes nos trechos'));
   }
 
   // ------------------------------------------------------------- reprodução
@@ -527,11 +576,12 @@
       player.hold = 0.3;
     }
     setPlayIcon();
+    renderSide();
   }
 
   const player = {
     res: null, idx: 0, playing: false, hold: 0, logPtr: 0, goosePtr: 0, lastTs: 0,
-    load(res, autoplay) {
+    load(res, autoplay, keepStart) {
       app.result = res;
       this.res = res;
       this.idx = 0;
@@ -542,7 +592,7 @@
       app.diagram.clearGoose();
       app.diagram.render(res.snaps[0]);
       this.playing = !!autoplay && res.snaps.length > 1;
-      if (!this.playing && !res.idle) this.toEnd();
+      if (!this.playing && !res.idle && !keepStart) this.toEnd();
       setPlayIcon();
       this.frame(true);
     },
@@ -623,7 +673,10 @@
 
   function setPlayIcon() {
     const b = $('btnPlay');
-    if (b) b.innerHTML = player.playing ? ICON.pause : ICON.play;
+    if (!b) return;
+    b.innerHTML = player.playing ? ICON.pause : ICON.play;
+    // destaca o play enquanto a simulação espera para começar
+    b.classList.toggle('attn', !player.playing && app.hasSim() && app.pt <= 1e-9);
   }
 
   function loop(ts) {
@@ -660,11 +713,8 @@
   function paintThemeBtn() {
     const b = $('btnTheme');
     const dark = effTheme() === 'dark';
-    b.title = dark ? 'Mudar para o tema claro' : 'Mudar para o tema escuro';
-    b.setAttribute('aria-label', b.title);
-    b.innerHTML = dark
-      ? '<svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="3.2"/><path d="M7.3 0h1.4v2.6H7.3zM7.3 13.4h1.4V16H7.3zM0 7.3h2.6v1.4H0zM13.4 7.3H16v1.4h-2.6zM2.1 3.1l1-1 1.8 1.8-1 1zM11.1 12.1l1-1 1.8 1.8-1 1zM2.1 12.9l1.8-1.8 1 1-1.8 1.8zM11.1 3.9l1.8-1.8 1 1-1.8 1.8z"/></svg>'
-      : '<svg viewBox="0 0 16 16"><path d="M6.2 1.2a6.8 6.8 0 1 0 8.6 8.6A5.6 5.6 0 0 1 6.2 1.2z"/></svg>';
+    b.setAttribute('aria-checked', dark ? 'true' : 'false');
+    b.title = dark ? 'Tema escuro (clique para o claro)' : 'Tema claro (clique para o escuro)';
   }
   function initTheme() {
     const saved = SH.ui.storeGet(THEME_KEY, null);
@@ -683,7 +733,7 @@
     loadOptions();
     initTheme();
     app.speed = Number(SH.ui.storeGet('aqz-sh-speed', 1)) || 1;
-    if (![0.25, 0.5, 1, 2, 3, 5].includes(app.speed)) app.speed = 1;
+    if (!(app.speed >= 0.25 && app.speed <= 5)) app.speed = 1;
     $('btnPng').addEventListener('click', () => exportPng());
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && SH.ui.windows.closeTop()) return;
