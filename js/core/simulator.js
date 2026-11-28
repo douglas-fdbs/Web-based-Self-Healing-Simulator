@@ -370,7 +370,7 @@
     (input.script || []).forEach((ev) => push(ev.t || 0, 'script', Object.assign({}, ev)));
     evaluate();
     if (relaysOff.size) addLog('info', `Relés fora de serviço neste ensaio: ${[...relaysOff].map((r) => swLabel(relays[r] ? relays[r].sw : r)).join(', ')}.`);
-    if (slQualityFail) addLog('info', 'Mensagens de seletividade lógica indisponíveis: pela supervisão da qualidade da mensagem (Fig. 3.8), os relés que as recebem ficam com o 50 bloqueado e atuam pela curva 51.');
+    if (slQualityFail) addLog('info', 'Mensagens de seletividade lógica indisponíveis: pela supervisão da qualidade da mensagem, os relés que as recebem ficam com o 50 bloqueado e atuam pela curva 51.');
     snapshot('Estado inicial');
 
     // ----- laço principal -----

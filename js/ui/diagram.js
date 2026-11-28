@@ -3,8 +3,9 @@
  *
  * Convenções visuais (as mesmas das figuras do TCC):
  *   quadrado vermelho = equipamento fechado; verde = aberto.
- * O traço animado indica o sentido do fluxo e tem a cor da subestação que
- * alimenta o trecho; a velocidade cresce com a corrente. Trechos sem tensão
+ * O traço animado (visível com "Correntes nos trechos" ligado) indica o
+ * sentido do fluxo e tem a cor da subestação que alimenta o trecho; a
+ * velocidade cresce com a corrente. Trechos sem tensão
  * ficam cinza tracejados. O caminho da corrente de falta aparece em vermelho.
  */
 (function (global) {
@@ -260,7 +261,8 @@
     bolt.style.display = 'none';
 
     let lastSnap = null;
-    let showCurrents = false;
+    let showCurrents = true;
+    svgEl.classList.add('flow-on');
 
     function segTip(s) {
       const snap = lastSnap;
@@ -420,7 +422,7 @@
     }
 
     function clearGoose() { while (gGoose.firstChild) gGoose.removeChild(gGoose.firstChild); }
-    function setShowCurrents(v) { showCurrents = v; if (lastSnap) render(lastSnap); }
+    function setShowCurrents(v) { showCurrents = v; svgEl.classList.toggle('flow-on', !!v); if (lastSnap) render(lastSnap); }
 
     return { render, updateCountdowns, setSelection, flash, goose, clearGoose, setShowCurrents, pointAt };
   }

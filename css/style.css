@@ -32,7 +32,7 @@
   --font-body: "Barlow", system-ui, "Segoe UI", Roboto, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
   --radius: 6px;
-  --side-w: 400px;
+  --side-w: 430px;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
@@ -114,8 +114,11 @@ select, input[type="number"], input[type="text"] {
 .clock { font-family: var(--font-mono); font-size: 1.05rem; padding: 4px 10px; border-radius: var(--radius); background: var(--bg); border: 1px solid var(--line); min-width: 9.5ch; text-align: right; }
 
 /* ---------- área principal ---------- */
-.layout { display: grid; grid-template-columns: minmax(0, 1fr) var(--side-w); gap: 14px; padding-top: 14px; align-items: start; }
-@media (max-width: 1100px) { .layout { grid-template-columns: minmax(0, 1fr); } }
+.layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; padding-top: 12px; align-items: start; }
+.layout.with-side { grid-template-columns: minmax(0, 1fr) var(--side-w); }
+.layout.with-rail { grid-template-columns: minmax(0, 1fr) 46px; }
+@media (max-width: 1100px) { .layout.with-side, .layout.with-rail { grid-template-columns: minmax(0, 1fr); } }
+[hidden] { display: none !important; }
 .stage { min-width: 0; display: flex; flex-direction: column; gap: 10px; }
 .card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); }
 .diagram-wrap { position: relative; overflow-x: auto; padding: 6px; }
@@ -131,6 +134,83 @@ select, input[type="number"], input[type="text"] {
 .chip.crit { border-color: var(--crit); color: var(--crit); }
 .chip.ok { border-color: var(--ok); color: var(--ok); }
 .chip.assumed { border-color: var(--warn); color: var(--warn); }
+
+/* abas de modo (Faltas base, Inserção manual, Configurações, Tutoriais) */
+.modebar {
+  display: flex; gap: 2px; overflow-x: auto; margin-inline: calc(-1 * max(16px, env(safe-area-inset-left, 0px))) calc(-1 * max(16px, env(safe-area-inset-right, 0px)));
+  padding: 6px max(16px, env(safe-area-inset-right, 0px)) 0 max(16px, env(safe-area-inset-left, 0px)); background: var(--panel); border-bottom: 1px solid var(--line);
+}
+.modebar button {
+  flex: none; border: 1px solid transparent; border-bottom: 0; background: transparent; cursor: pointer; padding: 8px 14px 9px;
+  border-radius: var(--radius) var(--radius) 0 0; font-family: var(--font-display); font-weight: 600; font-size: .95rem; color: var(--muted); margin-bottom: -1px;
+}
+.modebar button[aria-selected="true"] { color: var(--ink); background: var(--bg); border-color: var(--line); }
+/* barra de controles do modo */
+.toolbar {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px;
+  margin-inline: calc(-1 * max(16px, env(safe-area-inset-left, 0px))) calc(-1 * max(16px, env(safe-area-inset-right, 0px)));
+  padding: 8px max(16px, env(safe-area-inset-right, 0px)) 8px max(16px, env(safe-area-inset-left, 0px)); background: var(--bg); border-bottom: 1px solid var(--line);
+}
+.tb-sep { width: 1px; align-self: stretch; background: var(--line); }
+.tb-hint { flex: 1 1 220px; }
+.field-inline { display: inline-flex; align-items: center; gap: 6px; font-size: .84rem; color: var(--muted); }
+.case-list { display: flex; flex-wrap: wrap; gap: 4px; min-width: 0; }
+.case-btn {
+  flex: none; cursor: pointer; border: 1px solid transparent; background: transparent; border-radius: var(--radius);
+  padding: 6px 10px; font-family: var(--font-display); font-weight: 600; font-size: .9rem; white-space: nowrap; color: var(--ink);
+}
+.case-btn:hover { border-color: var(--line); background: var(--panel); }
+.case-btn[aria-pressed="true"] { background: var(--ink); color: var(--panel); }
+@media (max-width: 720px) { .case-list { flex-wrap: nowrap; overflow-x: auto; flex: 1 1 100%; } .tb-sep { display: none; } }
+/* aviso flutuante sobre o diagrama */
+.toast {
+  position: absolute; left: 50%; top: 12px; transform: translateX(-50%); z-index: 6; max-width: min(520px, 90%);
+  background: var(--ink); color: var(--panel); padding: 8px 12px; border-radius: var(--radius); font-size: .86rem; box-shadow: 0 6px 18px rgba(0,0,0,.2);
+}
+.legend .ln.dash { background: repeating-linear-gradient(90deg, var(--dead) 0 5px, transparent 5px 9px); }
+/* painel Informações técnicas */
+.side-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 8px 6px 14px; }
+.side-title { font-size: .72rem; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); font-family: var(--font-display); font-weight: 600; }
+.side.collapsed { width: 46px; }
+.side.collapsed .side-head { flex-direction: column; padding: 8px 4px; }
+.side.collapsed .side-title { writing-mode: vertical-rl; transform: rotate(180deg); order: 2; }
+.side.collapsed .tabs, .side.collapsed .tabpanel { display: none; }
+.metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.metric { background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius); padding: 6px 8px; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.m-lab { font-size: .66rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.m-val { font-family: var(--font-mono); font-size: .86rem; overflow-wrap: anywhere; }
+.step { border: 1px solid var(--line); border-radius: var(--radius); padding: 9px 11px; display: flex; flex-direction: column; gap: 6px; background: var(--panel); }
+.step.pending { opacity: .45; }
+.step-head { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+.step-head b { font-family: var(--font-display); font-weight: 600; font-size: .95rem; }
+.step-st { font-family: var(--font-mono); font-size: .68rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); white-space: nowrap; }
+.st-ok { color: var(--ok); } .st-warn { color: var(--warn); } .st-crit { color: var(--crit); } .st-info { color: var(--src-aqz); }
+.seq { display: flex; flex-wrap: wrap; gap: 4px; }
+.seq-chip { font-family: var(--font-mono); font-size: .72rem; padding: 2px 7px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg); }
+.seq-chip.open { border-color: var(--crit); color: var(--crit); }
+.seq-chip.close, .seq-chip.ok { border-color: var(--ok); color: var(--ok); }
+.seq-chip.lock { border-color: var(--crit); background: var(--crit); color: var(--panel); }
+.seq-chip.fut { opacity: .4; }
+.log-box summary { cursor: pointer; font-family: var(--font-display); font-weight: 600; font-size: .9rem; padding: 4px 0; }
+/* páginas: Configurações e Tutoriais */
+.page { padding: 16px 18px 22px; display: flex; flex-direction: column; gap: 16px; }
+.page-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 10px; border-bottom: 1px solid var(--line); padding-bottom: 12px; }
+.page-head h2 { font-size: 1.3rem; }
+.page-head p { margin: 4px 0 0; }
+.page p { margin: 0; }
+.page-grid { columns: 3 330px; column-gap: 14px; }
+.page-grid > .cfg-card { break-inside: avoid; margin-bottom: 14px; }
+.cfg-card { border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px; background: var(--panel); }
+.cfg-card h3 { font-size: 1rem; }
+.tut { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 18px; align-items: start; }
+.tut-nav { display: flex; flex-direction: column; gap: 2px; position: sticky; top: 70px; }
+.tut-nav .eyebrow { margin-top: 10px; }
+.tut-link { text-align: left; border: 0; background: transparent; cursor: pointer; padding: 6px 8px; border-radius: var(--radius); font-size: .9rem; color: var(--ink); }
+.tut-link:hover { background: var(--bg); }
+.tut-link[aria-current="true"] { background: var(--ink); color: var(--panel); }
+.tut-body { min-width: 0; gap: 12px; }
+.tut-title { font-size: 1.15rem; }
+@media (max-width: 820px) { .tut { grid-template-columns: minmax(0, 1fr); } .tut-nav { position: static; } }
 
 /* linha do tempo indexada por evento */
 .timeline { padding: 8px 12px 10px; }
@@ -171,7 +251,7 @@ input[type="range"] { width: 100%; accent-color: var(--ink); }
 .example b { font-family: var(--font-display); font-weight: 600; font-size: .95rem; display: block; }
 .example span { font-size: .82rem; color: var(--muted); }
 .current-readout { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
-.current-readout div { background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius); padding: 6px 7px; }
+.current-readout > div { background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius); padding: 6px 7px; }
 .current-readout .lab { font-size: .68rem; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
 .current-readout .val { font-family: var(--font-mono); font-size: .92rem; font-variant-numeric: tabular-nums; }
 .current-readout .sel { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
@@ -246,7 +326,8 @@ tr.active td { background: color-mix(in srgb, var(--signal) 18%, transparent); }
 .seg-base { fill: none; stroke: var(--dead); stroke-width: 3.2; stroke-dasharray: 5 5; stroke-linejoin: round; }
 .seg.on .seg-base { stroke: var(--src); stroke-dasharray: none; stroke-width: 4.5; opacity: 1; }
 .seg-flow { fill: none; stroke: var(--panel); stroke-width: 2.2; stroke-dasharray: 3 17; stroke-linejoin: round; stroke-linecap: round; opacity: 0; }
-.seg.on .seg-flow { opacity: 1; animation: flow var(--dur, 1.2s) linear infinite; }
+/* o fluxo animado só aparece com "Correntes nos trechos" ligado */
+svg.flow-on .seg.on .seg-flow { opacity: 1; animation: flow var(--dur, 1.2s) linear infinite; }
 .seg.on.rev .seg-flow { animation-direction: reverse; }
 .seg.fpath .seg-base { stroke: var(--fault); opacity: .9; stroke-width: 6; }
 .seg.fpath .seg-flow { stroke: var(--panel); stroke-width: 2.6; }
@@ -312,7 +393,7 @@ tr.active td { background: color-mix(in srgb, var(--signal) 18%, transparent); }
 .op-tx { font-family: var(--font-mono); font-size: 9.5px; font-weight: 600; }
 
 @media (prefers-reduced-motion: reduce) {
-  .seg.on .seg-flow { animation: none; opacity: 0; }
+  svg.flow-on .seg.on .seg-flow { animation: none; opacity: 0; }
   .swg.flash rect.box { animation: none; }
 }
 

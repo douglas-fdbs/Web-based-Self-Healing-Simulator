@@ -24,7 +24,7 @@
   // Ajustes (Tabela 4.13). P(...) = fase, N(...) = neutro.
   // pickup = ajuste 51/51N (A), dial, inst = ajuste 50/50N (A), instDelay = atraso 50/50N (s)
   const P = (pickup, dial, inst, instDelay, curve = 'MI') => ({ pickup, dial, inst, instDelay, curve });
-  const one = (phase, ground, name = 'Grupo único (Tab. 4.13)') => [{ id: 'G1', name, phase, ground }];
+  const one = (phase, ground, name = 'Grupo único') => [{ id: 'G1', name, phase, ground }];
 
   // Carga pesada dos trechos T7, T10 e T11 (Tab. 4.2 informa só o total: 155 A).
   // Rateio proporcional ao comprimento (Tab. 4.5): premissa deste simulador.
@@ -49,9 +49,9 @@
 
   const scn = {
     id: 'tcc2015',
-    name: 'Fig. 4.2: rede do TCC (base)',
-    longName: 'Sistema de distribuição Aquiraz, topologia da Fig. 4.2 (Rodrigues, 2015)',
-    reference: 'RODRIGUES (2015), Cap. 4 e 5',
+    name: 'Rede do TCC',
+    longName: 'Sistema de distribuição Aquiraz, topologia estudada no TCC (Rodrigues, 2015)',
+    reference: 'RODRIGUES (2015), estudo de proteção da rede e ensaios de laboratório',
     base: { mva: 100, kv: 13.8 },
     ftMinOhms: 100, // resistência de contato que reproduz a coluna IccFTm da Tab. 4.7
     viewBox: [0, 0, 1180, 600],
@@ -192,7 +192,7 @@
       // sensível que 21I2 (24 A).
       RS7: {
         rtc: 300, cycle: '3I', deadTime: 11,
-        groups: one(P(513, 0.05, 1262.1, 0.05), P(22, 0.21, 480, 0.05), 'Grupo único (planilha + Tab. 4.12)'),
+        groups: one(P(513, 0.05, 1262.1, 0.05), P(22, 0.21, 480, 0.05), 'Grupo único (planilha e critério dos religadores de linha)'),
         ref: 'Planilha do TCC, aba AGF01I2 (fase); critérios da Tab. 4.12 (neutro e 79)',
         origin: 'planilha',
       },
@@ -205,11 +205,11 @@
     // Tempos mortos e RTC iguais aos da base. ESB, AGF e RS7 não constam do Anexo B.
     settingsSets: {
       anexoB: {
-        name: 'Anexo B (ajustes de campo)',
-        note: 'Ajustes de campo do Anexo B. Atrasos do 50/50N: 0,1 s nos alimentadores da SE AQZ (OAP 165/2013) e os da Tab. 4.13 nos religadores de linha, porque o Anexo B não os informa. 21S7, 21S1, 21I2 e RS7 mantêm os ajustes da base.',
+        name: 'Ajustes de campo',
+        note: 'Ajustes de campo da concessionária, anexados ao TCC. Atrasos do 50/50N: 0,1 s nos alimentadores da SE AQZ (ordem de ajuste OAP 165/2013) e os do estudo nos religadores de linha, porque os ajustes de campo não os informam. 21S7, 21S1, 21I2 e RS7 mantêm os ajustes da base.',
         relays: (() => {
-          const fd = () => ({ rtc: 500, cycle: '1I+2T', deadTime: 10, groups: one(P(500, 0.26, 5000, 0.10), P(26, 0.64, 3500, 0.10), 'Campo (Anexo B)'), ref: 'Anexo B; atraso do 50 pela OAP 165/2013' });
-          const ln = (cycle, deadTime, ph, gr) => ({ rtc: 300, cycle, deadTime, groups: one(ph, gr, 'Campo (Anexo B)'), ref: 'Anexo B; atraso do 50 adotado da Tab. 4.13' });
+          const fd = () => ({ rtc: 500, cycle: '1I+2T', deadTime: 10, groups: one(P(500, 0.26, 5000, 0.10), P(26, 0.64, 3500, 0.10), 'Ajuste de campo'), ref: 'Anexo B; atraso do 50 pela OAP 165/2013' });
+          const ln = (cycle, deadTime, ph, gr) => ({ rtc: 300, cycle, deadTime, groups: one(ph, gr, 'Ajuste de campo'), ref: 'Anexo B; atraso do 50 adotado da Tab. 4.13' });
           return {
             '21I7': fd(), '21I6': fd(), '21I5': fd(), '21I4': fd(),
             RS1: ln('3I', 11, P(450, 0.18, 2800, 0.05), P(24, 0.28, 480, 0.05)),
@@ -223,13 +223,13 @@
             RL3: {
               rtc: 300, cycle: '1I', deadTime: 13, ref: 'Anexo B (dois grupos, com ciclos diferentes); atrasos da Tab. 4.13',
               groups: [
-                { id: 'G1', name: 'Grupo 1, alimentado por AQ6 (Anexo B)', when: { upstreamNode: 'RL3b' }, cycle: '1I', deadTime: 13, phase: P(360, 0.06, 1260, 0.02), ground: P(20, 0.09, 90, 0.02) },
-                { id: 'G2', name: 'Grupo 2, alimentado por AQ5 (Anexo B)', when: { upstreamNode: 'RL3a' }, cycle: '2I', deadTime: 12, phase: P(240, 0.05, 1900, 0.03), ground: P(22, 0.05, 200, 0.03) },
+                { id: 'G1', name: 'Grupo 1, alimentado por AQ6 (campo)', when: { upstreamNode: 'RL3b' }, cycle: '1I', deadTime: 13, phase: P(360, 0.06, 1260, 0.02), ground: P(20, 0.09, 90, 0.02) },
+                { id: 'G2', name: 'Grupo 2, alimentado por AQ5 (campo)', when: { upstreamNode: 'RL3a' }, cycle: '2I', deadTime: 12, phase: P(240, 0.05, 1900, 0.03), ground: P(22, 0.05, 200, 0.03) },
               ],
             },
             RL4: ln('1I', 13, P(400, 0.12, 1300, 0.02), P(22, 0.15, 190, 0.02)),
             // geral de barramento: 50/50N "BLOQUEADA" no campo
-            '01Z2': { rtc: 800, cycle: 'Bloqueado', deadTime: 10, groups: one(P(864, 0.24, 0, 0, 'NI'), P(148, 0.44, 0, 0, 'NI'), 'Campo (Anexo B)'), ref: 'Anexo B (50/50N bloqueados)' },
+            '01Z2': { rtc: 800, cycle: 'Bloqueado', deadTime: 10, groups: one(P(864, 0.24, 0, 0, 'NI'), P(148, 0.44, 0, 0, 'NI'), 'Ajuste de campo'), ref: 'Anexo B (50/50N bloqueados)' },
           };
         })(),
       },
@@ -378,24 +378,24 @@
         end: ['T12', 'T13', 'T14', 'T15'], endLabel: 'barra RS7' },
     ],
 
-    // Premissas e divergências encontradas na fonte (exibidas na aba "Fontes")
+    // Premissas e divergências encontradas na fonte (janela "Fontes e premissas")
     notes: [
-      { kind: 'premissa', text: 'Carga de T7, T10 e T11: a Tab. 4.2 informa apenas o total (155 A); o rateio foi feito proporcionalmente ao comprimento.' },
-      { kind: 'premissa', text: 'Base do simulador: topologia da Fig. 4.2 e ajustes da Tab. 4.13. Relés fora da Tab. 4.13 (21S7 e 21S1 da SE ESB, 21I2 da SE AGF e RS7) usam os cálculos do autor na planilha do TCC: abas "SE ESB" e "SE AGF" (51, 50, 51N, 50N e ciclo 1I+2T com tempo morto de 10 s, o mesmo critério da Tab. 4.11 para religadores de SE) e "Dimensionamento TC e TP" (RTC). O neutro e o religamento de RS7 seguem a Tab. 4.12.' },
-      { kind: 'premissa', text: 'Os arquivos do ProteCAD da pasta do TCC (fev/2015) trazem uma iteração anterior do estudo, com ajustes de linha diferentes da Tab. 4.13 (por exemplo RS4 com 513 A e RL3 com 462 A). O simulador usa a Tab. 4.13 e a planilha, que concordam entre si.' },
-      { kind: 'premissa', text: 'Impedâncias equivalentes das SEs ESB e AGF retiradas do relatório ANAFAS (Anexo A) para os cálculos com recomposição.' },
+      { kind: 'premissa', text: 'Carga de T7, T10 e T11: a tabela de cargas do TCC informa apenas o total dos três trechos (155 A); o rateio foi feito proporcionalmente ao comprimento.' },
+      { kind: 'premissa', text: 'Base do simulador: a topologia e os ajustes do estudo de proteção do TCC. Os relés sem ajuste nesse estudo (21S7 e 21S1 da SE ESB, 21I2 da SE AGF e RS7) usam os cálculos do autor na planilha do TCC: abas "SE ESB" e "SE AGF" (51, 50, 51N, 50N e ciclo 1I+2T com tempo morto de 10 s, o mesmo critério dos religadores de subestação) e "Dimensionamento TC e TP" (RTC). O neutro e o religamento de RS7 seguem o critério dos religadores de linha.' },
+      { kind: 'premissa', text: 'Os arquivos do ProteCAD da pasta do TCC (fev/2015) trazem uma iteração anterior do estudo, com ajustes de linha diferentes dos finais (por exemplo RS4 com 513 A e RL3 com 462 A). O simulador usa os ajustes finais do estudo e a planilha, que concordam entre si.' },
+      { kind: 'premissa', text: 'Impedâncias equivalentes das SEs ESB e AGF retiradas do relatório do ANAFAS anexado ao TCC, para os cálculos com recomposição.' },
       { kind: 'premissa', text: 'Proteção geral de barramento (01Z1/01Z2) modelada como um único equivalente que enxerga toda a corrente de falta da SE AQZ, como nos cálculos do TCC.' },
-      { kind: 'divergencia', text: 'Fig. 4.2 indica T9 = 3.664 m, mas a Tab. 4.5 soma 4.114 m (3.173 + 941), valor coerente com a impedância da Tab. 4.6. O simulador usa a Tab. 4.5.' },
-      { kind: 'divergencia', text: 'Fig. 4.6(c) indica Icc2F = 972,7 A na barra RL2 (21I5); a Tab. 4.7 e a relação √3/2·Icc3F dão 907,7 A.' },
-      { kind: 'divergencia', text: 'Fig. 4.6(d) indica IccFTm = 75,3 A na barra RS7; a Tab. 4.7 dá 75,6 A, valor que o simulador reproduz.' },
-      { kind: 'divergencia', text: 'RL3 alimentado por 21I5 (grupo 2): a Tab. 4.13 imprime "1I" (sem religamento), igual ao grupo 1. O critério do autor (Tab. 4.12: uma abertura a menos que RS4, que tem 3I), o relé ensaiado (E79 = 1; Apêndice B: duas aberturas, tempo morto de 12 s) e o Anexo B dão "2I". Nenhum resultado do TCC usa "1I" para esse grupo; o simulador usa "2I".' },
-      { kind: 'divergencia', text: 'Planilha de cálculos, aba "SE AQZ": 50/50N da proteção geral de barra em 4.707 A e 5.090 A e dial do 51N em 0,356; a Tab. 4.13 e o relé ensaiado usam 4.079 A (50% do curto bifásico) e dial 0,30. O simulador usa a Tab. 4.13.' },
-      { kind: 'divergencia', text: 'Anexo B: a coluna "Ajuste 50/50N (s)" traz correntes em ampères (por exemplo 5000 e 3500), e não tempos. Os atrasos do 50/50N não são informados.' },
-      { kind: 'divergencia', text: 'Tab. 4.8: nos alimentadores da SE AQZ, Icc/FS = 509 A supera o primário do TC escolhido (500 A) em 1,8%.' },
-      { kind: 'premissa', text: 'Ciclo de religamento pelo critério do autor. Nos religadores da SE o TCC conta religamentos: "1I+2T" é "um religamento instantâneo e dois temporizados" (Tab. 4.11), com o 50 bloqueado a partir do segundo religamento (seções 4.7.1 e 5.3.2), isto é, aberturas 50, 50, 51 e 51 (E79 = 3). É a configuração do relé ensaiado (Apêndice B: três religamentos). Nos religadores de linha a notação conta aberturas ("3I" = três aberturas, E79 = 2 no ensaio de RL1). Assim cada nível tem um religamento a menos que o anterior, como pedem a Tab. 4.12 e a seção 5.8. A OAP 165/2013 de campo usa a mesma grafia "1I-2T" para três aberturas (tempos mortos 10-10 s); o Anexo B foi lido dessa forma.' },
-      { kind: 'divergencia', text: 'RL2 do laboratório (RL3 no campo, grupo 2) foi ensaiado com 50P1D = 0,02 s, contra 0,03 s na Tab. 4.13. Os presets dos ensaios 5.7.3 usam o valor do laboratório.' },
-      { kind: 'divergencia', text: 'Planilha de cálculos: os pickups de neutro dos religadores de linha (65,1 A, 71,1 A, 54 A) seguem um critério anterior; a Tab. 4.13 e os relés ensaiados usam 20 a 24 A. Os dials de neutro da planilha coincidem com a Tab. 4.13.' },
-      { kind: 'divergencia', text: 'Os ajustes de RL3 (Tab. 4.13) e a maioria das tabelas referem-se à topologia de alcance máximo (Fig. 4.6), em que os religadores de linha são alimentados pela SE AQZ.' },
+      { kind: 'divergencia', text: 'O diagrama da rede no TCC indica T9 = 3.664 m, mas a composição de cabos do trecho soma 4.114 m (3.173 + 941), valor coerente com a impedância publicada. O simulador usa 4.114 m.' },
+      { kind: 'divergencia', text: 'No diagrama de alcance máximo do alimentador 21I5, o TCC indica Icc2F = 972,7 A na barra RL2; a tabela de curtos-circuitos e a relação √3/2·Icc3F dão 907,7 A.' },
+      { kind: 'divergencia', text: 'No diagrama de alcance máximo do alimentador 21I4, o TCC indica IccFTm = 75,3 A na barra RS7; a tabela de curtos-circuitos dá 75,6 A, valor que o simulador reproduz.' },
+      { kind: 'divergencia', text: 'RL3 alimentado por 21I5 (grupo 2): a tabela de ajustes do TCC imprime "1I" (sem religamento), igual ao grupo 1. O critério do autor para religadores de linha (uma abertura a menos que RS4, que tem 3I), o relé ensaiado (E79 = 1; duas aberturas e tempo morto de 12 s no ensaio de religamento) e os ajustes de campo dão "2I". Nenhum resultado do TCC usa "1I" para esse grupo; o simulador usa "2I".' },
+      { kind: 'divergencia', text: 'Planilha de cálculos, aba "SE AQZ": 50/50N da proteção geral de barra em 4.707 A e 5.090 A e dial do 51N em 0,356; a tabela de ajustes do TCC e o relé ensaiado usam 4.079 A (50% do curto bifásico) e dial 0,30. O simulador usa a tabela de ajustes.' },
+      { kind: 'divergencia', text: 'Ajustes de campo anexados ao TCC: a coluna "Ajuste 50/50N (s)" traz correntes em ampères (por exemplo 5000 e 3500), e não tempos. Os atrasos do 50/50N não são informados.' },
+      { kind: 'divergencia', text: 'Dimensionamento dos TCs: nos alimentadores da SE AQZ, Icc/FS = 509 A supera o primário do TC escolhido (500 A) em 1,8%.' },
+      { kind: 'premissa', text: 'Ciclo de religamento pelo critério do autor. Nos religadores da SE o TCC conta religamentos: "1I+2T" é "um religamento instantâneo e dois temporizados", com o 50 bloqueado a partir do segundo religamento, isto é, aberturas 50, 50, 51 e 51 (E79 = 3). É a configuração do relé ensaiado, que fez três religamentos no ensaio. Nos religadores de linha a notação conta aberturas ("3I" = três aberturas, E79 = 2 no ensaio de RL1). Assim cada nível tem um religamento a menos que o anterior, como pede o critério do autor. A ordem de ajuste de campo (OAP 165/2013) usa a mesma grafia "1I-2T" para três aberturas (tempos mortos 10-10 s), e os ajustes de campo foram lidos dessa forma.' },
+      { kind: 'divergencia', text: 'RL2 do laboratório (RL3 no campo, grupo 2) foi ensaiado com 50P1D = 0,02 s, contra 0,03 s na tabela de ajustes do TCC. Os ensaios entre RL1 e RL2 usam o valor do laboratório.' },
+      { kind: 'divergencia', text: 'Planilha de cálculos: os pickups de neutro dos religadores de linha (65,1 A, 71,1 A, 54 A) seguem um critério anterior; a tabela de ajustes do TCC e os relés ensaiados usam 20 a 24 A. Os dials de neutro da planilha coincidem com a tabela.' },
+      { kind: 'divergencia', text: 'Os ajustes de RL3 e a maioria das tabelas do TCC referem-se às configurações de alcance máximo, em que os religadores de linha são alimentados pela SE AQZ.' },
     ],
   };
 

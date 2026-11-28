@@ -41,9 +41,9 @@
   // "lab" = valor medido no relatório da mala (ms após o início da falta, ou intervalo entre GOOSEs).
   const tests = [
     {
-      id: 'r1', group: '5.6 Religamento automático', title: 'Religamento de um IED (AQZ = 21I5)',
+      id: 'r1', group: 'Religamento automático', title: 'Religamento de um IED (AQZ = 21I5)',
       ref: 'Seção 5.6.1, Fig. 5.12; Apêndice B, Tabs. B1 a B3',
-      description: 'Falta permanente logo após 21I5. Ciclo 1I+2T do TCC (um religamento instantâneo e dois temporizados, Tab. 4.11), implementado no SEL-751 com E79 = 3 e torque control "AND (SH0 OR SH1)": 50 habilitado nas duas primeiras aberturas e três religamentos.',
+      description: 'Falta permanente logo após 21I5. Ciclo 1I+2T do TCC (um religamento instantâneo e dois temporizados, critério dos religadores de subestação), implementado no SEL-751 com E79 = 3 e torque control "AND (SH0 OR SH1)": 50 habilitado nas duas primeiras aberturas e três religamentos.',
       note: RECLOSE_NOTE,
       setup: { fault: closeIn21I5, options: { sra: false, relayDelay: LAB_DELAY, relaysOff: ['01Z2'], cycleOverrides: { '21I5': ['I', 'I', 'T', 'T'] }, deadOverrides: { '21I5': LAB_DEAD(10) } } },
       measures: [
@@ -53,7 +53,7 @@
       ],
     },
     {
-      id: 'r3', group: '5.6 Religamento automático', title: 'Religamento de um IED (RL1 = RS4)',
+      id: 'r3', group: 'Religamento automático', title: 'Religamento de um IED (RL1 = RS4)',
       ref: 'Apêndice B, Tabs. B4 a B6',
       description: 'Falta permanente logo após RS4, com os demais relés fora de serviço, como no ensaio isolado da mala. RL1 tem E79 = 2 (três operações instantâneas) e tempo morto de 11 s.',
       note: RECLOSE_NOTE,
@@ -65,9 +65,9 @@
       ],
     },
     {
-      id: 'r4', group: '5.6 Religamento automático', title: 'Religamento de um IED (RL2 = RL3)',
+      id: 'r4', group: 'Religamento automático', title: 'Religamento de um IED (RL2 = RL3)',
       ref: 'Apêndice B, Tabs. B7 a B9',
-      description: 'Falta permanente logo após RL3 (alimentado por 21I5), com os demais relés fora de serviço. RL2 do ensaio (RL3 do campo, grupo 2) tem E79 = 1: duas aberturas e tempo morto de 12 s, como pede o critério da Tab. 4.12. A Tab. 4.13 imprime "1I" para esse grupo.',
+      description: 'Falta permanente logo após RL3 (alimentado por 21I5), com os demais relés fora de serviço. RL2 do ensaio (RL3 do campo, grupo 2) tem E79 = 1: duas aberturas e tempo morto de 12 s, como pede o critério do autor para religadores de linha. A tabela de ajustes do TCC imprime "1I" para esse grupo.',
       note: RECLOSE_NOTE,
       setup: { fault: afterRL3, stateMods: maxReach21I5, options: { sra: false, relayDelay: LAB_DELAY, relaysOff: ['21I5', 'RS4', '01Z2'], instDelayOverrides: RL2_LAB, cycleOverrides: { RL3: ['I', 'I'] }, deadOverrides: { RL3: LAB_DEAD(12) } } },
       measures: [
@@ -76,10 +76,10 @@
       ],
     },
     {
-      id: 'r2', group: '5.6 Religamento automático', title: 'Religamento de dois IEDs (AQZ + RL1)',
+      id: 'r2', group: 'Religamento automático', title: 'Religamento de dois IEDs (AQZ + RL1)',
       ref: 'Seção 5.6.2, Fig. 5.13; Apêndice B, tabela de GOOSEs AQZ-RL1',
-      description: 'Falta permanente logo após RS4, com AQZ em 1I+2T (aberturas 50, 50, 51, 51) e RL1 em 3I. Pelo Apêndice B, os dois abrem na primeira e na segunda falta; na terceira AQZ já está com o 50 bloqueado e só RL1 abre, até bloquear.',
-      note: 'O texto da seção 5.6.2 diz que AQZ "não mais atuou durante as faltas subsequentes", mas a tabela de GOOSEs do Apêndice B registra trip de AQZ também na segunda falta (GI1 em 12,28 s), coerente com o 50 habilitado em SH0 e SH1. ' + RECLOSE_NOTE,
+      description: 'Falta permanente logo após RS4, com AQZ em 1I+2T (aberturas 50, 50, 51, 51) e RL1 em 3I. Pelos registros do ensaio, os dois abrem na primeira e na segunda falta; na terceira AQZ já está com o 50 bloqueado e só RL1 abre, até bloquear.',
+      note: 'O texto do TCC diz que AQZ "não mais atuou durante as faltas subsequentes", mas a tabela de GOOSEs do ensaio registra trip de AQZ também na segunda falta (GI1 em 12,28 s), coerente com o 50 habilitado em SH0 e SH1. ' + RECLOSE_NOTE,
       setup: { fault: afterRS4, options: { sra: false, relayDelay: LAB_DELAY, relaysOff: ['01Z2'], cycleOverrides: { '21I5': ['I', 'I', 'T', 'T'] }, deadOverrides: { '21I5': LAB_DEAD(10), RS4: LAB_DEAD(11) } } },
       measures: [
         { label: 'Aberturas de 21I5', tcc: '1 (só na primeira falta)', labText: '2 (1ª e 2ª faltas)', value: { type: 'count', dev: '21I5' }, unit: '' },
@@ -88,7 +88,7 @@
       ],
     },
     {
-      id: 's1a', group: '5.7.1 AQZ_MT e AQZ', title: 'Seletividade lógica + 50BF (trifásico)',
+      id: 's1a', group: 'Seletividade lógica e 50BF: AQZ_MT e AQZ', title: 'Seletividade lógica + 50BF (trifásico)',
       ref: 'Seção 5.7.1(a), Fig. 5.14; relatório AQZ_MT-AQZ nº 1',
       description: 'Falta logo após 21I5 com o disjuntor de 21I5 sem abrir. 21I5 bloqueia o instantâneo de AQZ_MT por GOOSE e, 200 ms após o trip, envia trip por 50BF.',
       setup: { fault: closeIn21I5, stuck: ['21I5'], options: LAB({ sl: true, bf: true, busInst50: true }) },
@@ -99,7 +99,7 @@
       ],
     },
     {
-      id: 's1b', group: '5.7.1 AQZ_MT e AQZ', title: 'Só seletividade lógica, sem 50BF (trifásico)',
+      id: 's1b', group: 'Seletividade lógica e 50BF: AQZ_MT e AQZ', title: 'Só seletividade lógica, sem 50BF (trifásico)',
       ref: 'Seção 5.7.1(b), Fig. 5.15; relatório AQZ_MT-AQZ nº 2',
       description: 'Sem trip remoto, AQZ_MT (com o instantâneo bloqueado) elimina a falta pela curva NI.',
       setup: { fault: closeIn21I5, stuck: ['21I5'], options: LAB({ sl: true, bf: false, busInst50: true }) },
@@ -109,7 +109,7 @@
       ],
     },
     {
-      id: 's1c', group: '5.7.1 AQZ_MT e AQZ', title: 'Sem seletividade lógica e sem 50BF (trifásico)',
+      id: 's1c', group: 'Seletividade lógica e 50BF: AQZ_MT e AQZ', title: 'Sem seletividade lógica e sem 50BF (trifásico)',
       ref: 'Seção 5.7.1(c), Fig. 5.16; relatório AQZ_MT-AQZ nº 3',
       description: 'Instantâneos habilitados nos dois relés sem bloqueio: ambos abrem e a falta deixa toda a barra desligada.',
       setup: { fault: closeIn21I5, options: LAB({ sl: false, bf: false, busInst50: true }) },
@@ -120,7 +120,7 @@
       ],
     },
     {
-      id: 's1d', group: '5.7.1 AQZ_MT e AQZ', title: 'Seletividade lógica + 50BF (fase-terra)',
+      id: 's1d', group: 'Seletividade lógica e 50BF: AQZ_MT e AQZ', title: 'Seletividade lógica + 50BF (fase-terra)',
       ref: 'Relatório AQZ_MT-AQZ nº 4',
       description: 'Mesmo esquema do ensaio (a) com falta fase-terra: 12,72 A em AQZ_MT (RTC 800) e 20 A em AQZ (RTC 500), cerca de 10,2 kA.',
       note: MONO_NOTE,
@@ -132,7 +132,7 @@
       ],
     },
     {
-      id: 's1e', group: '5.7.1 AQZ_MT e AQZ', title: 'Só seletividade lógica, sem 50BF (fase-terra)',
+      id: 's1e', group: 'Seletividade lógica e 50BF: AQZ_MT e AQZ', title: 'Só seletividade lógica, sem 50BF (fase-terra)',
       ref: 'Relatório AQZ_MT-AQZ nº 5',
       description: 'AQZ_MT elimina a falta pela curva NI de fase (10,2 kA, M = 10,8).',
       note: MONO_NOTE,
@@ -143,7 +143,7 @@
       ],
     },
     {
-      id: 's1f', group: '5.7.1 AQZ_MT e AQZ', title: 'Sem seletividade lógica e sem 50BF (fase-terra)',
+      id: 's1f', group: 'Seletividade lógica e 50BF: AQZ_MT e AQZ', title: 'Sem seletividade lógica e sem 50BF (fase-terra)',
       ref: 'Relatório AQZ_MT-AQZ nº 6',
       description: 'Os dois instantâneos de fase atuam juntos.',
       note: MONO_NOTE,
@@ -154,7 +154,7 @@
       ],
     },
     {
-      id: 's2a', group: '5.7.2 AQZ e RL1', title: 'Seletividade lógica + 50BF (trifásico)',
+      id: 's2a', group: 'Seletividade lógica e 50BF: AQZ e RL1', title: 'Seletividade lógica + 50BF (trifásico)',
       ref: 'Seção 5.7.2, Fig. 5.17; relatório AQZ-RL1 trifásico com 50BF',
       description: 'Falta logo após RS4 (RL1) com o disjuntor de RS4 sem abrir.',
       setup: { fault: afterRS4, stuck: ['RS4'], options: LAB({ sl: true, bf: true, busInst50: true }) },
@@ -165,7 +165,7 @@
       ],
     },
     {
-      id: 's2b', group: '5.7.2 AQZ e RL1', title: 'Só seletividade lógica, sem 50BF (trifásico)',
+      id: 's2b', group: 'Seletividade lógica e 50BF: AQZ e RL1', title: 'Só seletividade lógica, sem 50BF (trifásico)',
       ref: 'Seção 5.7.2, Fig. 5.18; relatório AQZ-RL1 trifásico sem 50BF',
       description: 'Sem trip remoto, 21I5 elimina a falta pela curva MI.',
       setup: { fault: afterRS4, stuck: ['RS4'], options: LAB({ sl: true, bf: false, busInst50: true }) },
@@ -176,7 +176,7 @@
       ],
     },
     {
-      id: 's2c', group: '5.7.2 AQZ e RL1', title: 'Sem seletividade lógica e sem 50BF (trifásico)',
+      id: 's2c', group: 'Seletividade lógica e 50BF: AQZ e RL1', title: 'Sem seletividade lógica e sem 50BF (trifásico)',
       ref: 'Seção 5.7.2, Fig. 5.19; relatório AQZ-RL1 sem seletividade',
       description: 'Os dois religadores atuam pelo instantâneo (falta de seletividade).',
       setup: { fault: afterRS4, options: LAB({ sl: false, bf: false, busInst50: true }) },
@@ -186,7 +186,7 @@
       ],
     },
     {
-      id: 's2d', group: '5.7.2 AQZ e RL1', title: 'Seletividade lógica + 50BF (fase-terra)',
+      id: 's2d', group: 'Seletividade lógica e 50BF: AQZ e RL1', title: 'Seletividade lógica + 50BF (fase-terra)',
       ref: 'Relatório AQZ-RL1 monofásico com 50BF',
       description: 'Falta fase-terra logo após RS4: 6,62 A em AQZ (RTC 500) e 11,03 A em RL1 (RTC 300), cerca de 3,3 kA.',
       note: `${MONO_NOTE} O trip de RS4 medido (72 ms) é cerca de 10 ms mais lento que no trifásico porque a corrente fica só 24% acima do pickup do 50P; o simulador não modela essa dependência.`,
@@ -197,7 +197,7 @@
       ],
     },
     {
-      id: 's2e', group: '5.7.2 AQZ e RL1', title: 'Só seletividade lógica, sem 50BF (fase-terra)',
+      id: 's2e', group: 'Seletividade lógica e 50BF: AQZ e RL1', title: 'Só seletividade lógica, sem 50BF (fase-terra)',
       ref: 'Relatório AQZ-RL1 monofásico sem 50BF',
       description: '21I5 elimina a falta pela curva MI de fase (3,3 kA, M = 5,8). É o ensaio que mostra que o neutro não participou: o 51N de 21I5 (25 A, dial 0,43) atuaria em cerca de 200 ms.',
       note: MONO_NOTE,
@@ -208,10 +208,10 @@
       ],
     },
     {
-      id: 's3a', group: '5.7.3 RL1 e RL2', title: 'SL bloqueando só o 50 + 50BF',
+      id: 's3a', group: 'Seletividade lógica e 50BF: RL1 e RL2', title: 'SL bloqueando só o 50 + 50BF',
       ref: 'Seção 5.7.3, Fig. 5.20; relatório RL1-RL2 nº 1',
       description: 'RL3 (RL2 do ensaio) alimentado por 21I5, falta logo após RL3 com o disjuntor sem abrir. A curva 51 de RS4 atua antes do trip por 50BF.',
-      note: 'Corrente injetada: 7,15 A nos dois relés (RTC 300), isto é, 2145 A, o curto trifásico na barra RL3 da Tab. 4.7. Atraso do 50 de RL2 igual ao do relé ensaiado (0,02 s).',
+      note: 'Corrente injetada: 7,15 A nos dois relés (RTC 300), isto é, 2145 A, o curto trifásico na barra RL3 calculado no TCC. Atraso do 50 de RL2 igual ao do relé ensaiado (0,02 s).',
       setup: { fault: afterRL3, stateMods: maxReach21I5, stuck: ['RL3'], options: LAB({ sl: true, bf: true, busInst50: true, instDelayOverrides: RL2_LAB }) },
       measures: [
         { label: 'Elemento que abriu RS4', tcc: '51 (antes do 50BF)', labText: '51 (GOOSE 7,8 ms antes do 50BF)', value: { type: 'tripElement', dev: 'RS4' }, unit: '' },
@@ -220,7 +220,7 @@
       ],
     },
     {
-      id: 's3b', group: '5.7.3 RL1 e RL2', title: 'SL bloqueando 50 e 51 + retaguarda (+200 ms) + 50BF',
+      id: 's3b', group: 'Seletividade lógica e 50BF: RL1 e RL2', title: 'SL bloqueando 50 e 51 + retaguarda (+200 ms) + 50BF',
       ref: 'Seção 5.7.3, Fig. 5.21; relatório RL1-RL2 nº 2',
       description: 'Solução proposta no TCC: o bloqueio se estende ao 51 e uma 51 de retaguarda com somador de 0,20 s garante a proteção se o 50BF falhar.',
       note: 'O texto do TCC cita 204 ms; o relatório deste ensaio registra 214 ms (204,8 ms é o valor do ensaio anterior).',
@@ -231,7 +231,7 @@
       ],
     },
     {
-      id: 's3c', group: '5.7.3 RL1 e RL2', title: 'Mesmo esquema sem o trip por 50BF',
+      id: 's3c', group: 'Seletividade lógica e 50BF: RL1 e RL2', title: 'Mesmo esquema sem o trip por 50BF',
       ref: 'Seção 5.7.3, Fig. 5.22; relatório RL1-RL2 nº 3',
       description: 'O trip remoto por 50BF não chega (perda do GOOSE no simulador; 50BF desligado no ensaio): RS4 abre pela 51 de retaguarda, com atraso maior.',
       setup: { fault: afterRL3, stateMods: maxReach21I5, stuck: ['RL3'], options: LAB({ sl: true, bf: true, slBlocks51: true, busInst50: true, commFail: 'BF', instDelayOverrides: RL2_LAB }) },
@@ -259,7 +259,7 @@
       pickupTest: { p51: [0.95, 1.41, 'Reprov.'], p50: [4.23, 4.24, 'Aprov.'] },
       points: [[2, 0.614, 'Aprov.'], [2.5, 0.417, 'Aprov.'], [3, 0.312, 'Aprov.'], [3.5, 0.255, 'Aprov.'], [4, 0.212, 'Aprov.'], [5, 0.0405, 'Reprov.'], [6, 0.0360, 'Reprov.'], [7, 0.0352, 'Reprov.'], [8, 0.0343, 'Reprov.'], [9, 0.0327, 'Reprov.']] },
   ];
-  const OVERCURRENT_NOTE = 'Os pontos "Reprov." de tempo definido (RL1 e RL2) ficaram fora da janela de ±10% configurada na mala porque ela não considera o processamento do relé (13 a 20 ms além do ajuste, o mesmo efeito medido nos ensaios com GOOSE). O pickup do 51 medido com rampa ficou 21% a 48% acima do ajuste em todos os relés, e "Reprov." em RL1 e RL2: com corrente crescente, a rampa registra o instante do trip temporizado, e não o da partida. O texto do TCC afirma que todas as atuações ficaram dentro da margem; as tabelas do Apêndice A não confirmam isso.';
+  const OVERCURRENT_NOTE = 'Os pontos "Reprov." de tempo definido (RL1 e RL2) ficaram fora da janela de ±10% configurada na mala porque ela não considera o processamento do relé (13 a 20 ms além do ajuste, o mesmo efeito medido nos ensaios com GOOSE). O pickup do 51 medido com rampa ficou 21% a 48% acima do ajuste em todos os relés, e "Reprov." em RL1 e RL2: com corrente crescente, a rampa registra o instante do trip temporizado, e não o da partida. O texto do TCC afirma que todas as atuações ficaram dentro da margem; as tabelas de resultados do próprio TCC não confirmam isso.';
 
   /** Tempo simulado de um ponto do Apêndice A (mesmas equações do motor, com o processamento calibrado). */
   function overcurrentTime(set, I, opts = {}) {
@@ -270,13 +270,17 @@
     return t50 < t51 ? { t: t50, el: '50' } : { t: t51, el: '51' };
   }
 
+  // Faltas base (short = rótulo do botão; description = dica)
   const examples = [
-    { id: 'ex-fig43', scenario: 'tcc2015', title: 'Fig. 4.3: falta permanente em T1', description: '21I7 religa três vezes e bloqueia; o SRA abre RS1 e fecha RL1, e T2 passa a ser suprido pela SE ESB.', fault: { kind: 'segment', seg: 'T1', x: 0.5, type: '3F' } },
-    { id: 'ex-temp', scenario: 'tcc2015', title: 'Falta temporária em T2', description: 'RS1 abre pelo instantâneo, a falta se extingue no tempo morto e o religamento é bem-sucedido.', fault: { kind: 'segment', seg: 'T2', x: 0.3, type: 'FT' }, temporary: true },
-    { id: 'ex-t12', scenario: 'tcc2015', title: 'Falta em T12: recomposição parcial', description: 'A SE AGF não comporta T13+T14 (T16 iria a 454 A > 438 A). O SRA abre RS6 e recompõe só T14.', fault: { kind: 'segment', seg: 'T12', x: 0.5, type: '3F' } },
-    { id: 'ex-ftm', scenario: 'tcc2015', title: 'Falta fase-terra mínima em T5', description: 'Falta com resistência de contato de 100 Ω: só os elementos de neutro enxergam a corrente.', fault: { kind: 'segment', seg: 'T5', x: 0.6, type: 'FTm' } },
-    { id: 'ex-esb', scenario: 'tcc2015', title: 'Perda da SE Eusébio', description: 'O SRA isola o barramento sem fonte e transfere T3/T4 e T7/T10/T11 para a SE AQZ.', sourceLoss: 'ESB' },
-    { id: 'ex-bus', scenario: 'tcc2015', title: 'Falta no barramento 13,8 kV da SE AQZ', description: 'AQZ_MT elimina a falta; o SRA abre os quatro alimentadores e recompõe o que a ampacidade permite.', fault: { kind: 'bus', node: 'AQZ', type: '3F' } },
+    { id: 'ex-t1', scenario: 'tcc2015', short: 'Falta em T1', title: 'Falta permanente em T1', description: 'Exemplo de recomposição do estudo: 21I7 religa três vezes e bloqueia; o SRA abre RS1 e fecha RL1, e T2 passa a ser suprido pela SE ESB.', fault: { kind: 'segment', seg: 'T1', x: 0.5, type: '3F' } },
+    { id: 'ex-temp', scenario: 'tcc2015', short: 'Temporária em T2', title: 'Falta temporária em T2', description: 'RS1 abre pelo instantâneo, a falta se extingue no tempo morto e o religamento é bem-sucedido.', fault: { kind: 'segment', seg: 'T2', x: 0.3, type: 'FT' }, temporary: true },
+    { id: 'ex-t5', scenario: 'tcc2015', short: 'Falta em T5', title: 'Falta permanente em T5', description: '21I6 religa três vezes e bloqueia; o SRA abre RS2 e fecha RL2, e T6 passa a ser suprido pela SE ESB.', fault: { kind: 'segment', seg: 'T5', x: 0.5, type: '3F' } },
+    { id: 'ex-t8', scenario: 'tcc2015', short: 'Falta em T8', title: 'Falta permanente em T8', description: '21I5 religa três vezes e bloqueia; o SRA abre RS4 e fecha RL3, e T9 passa a ser suprido pela SE ESB.', fault: { kind: 'segment', seg: 'T8', x: 0.5, type: '3F' } },
+    { id: 'ex-t12', scenario: 'tcc2015', short: 'Falta em T12', title: 'Falta em T12: recomposição parcial', description: 'A SE AGF não comporta T13 e T14 juntos (T16 iria a 454 A, acima dos 438 A do cabo). O SRA abre RS6 e recompõe só T14.', fault: { kind: 'segment', seg: 'T12', x: 0.5, type: '3F' } },
+    { id: 'ex-t16', scenario: 'tcc2015', short: 'Falta em T16', title: 'Falta permanente em T16', description: '21I2, na SE AGF, religa três vezes pela curva 51 e bloqueia; o SRA abre RS7 e fecha RL4, e T15 passa a ser suprido pela SE AQZ.', fault: { kind: 'segment', seg: 'T16', x: 0.5, type: '3F' } },
+    { id: 'ex-ftm', scenario: 'tcc2015', short: 'Fase-terra mínima em T5', title: 'Falta fase-terra mínima em T5', description: 'Falta com resistência de contato de 100 Ω: só os elementos de neutro enxergam a corrente.', fault: { kind: 'segment', seg: 'T5', x: 0.6, type: 'FTm' } },
+    { id: 'ex-esb', scenario: 'tcc2015', short: 'Perda da SE ESB', title: 'Perda da SE Eusébio', description: 'O SRA isola o barramento sem fonte e transfere T3/T4 e T7/T10/T11 para a SE AQZ.', sourceLoss: 'ESB' },
+    { id: 'ex-bus', scenario: 'tcc2015', short: 'Falta na barra AQZ', title: 'Falta no barramento 13,8 kV da SE AQZ', description: 'A proteção geral de barra (01Z2) elimina a falta; o SRA abre os quatro alimentadores e recompõe o que a ampacidade permite.', fault: { kind: 'bus', node: 'AQZ', type: '3F' } },
   ];
 
   /** Avalia uma medida de um ensaio sobre o resultado da simulação. */

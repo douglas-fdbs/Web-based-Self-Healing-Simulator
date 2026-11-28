@@ -88,7 +88,7 @@ Os disjuntores secundários 01Z1 e 01Z2 são modelados como um equivalente únic
 
 ### 5.1 Ensaios de laboratório
 
-Os presets da aba *Ensaios* reproduzem o laboratório e não a Tab. 4.13 quando as duas diferem. Os ajustes vêm do arquivo do AcSELerator (`SDMT_Aquiraz Settings.rdb`, set 1 dos relés AQZ_MT, AQZ, RL1 e RL2): atraso de 0,02 s no 50 de RL2 (0,03 s na Tab. 4.13); os ciclos (E79 = 3, 2 e 1 em AQZ, RL1 e RL2) coincidem com a base lida pelo critério do autor (seção 4.2). Os demais ajustes do arquivo conferem com a Tab. 4.13, salvo o arredondamento dos valores secundários (por exemplo 51N de 21I5 com 0,05 A × 500 = 25 A, contra 26 A).
+Os ensaios de laboratório (Manual do site) reproduzem o laboratório e não a Tab. 4.13 quando as duas diferem. Os ajustes vêm do arquivo do AcSELerator (`SDMT_Aquiraz Settings.rdb`, set 1 dos relés AQZ_MT, AQZ, RL1 e RL2): atraso de 0,02 s no 50 de RL2 (0,03 s na Tab. 4.13); os ciclos (E79 = 3, 2 e 1 em AQZ, RL1 e RL2) coincidem com a base lida pelo critério do autor (seção 4.2). Os demais ajustes do arquivo conferem com a Tab. 4.13, salvo o arredondamento dos valores secundários (por exemplo 51N de 21I5 com 0,05 A × 500 = 25 A, contra 26 A).
 
 Nos relatórios fase-terra, a mala injetou só as correntes de fase (I1 a I3 em um relé e I4 a I6 no outro). No SEL-751, os elementos 50N/51N usam o canal IN, que ficou sem corrente. Os tempos medidos só são reproduzidos com os elementos de neutro fora de serviço (opção `groundElements: false`), por isso esses ensaios validam os elementos de fase com corrente monofásica e não a proteção de neutro.
 

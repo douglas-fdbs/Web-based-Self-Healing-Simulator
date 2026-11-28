@@ -1,14 +1,26 @@
 /*
- * Controlador da interface: estado da aplicação, reprodução animada da
- * simulação e ligação entre diagrama, painéis e simulador.
+ * Controlador da interface: estado da aplicação, modos (Faltas base,
+ * Inserção manual, Configurações e Tutoriais), reprodução animada da
+ * simulação e ligação entre diagrama, painel de informações e simulador.
+ *
+ * O lobby mostra só o diagrama e as faltas para escolher. O painel
+ * "Informações técnicas" aparece quando uma simulação é iniciada.
  */
 (function () {
   'use strict';
   const SH = window.SH;
   const N = SH.network;
+  const SC = SH.shortcircuit;
   const { el, fmt } = SH.ui;
   const $ = (id) => document.getElementById(id);
   const OPT_KEY = 'aqz-sh-options-v1';
+
+  const MODES = [
+    { id: 'base', label: 'Faltas base' },
+    { id: 'manual', label: 'Inserção manual' },
+    { id: 'config', label: 'Configurações' },
+    { id: 'tutorial', label: 'Tutoriais' },
+  ];
 
   const app = {
     scnId: null,
@@ -17,7 +29,13 @@
     stuck: new Set(),
     sel: null,
     faultCfg: { x: 0.5, type: '3F', rf: 0, temporary: false },
-    tab: 'falta',
+    mode: 'base',
+    tool: 'fault', // inserção manual: fault | switch | stuck
+    infoTab: 'passos',
+    panelOpen: false,
+    panelCollapsed: false,
+    tutorialTopic: 'roteiros',
+    activeCase: null,
     result: null,
     cause: null,
     edited: {},
@@ -26,7 +44,7 @@
     logMinor: false,
     logHidePick: false,
     chartKind: null,
-    showCurrents: false,
+    showCurrents: true,
     pt: 0,
     diagram: null,
   };
@@ -54,30 +72,28 @@
     return 'custom';
   };
   app.schemeLabel = () => ({ iec: 'IEC 61850 (seletividade lógica + 50BF)', conv: 'convencional', custom: 'personalizado' }[app.scheme()]);
-  function setScheme(v) {
+  app.setScheme = (v) => {
     const o = app.options;
     if (v === 'iec') Object.assign(o, { sl: true, bf: true, busInst50: true });
     else Object.assign(o, { sl: false, bf: false, busInst50: false, slBlocks51: false });
     app.optionsChanged();
-  }
+  };
   app.optionsChanged = () => {
     app.saveOptions();
-    syncHeader();
-    app.renderPanel();
+    app.renderAll();
   };
-  function syncHeader() {
-    const s = app.scheme();
-    document.querySelectorAll('#schemeToggle button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.v === s ? 'true' : 'false'));
-    $('sraToggle').checked = !!app.options.sra;
-  }
+  app.setShowCurrents = (v) => {
+    app.showCurrents = !!v;
+    app.diagram.setShowCurrents(app.showCurrents);
+  };
 
   // ------------------------------------------------------------- cenário
   function deepClone(o) { return JSON.parse(JSON.stringify(o)); }
 
-  function loadScenario(id, keepPanel) {
+  function loadScenario(id) {
     app.scnId = id;
     app.scnData = deepClone(SH.scenarios[id]);
-    // conjunto de ajustes: base (Tab. 4.13) ou extra (ex.: Anexo B, ajustes de campo)
+    // conjunto de ajustes: base (estudo) ou extra (ajustes de campo)
     const sets = app.scnData.settingsSets || {};
     if (app.settingsSet && app.settingsSet !== 'base' && sets[app.settingsSet]) Object.assign(app.scnData.relays, deepClone(sets[app.settingsSet].relays));
     app.model = N.buildModel(app.scnData);
@@ -86,17 +102,17 @@
     app.edited = {};
     app.editRelay = null;
     app.cause = null;
-    app.diagram = SH.ui.createDiagram($('diagram'), $('tooltip'), app.model, { onSelect: (s) => app.select(s) });
+    app.panelOpen = false;
+    app.diagram = SH.ui.createDiagram($('diagram'), $('tooltip'), app.model, { onSelect: (s) => onDiagramClick(s) });
     app.diagram.setShowCurrents(app.showCurrents);
     renderLegend();
     setIdle(N.normalState(app.model));
-    if (!keepPanel) app.renderPanel();
   }
 
   function rebuildModelKeepState() {
     const st = app.stateFromSnap(app.currentSnap());
     app.model = N.buildModel(app.scnData);
-    app.diagram = SH.ui.createDiagram($('diagram'), $('tooltip'), app.model, { onSelect: (s) => app.select(s) });
+    app.diagram = SH.ui.createDiagram($('diagram'), $('tooltip'), app.model, { onSelect: (s) => onDiagramClick(s) });
     app.diagram.setShowCurrents(app.showCurrents);
     setIdle(st);
     app.diagram.setSelection(app.sel);
@@ -116,19 +132,25 @@
     }
     app.edited[relayId] = true;
     rebuildModelKeepState();
-    app.renderPanel();
+    app.renderAll();
   };
   app.resetSettings = () => {
     app.options = defaultOptions();
     app.saveOptions();
     app.settingsSet = 'base';
     SH.ui.storeSet('aqz-sh-set', 'base');
-    syncHeader();
-    const sel = app.sel;
-    loadScenario(app.scnId, true);
-    app.sel = sel;
-    app.diagram.setSelection(sel);
-    app.renderPanel();
+    loadScenario(app.scnId);
+    app.renderAll();
+  };
+  app.setSettingsSet = (v) => {
+    app.settingsSet = v;
+    SH.ui.storeSet('aqz-sh-set', v);
+    loadScenario(app.scnId);
+    app.renderAll();
+  };
+  app.settingsSetLabel = () => {
+    const sets = (app.model && app.model.scn.settingsSets) || {};
+    return app.settingsSet !== 'base' && sets[app.settingsSet] ? sets[app.settingsSet].name : 'Ajustes do estudo (base)';
   };
 
   // ------------------------------------------------------------- estado
@@ -141,6 +163,19 @@
   app.currentState = () => app.stateFromSnap(app.currentSnap());
   app.siapCtx = () => ({ cause: app.cause });
   app.swLabel = (id) => (app.model.switches[id] ? app.model.switches[id].label || id : id);
+  app.hasSim = () => !!(app.result && !app.result.idle);
+
+  // barramento da própria SE (alimentado sem passar por trechos)
+  app.busSource = (nodeId) => {
+    const topoN = N.analyze(app.model, N.normalState(app.model));
+    const info = topoN.node[nodeId];
+    const direct = info && N.pathToSource(topoN, nodeId).every((e) => e.type === 'sw');
+    return direct ? app.model.sources[info.src] : null;
+  };
+  app.busProtected = (nodeId) => {
+    const topo = N.analyze(app.model, app.currentState());
+    return N.protectiveDevicesUpstream(app.model, topo, nodeId).length > 0;
+  };
 
   function setIdle(state) {
     const res = SH.simulator.run(app.model, { state, stuck: [...app.stuck], options: app.options, cause: app.cause });
@@ -148,41 +183,52 @@
     player.load(res, false);
   }
 
-  function runInput(input, opts = {}) {
+  function runInput(input) {
     if (!player.atEnd()) player.toEnd();
     const base = app.currentState();
-    // a falha de abertura vem sempre da seleção visível do usuário
+    // a falha de abertura vem sempre da marcação visível do usuário
     Object.entries(base.sw).forEach(([id, sw]) => { sw.stuck = app.stuck.has(id); });
     const full = Object.assign({ state: base, stuck: [...app.stuck], options: app.options, cause: app.cause }, input);
     const res = SH.simulator.run(app.model, full);
     app.cause = res.siapCause;
+    app.panelOpen = true;
+    app.panelCollapsed = false;
+    app.infoTab = 'passos';
     player.load(res, true);
-    if (!opts.keepTab) app.setTab('eventos'); else app.renderPanel();
+    app.renderAll();
     return res;
   }
 
   app.applyFault = (spec, temporary) => runInput({ script: [{ t: 0, type: 'fault', spec, temporary }] });
-  app.manual = (sw, action) => runInput({ script: [{ t: 0, type: action, sw }] }, { keepTab: true });
+  app.manual = (sw, action) => runInput({ script: [{ t: 0, type: action, sw }] });
   app.sourceLoss = (id) => runInput({ script: [{ t: 0, type: 'sourceLoss', source: id }] });
-  app.sourceOn = (id) => runInput({ script: [{ t: 0, type: 'sourceOn', source: id }] }, { keepTab: true });
+  app.sourceOn = (id) => runInput({ script: [{ t: 0, type: 'sourceOn', source: id }] });
   app.setStuck = (sw, on) => {
     if (on) app.stuck.add(sw); else app.stuck.delete(sw);
     app.result.snaps.forEach((s) => { if (s.sw[sw]) s.sw[sw].stuck = on; });
     if (app.result.finalState.sw[sw]) app.result.finalState.sw[sw].stuck = on;
     app.diagram.render(app.currentSnap());
   };
+
+  // volta à operação normal e ao lobby (fecha o painel)
   app.reset = () => {
+    app.cause = null;
+    app.activeCase = null;
+    app.stuck = new Set();
+    app.lastTest = null;
+    app.panelOpen = false;
+    app.sel = null;
+    app.diagram.setSelection(null);
+    setIdle(N.normalState(app.model));
+    app.renderAll();
+  };
+
+  app.runExample = (ex) => {
     app.cause = null;
     app.stuck = new Set();
     app.lastTest = null;
     setIdle(N.normalState(app.model));
-    app.renderPanel();
-  };
-
-  app.runExample = (ex) => {
-    if (ex.scenario && ex.scenario !== app.scnId) loadScenario(ex.scenario, true);
-    app.cause = null;
-    setIdle(N.normalState(app.model));
+    app.activeCase = ex.id;
     if (ex.fault) {
       app.faultCfg.type = ex.fault.type || '3F';
       if (ex.fault.kind === 'segment') {
@@ -198,20 +244,10 @@
     }
   };
 
-  app.setSettingsSet = (v) => {
-    app.settingsSet = v;
-    SH.ui.storeSet('aqz-sh-set', v);
-    loadScenario(app.scnId, true);
-    app.renderPanel();
-  };
-  app.settingsSetLabel = () => {
-    const sets = (app.model && app.model.scn.settingsSets) || {};
-    return app.settingsSet !== 'base' && sets[app.settingsSet] ? sets[app.settingsSet].name : 'Tab. 4.13 (base do TCC)';
-  };
-
   app.runTest = (t) => {
-    // os ensaios partem da base (Tab. 4.13), com os ajustes do relé ensaiado
-    if (app.scnId !== 'tcc2015' || app.settingsSet !== 'base') { app.settingsSet = 'base'; SH.ui.storeSet('aqz-sh-set', 'base'); loadScenario('tcc2015', true); }
+    app.activeCase = null;
+    // os ensaios partem da base, com os ajustes do relé ensaiado
+    if (app.settingsSet !== 'base') { app.settingsSet = 'base'; SH.ui.storeSet('aqz-sh-set', 'base'); loadScenario(app.scnId); }
     app.cause = null;
     app.stuck = new Set(t.setup.stuck || []);
     const input = SH.labs.buildInput(app.model, t);
@@ -223,92 +259,249 @@
     app.lastTest = { id: t.id, values: t.measures.map((m) => SH.labs.measure(res, m)) };
     app.sel = t.setup.fault.kind === 'segment' ? { type: 'seg', id: t.setup.fault.seg, x: t.setup.fault.x } : null;
     app.diagram.setSelection(app.sel);
+    app.mode = 'base';
+    app.panelOpen = true;
+    app.panelCollapsed = false;
+    app.infoTab = 'passos';
     player.load(res, true);
-    app.renderPanel();
+    app.renderAll();
     app.openWin('ensaio');
   };
 
-  // ------------------------------------------------------------- seleção e abas
-  app.select = (sel) => {
+  // ------------------------------------------------------------- cliques no diagrama
+  let toastTimer = null;
+  function toast(msg) {
+    const t = $('toast');
+    t.textContent = msg;
+    t.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { t.hidden = true; }, 3200);
+  }
+
+  function onDiagramClick(s) {
+    if (!s) return app.select(null);
+    if (app.mode === 'manual') {
+      if (app.tool === 'fault') {
+        if (s.type === 'seg') {
+          app.select(s, true);
+          app.faultCfg.x = s.x != null ? s.x : 0.5;
+          return app.applyFault({ kind: 'segment', seg: s.id, x: app.faultCfg.x, type: app.faultCfg.type, rf: app.faultCfg.rf }, app.faultCfg.temporary);
+        }
+        if (s.type === 'bus') {
+          if (!app.busProtected(s.id)) return toast('Este barramento não tem proteção modelada. Use "Manobrar chaves" para simular a perda da subestação.');
+          app.select(s, true);
+          return app.applyFault({ kind: 'bus', node: s.id, type: app.faultCfg.type, rf: app.faultCfg.rf }, false);
+        }
+        return toast('Com "Inserir falta", clique em um trecho ou no barramento da SE Aquiraz.');
+      }
+      if (app.tool === 'switch') {
+        if (s.type === 'sw') {
+          const st = app.currentSnap().sw[s.id];
+          app.select(s, true);
+          return app.manual(s.id, st.closed ? 'open' : 'close');
+        }
+        if (s.type === 'bus') {
+          const src = app.busSource(s.id);
+          if (!src) return toast('Clique no barramento de uma subestação para tirá-la ou devolvê-la ao serviço.');
+          app.select(s, true);
+          return app.currentSnap().srcOn[src.id] ? app.sourceLoss(src.id) : app.sourceOn(src.id);
+        }
+        return toast('Com "Manobrar chaves", clique em um religador ou no barramento de uma subestação.');
+      }
+      if (app.tool === 'stuck') {
+        if (s.type !== 'sw') return toast('Com "Falha de disjuntor", clique em um religador para travá-lo (ou destravá-lo).');
+        const on = !app.stuck.has(s.id);
+        app.setStuck(s.id, on);
+        app.select(s, true);
+        toast(on ? `${app.swLabel(s.id)} travado: o relé dá trip, mas o disjuntor não abre. Agora insira uma falta.` : `${app.swLabel(s.id)} destravado.`);
+        return app.renderAll();
+      }
+    }
+    // Faltas base: o clique só mostra informações do elemento
+    app.select(s);
+    if (!app.hasSim()) toast('Escolha uma falta base na barra acima ou use a Inserção manual.');
+  }
+
+  app.select = (sel, silent) => {
     app.sel = sel;
     if (sel && sel.type === 'seg') app.faultCfg.x = sel.x != null ? sel.x : 0.5;
     app.diagram.setSelection(sel);
     app.editRelay = sel && sel.type === 'sw' ? app.model.switches[sel.id].relay || null : app.editRelay;
-    if (app.tab !== 'protecao') app.tab = 'falta';
-    renderTabs();
+    if (silent) return;
+    if (sel && app.hasSim()) app.infoTab = 'trecho';
     app.renderPanel();
   };
-  app.setTab = (id) => { app.tab = id; renderTabs(); app.renderPanel(); };
 
-  function renderTabs() {
-    const nav = $('tabs');
-    nav.innerHTML = '';
-    SH.ui.panels.TABS.forEach((t) => {
-      const b = el('button', {
-        type: 'button', role: 'tab', id: `tab-${t.id}`, 'aria-selected': app.tab === t.id ? 'true' : 'false', 'aria-controls': 'tabpanel',
-        onclick: () => app.setTab(t.id),
-      }, t.label);
-      if (t.id === 'eventos' && app.result && !app.result.idle) b.append(el('span', { class: 'badge', text: String(app.result.log.filter((e) => !e.minor).length) }));
-      nav.append(b);
-    });
-  }
-
-  // janelas flutuantes (tabelas, gráficos, guia e fontes)
+  // ------------------------------------------------------------- janelas
   app.openWin = (id) => {
     const W = SH.ui.panels.WINDOWS[id];
     if (!W) return;
     const t = id === 'ensaio' && app.lastTest ? SH.labs.tests.find((x) => x.id === app.lastTest.id) : null;
     SH.ui.windows.open(id, {
-      title: t ? `Ensaio: ${t.title}` : W.title, sub: t ? t.ref : W.sub, width: W.width, live: W.live,
-      render: (body) => W.render(app, body), onClose: () => renderPanelOnly(),
+      title: t ? `Ensaio: ${t.title}` : W.title, sub: t ? t.group : W.sub, width: W.width, live: W.live,
+      render: (body) => W.render(app, body),
     });
-    renderPanelOnly();
   };
 
-  let lastPanelTab = null;
-  app.renderPanel = () => {
-    renderPanelOnly();
-    SH.ui.windows.refresh();
+  // ------------------------------------------------------------- montagem da tela
+  app.setMode = (m) => {
+    app.mode = m;
+    if (m !== 'manual') app.diagram.setSelection(app.sel);
+    app.renderAll();
+    window.scrollTo({ top: 0 });
   };
-  function renderPanelOnly() {
-    const box = $('tabpanel');
-    const keep = lastPanelTab === app.tab ? box.scrollTop : 0;
+  app.setInfoTab = (t) => { app.infoTab = t; app.renderPanel(); };
+  app.setTool = (t) => { app.tool = t; renderToolbar(); };
+  app.togglePanel = () => { app.panelCollapsed = !app.panelCollapsed; renderMain(); app.renderPanel(); };
+
+  function renderModeTabs() {
+    const nav = $('modeTabs');
+    nav.innerHTML = '';
+    MODES.forEach((m) => nav.append(el('button', {
+      type: 'button', role: 'tab', 'aria-selected': app.mode === m.id ? 'true' : 'false', onclick: () => app.setMode(m.id),
+    }, m.label)));
+  }
+
+  const ICON = {
+    reset: '<svg viewBox="0 0 16 16"><path d="M8 2.5a5.5 5.5 0 1 1-5.2 3.7l1.4.5A4 4 0 1 0 8 4v2L4.5 3.2 8 .5z"/></svg>',
+    play: '<svg viewBox="0 0 16 16"><path d="M4 2.5v11l9-5.5z"/></svg>',
+    pause: '<svg viewBox="0 0 16 16"><path d="M3.5 2.5h3v11h-3zM9.5 2.5h3v11h-3z"/></svg>',
+    end: '<svg viewBox="0 0 16 16"><path d="M2.5 2.5v11l7-5.5zM10 2.5h2.5v11H10z"/></svg>',
+  };
+  function iconBtn(id, title, svg, onclick) {
+    const b = el('button', { type: 'button', class: 'btn icon', id, title, 'aria-label': title, onclick });
+    b.innerHTML = svg;
+    return b;
+  }
+  function playerControls() {
+    const box = el('div', { class: 'ctrl' });
+    if (app.hasSim()) {
+      box.append(
+        iconBtn('btnReset', 'Voltar à operação normal', ICON.reset, () => app.reset()),
+        iconBtn('btnPlay', 'Reproduzir ou pausar (barra de espaço)', player.playing ? ICON.pause : ICON.play, () => togglePlay()),
+        iconBtn('btnEnd', 'Ir para o fim da simulação', ICON.end, () => player.toEnd()));
+    }
+    const speed = el('select', { id: 'speedSel', 'aria-label': 'Velocidade de reprodução', title: 'Velocidade de reprodução' },
+      [0.25, 0.5, 1, 2, 3, 5].map((v) => el('option', { value: String(v), selected: app.speed === v ? true : null, text: `${String(v).replace('.', ',')}x` })));
+    speed.addEventListener('change', () => { app.speed = Number(speed.value) || 1; SH.ui.storeSet('aqz-sh-speed', app.speed); });
+    box.append(speed);
+    if (app.hasSim()) box.append(el('span', { class: 'clock', id: 'clock', text: clockText() }));
+    return box;
+  }
+  const sep = () => el('span', { class: 'tb-sep', 'aria-hidden': 'true' });
+
+  function renderToolbar() {
+    const tb = $('toolbar');
+    tb.innerHTML = '';
+    tb.hidden = app.mode === 'config' || app.mode === 'tutorial';
+    if (tb.hidden) return;
+    tb.append(playerControls(), sep());
+    if (app.mode === 'base') {
+      tb.append(el('div', { class: 'case-list', role: 'group', 'aria-label': 'Faltas base' },
+        SH.labs.examples.map((ex) => el('button', {
+          type: 'button', class: 'case-btn', title: ex.description, 'aria-pressed': app.activeCase === ex.id ? 'true' : 'false',
+          onclick: () => app.runExample(ex),
+        }, ex.short || ex.title))));
+      return;
+    }
+    // Inserção manual
+    const tools = [['fault', 'Inserir falta'], ['switch', 'Manobrar chaves'], ['stuck', 'Falha de disjuntor']];
+    tb.append(el('div', { class: 'seg-toggle', role: 'group', 'aria-label': 'Ferramenta' },
+      tools.map(([k, t]) => el('button', { type: 'button', 'aria-pressed': app.tool === k ? 'true' : 'false', onclick: () => app.setTool(k) }, t))));
+    if (app.tool === 'fault') {
+      const cfg = app.faultCfg;
+      const typeSel = el('select', { id: 'faultType', 'aria-label': 'Tipo de falta', title: 'Tipo de falta' },
+        Object.entries(SC.FAULT_TYPES).map(([k, v]) => el('option', { value: k, selected: cfg.type === k ? true : null, text: v.label })));
+      typeSel.addEventListener('change', () => { cfg.type = typeSel.value; });
+      const rf = el('input', { type: 'number', id: 'faultRf', min: 0, step: 1, value: cfg.rf, title: 'Resistência de falta (Ω)', 'aria-label': 'Resistência de falta em ohms', style: { width: '5.5em' } });
+      rf.addEventListener('change', () => { cfg.rf = Math.max(0, Number(rf.value) || 0); });
+      const temp = el('input', { type: 'checkbox', id: 'faultTemp', checked: cfg.temporary ? true : null });
+      temp.addEventListener('change', () => { cfg.temporary = temp.checked; });
+      tb.append(typeSel, el('label', { class: 'field-inline', for: 'faultRf' }, 'Rf (Ω)', rf),
+        el('label', { class: 'switch', for: 'faultTemp' }, temp, 'Temporária'));
+    }
+    const hint = { fault: 'Clique no ponto do trecho onde quer a falta.', switch: 'Clique em um religador para abrir ou fechar, ou no barramento de uma SE para tirá-la de serviço.', stuck: 'Clique em um religador para travar o disjuntor e depois insira uma falta.' }[app.tool];
+    tb.append(el('span', { class: 'small muted tb-hint', text: hint }));
+  }
+
+  const panelVisible = () => (app.mode === 'base' || app.mode === 'manual') && app.panelOpen && app.hasSim();
+
+  function renderMain() {
+    const page = app.mode === 'config' || app.mode === 'tutorial';
+    $('stage').hidden = page;
+    $('page').hidden = !page;
+    const side = $('side');
+    side.hidden = page || !panelVisible();
+    side.classList.toggle('collapsed', app.panelCollapsed);
+    $('layout').classList.toggle('with-side', !side.hidden && !app.panelCollapsed);
+    $('layout').classList.toggle('with-rail', !side.hidden && app.panelCollapsed);
+  }
+
+  let lastInfoTab = null;
+  function renderSide() {
+    const side = $('side');
+    if (side.hidden) return;
+    const head = $('sideHead');
+    head.innerHTML = '';
+    const toggle = el('button', { type: 'button', class: 'btn icon side-toggle', title: app.panelCollapsed ? 'Abrir o painel' : 'Recolher o painel', 'aria-label': app.panelCollapsed ? 'Abrir o painel de informações técnicas' : 'Recolher o painel de informações técnicas', 'aria-expanded': app.panelCollapsed ? 'false' : 'true', onclick: () => app.togglePanel() });
+    toggle.innerHTML = app.panelCollapsed ? '<svg viewBox="0 0 16 16"><path d="M10.5 2 4.5 8l6 6 1.4-1.4L7.3 8l4.6-4.6z"/></svg>' : '<svg viewBox="0 0 16 16"><path d="M5.5 2 4.1 3.4 8.7 8l-4.6 4.6L5.5 14l6-6z"/></svg>';
+    head.append(el('span', { class: 'side-title', text: 'Informações técnicas' }), toggle);
+    const nav = $('infoTabs');
+    const box = $('infoPanel');
+    nav.innerHTML = '';
+    if (app.panelCollapsed) { box.innerHTML = ''; return; }
+    SH.ui.panels.INFO_TABS.forEach((t) => nav.append(el('button', {
+      type: 'button', role: 'tab', 'aria-selected': app.infoTab === t.id ? 'true' : 'false', onclick: () => app.setInfoTab(t.id),
+    }, t.label)));
+    const keep = lastInfoTab === app.infoTab ? box.scrollTop : 0;
     box.innerHTML = '';
-    box.setAttribute('aria-labelledby', `tab-${app.tab}`);
     try {
-      SH.ui.panels.RENDER[app.tab](app, box);
+      SH.ui.panels.INFO[app.infoTab](app, box);
     } catch (e) {
       box.append(el('p', { class: 'callout warn', text: `Erro ao montar o painel: ${e.message}` }));
       console.error(e);
     }
     box.scrollTop = keep;
-    lastPanelTab = app.tab;
-    renderTabs();
+    lastInfoTab = app.infoTab;
   }
+
+  function renderPage() {
+    const page = $('page');
+    if (page.hidden) return;
+    const keep = page.dataset.mode === app.mode ? page.scrollTop : 0;
+    page.innerHTML = '';
+    page.dataset.mode = app.mode;
+    try {
+      (app.mode === 'config' ? SH.ui.panels.pageConfig : SH.ui.panels.pageTutorial)(app, page);
+    } catch (e) {
+      page.append(el('p', { class: 'callout warn', text: `Erro ao montar a página: ${e.message}` }));
+      console.error(e);
+    }
+    page.scrollTop = keep;
+  }
+
+  app.renderPanel = () => {
+    renderSide();
+    renderPage();
+    SH.ui.windows.refresh();
+  };
+  app.renderAll = () => {
+    renderModeTabs();
+    renderToolbar();
+    renderMain();
+    app.renderPanel();
+  };
 
   app.highlightLog = () => {
     const list = $('eventList');
     if (!list || !app.result) return;
-    let nowLi = null;
     list.querySelectorAll('li').forEach((li) => {
       const t = Number(li.dataset.t);
-      const fut = t > app.pt + 1e-9;
-      li.classList.toggle('future', fut);
-      li.classList.remove('now');
-      if (!fut) nowLi = li;
+      li.classList.toggle('future', t > app.pt + 1e-9);
     });
-    if (nowLi) {
-      nowLi.classList.add('now');
-      if (player.playing) {
-        const box = $('tabpanel');
-        const r = nowLi.getBoundingClientRect();
-        const b = box.getBoundingClientRect();
-        if (r.bottom > b.bottom - 8 || r.top < b.top) box.scrollTop += r.top - b.top - b.height / 2;
-      }
-    }
   };
 
-  // ------------------------------------------------------------- legenda e status
+  // ------------------------------------------------------------- legenda
   function renderLegend() {
     const lg = $('legend');
     lg.innerHTML = '';
@@ -317,38 +510,27 @@
       item(el('span', { class: 'sw-dot', style: { background: 'var(--closed)' } }), 'fechado'),
       item(el('span', { class: 'sw-dot', style: { background: 'var(--open)' } }), 'aberto'),
       ...Object.values(app.model.sources).map((s) => item(el('span', { class: 'ln', style: { background: SH.ui.srcVar(s.color) } }), s.name.replace(/^SE /, ''))),
+      item(el('span', { class: 'ln dash' }), 'sem tensão'),
       item(el('span', { class: 'ln', style: { background: 'var(--fault)' } }), 'corrente de falta'),
       item(el('span', { class: 'ln', style: { background: 'var(--goose-sl)' } }), 'GOOSE bloqueio'),
       item(el('span', { class: 'ln', style: { background: 'var(--goose-bf)' } }), 'GOOSE 50BF'),
-      item(el('span', { class: 'chip warn', text: 'BLQ' }), 'bloqueio do 79'),
     );
-    const cur = el('input', { type: 'checkbox', id: 'showCur', checked: app.showCurrents ? true : null });
-    cur.addEventListener('change', () => { app.showCurrents = cur.checked; app.diagram.setShowCurrents(cur.checked); });
-    lg.append(el('label', { class: 'switch', for: 'showCur', style: { marginLeft: 'auto' } }, cur, 'Correntes nos trechos'));
-  }
-
-  function renderStatus() {
-    const snap = app.currentSnap();
-    const res = app.result;
-    const sb = $('statusbar');
-    sb.innerHTML = '';
-    const kv = (k, v, cls) => el('span', { class: 'kv' }, el('span', { class: 'k', text: k }), el('span', { class: `num ${cls || ''}`, text: v }));
-    const normal = res.idle && !app.cause && Object.entries(snap.sw).every(([id, s]) => s.closed === (app.model.switches[id].normal !== 'open')) && Object.values(snap.srcOn).every(Boolean);
-    sb.append(...[
-      normal ? el('span', { class: 'chip ok', text: 'Operação normal' }) : el('span', { class: 'chip warn', text: 'Rede reconfigurada' }),
-      snap.fault && snap.fault.active ? el('span', { class: 'chip crit', text: 'Falta presente' }) : null,
-      kv('Suprida', fmt.amp(snap.served)),
-      kv('Sem suprimento', fmt.amp(snap.unserved), snap.unserved > 0 ? 'err-bad' : ''),
-      res.test ? kv('Configuração', `ensaio ${res.test.ref.split(',')[0].replace('Seção ', '')}: ${res.test.title}`) : kv('Esquema', app.schemeLabel()),
-      res.test ? null : kv('Self-healing', app.options.sra ? 'ligado' : 'desligado'),
-      res.test || app.settingsSet === 'base' ? null : kv('Ajustes', app.settingsSetLabel(), 'err-bad'),
-    ].filter(Boolean));
-    if (!normal) sb.append(el('button', { type: 'button', class: 'btn', style: { marginLeft: 'auto' }, onclick: () => app.reset() }, 'Voltar à operação normal'));
   }
 
   // ------------------------------------------------------------- reprodução
+  const clockText = () => `t = ${app.pt < 10 ? fmt.num(app.pt, 3) : fmt.num(app.pt, 2)} s`;
+  function togglePlay() {
+    if (!player.res || player.res.idle) return;
+    if (player.playing) { player.playing = false; } else {
+      if (app.pt >= player.endT()) player.seek(0);
+      player.playing = true;
+      player.hold = 0.3;
+    }
+    setPlayIcon();
+  }
+
   const player = {
-    res: null, idx: 0, playing: false, hold: 0, logPtr: 0, goosePtr: 0, tl: null, lastTs: 0,
+    res: null, idx: 0, playing: false, hold: 0, logPtr: 0, goosePtr: 0, lastTs: 0,
     load(res, autoplay) {
       app.result = res;
       this.res = res;
@@ -359,13 +541,9 @@
       this.hold = autoplay ? 0.6 : 0;
       app.diagram.clearGoose();
       app.diagram.render(res.snaps[0]);
-      const evs = res.log.filter((e) => !e.minor && e.cat !== 'partida');
-      this.tl = SH.ui.charts.timeline($('timeline'), evs, (t) => app.seek(t));
-      $('tlInfo').textContent = res.idle ? 'sem simulação' : `${evs.length} eventos · fim em ${fmt.evt(res.endTime)}`;
       this.playing = !!autoplay && res.snaps.length > 1;
       if (!this.playing && !res.idle) this.toEnd();
       setPlayIcon();
-      renderTabs();
       this.frame(true);
     },
     endT() { return Math.max(this.res.snaps[this.res.snaps.length - 1].t, this.res.endTime || 0); },
@@ -379,6 +557,7 @@
       setPlayIcon();
       app.diagram.render(this.res.snaps[this.idx]);
       this.frame(true);
+      renderSide();
     },
     seek(t) {
       this.playing = false;
@@ -394,19 +573,22 @@
       app.diagram.clearGoose();
       app.diagram.render(this.res.snaps[i]);
       this.frame(true);
+      renderSide();
     },
     step(dt) {
-      const mode = $('speedSel').value;
+      // 1x: câmera lenta nos transitórios de milissegundos (0,25 s simulado por
+      // segundo) e avanço rápido nos tempos mortos (6 s por segundo), com uma
+      // pausa curta em cada evento. As outras velocidades multiplicam essa base.
+      const k = app.speed;
       if (this.hold > 0) { this.hold -= dt; return; }
       const snaps = this.res.snaps;
       const next = this.idx + 1 < snaps.length ? snaps[this.idx + 1].t : null;
-      let rate = 1;
+      let rate = k;
       let hold = 0;
-      if (mode !== 'real' && next != null) {
+      if (next != null) {
         const gap = next - app.pt;
-        const slow = mode === 'slow' ? 0.08 : 0.25;
-        rate = gap > 1.2 ? 6 : slow;
-        hold = mode === 'slow' ? 0.7 : 0.45;
+        rate = (gap > 1.2 ? 6 : 0.25) * k;
+        hold = 0.45 / k;
       }
       let np = app.pt + dt * rate;
       if (next != null && np >= next) { np = next; this.hold = hold; }
@@ -421,32 +603,27 @@
       }
       while (this.goosePtr < res.goose.length && res.goose[this.goosePtr].tSend <= app.pt + 1e-9) {
         const g = res.goose[this.goosePtr++];
-        if (!force) app.diagram.goose(g, $('speedSel').value === 'slow' ? 1500 : 900);
+        if (!force) app.diagram.goose(g, Math.max(250, 900 / app.speed));
       }
       let changed = false;
       while (this.idx + 1 < res.snaps.length && res.snaps[this.idx + 1].t <= app.pt + 1e-9) { this.idx++; changed = true; }
       if (changed) app.diagram.render(res.snaps[this.idx]);
       if (this.idx >= res.snaps.length - 1 && app.pt >= this.endT()) { if (this.playing) { this.playing = false; setPlayIcon(); } }
-      $('clock').textContent = `t = ${app.pt < 10 ? fmt.num(app.pt, 3) : fmt.num(app.pt, 2)} s`;
+      const clock = $('clock');
+      if (clock) clock.textContent = clockText();
       app.diagram.updateCountdowns(res.snaps[this.idx], app.pt);
-      if (this.tl) this.tl.update(app.pt);
-      if (changed || force) {
-        renderStatus();
-        if (app.tab === 'eventos') app.highlightLog();
-        else if (changed && app.tab === 'falta' && app.sel && app.sel.type !== 'seg') renderPanelOnly();
-        if (changed) SH.ui.windows.refresh(true);
-      } else if (app.tab === 'eventos' && this.playing) {
-        app.highlightLog();
+      if (changed && !force) {
+        renderSide();
+        SH.ui.windows.refresh(true);
       }
+      app.highlightLog();
     },
   };
   app.seek = (t) => player.seek(t);
 
   function setPlayIcon() {
     const b = $('btnPlay');
-    b.innerHTML = player.playing
-      ? '<svg viewBox="0 0 16 16"><path d="M3.5 2.5h3v11h-3zM9.5 2.5h3v11h-3z"/></svg>'
-      : '<svg viewBox="0 0 16 16"><path d="M4 2.5v11l9-5.5z"/></svg>';
+    if (b) b.innerHTML = player.playing ? ICON.pause : ICON.play;
   }
 
   function loop(ts) {
@@ -457,6 +634,23 @@
       player.frame(false);
     }
     requestAnimationFrame(loop);
+  }
+
+  // ------------------------------------------------------------- exportar PNG
+  function exportPng() {
+    const css = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+    const legend = [
+      { kind: 'box', color: css('--closed'), text: 'fechado' },
+      { kind: 'box', color: css('--open'), text: 'aberto' },
+      ...Object.values(app.model.sources).map((s) => ({ kind: 'line', color: css(`--src-${s.color}`), text: s.name.replace(/^SE /, '') })),
+      { kind: 'line', color: css('--fault'), text: 'corrente de falta' },
+    ];
+    const res = app.result;
+    const what = res && !res.idle ? (res.test ? `ensaio: ${res.test.title}` : `esquema ${app.schemeLabel()}`) : 'operação normal';
+    const caption = `Aquiraz Self-Healing · t = ${fmt.num(app.pt, 3)} s · ${what}`;
+    const stamp = `t${fmt.num(app.pt, 2).replace(',', '_')}s`;
+    SH.ui.exportDiagramPng($('diagram'), { filename: `aquiraz-diagrama-${stamp}.png`, legend, caption })
+      .catch((e) => console.error('exportar PNG', e));
   }
 
   // ------------------------------------------------------------- tema
@@ -488,30 +682,21 @@
   function init() {
     loadOptions();
     initTheme();
-    $('btnGuide').addEventListener('click', () => app.openWin('guia'));
-    $('btnSources').addEventListener('click', () => app.openWin('fontes'));
-    document.querySelectorAll('#schemeToggle button').forEach((b) => b.addEventListener('click', () => setScheme(b.dataset.v)));
-    $('sraToggle').addEventListener('change', (e) => { app.options.sra = e.target.checked; app.optionsChanged(); });
-    $('btnReset').addEventListener('click', () => app.reset());
-    $('btnPlay').addEventListener('click', () => {
-      if (!player.res || player.res.idle) return;
-      if (player.playing) { player.playing = false; } else {
-        if (app.pt >= player.endT()) player.seek(0);
-        player.playing = true;
-        player.hold = 0.3;
-      }
-      setPlayIcon();
-    });
-    $('btnEnd').addEventListener('click', () => player.toEnd());
+    app.speed = Number(SH.ui.storeGet('aqz-sh-speed', 1)) || 1;
+    if (![0.25, 0.5, 1, 2, 3, 5].includes(app.speed)) app.speed = 1;
+    $('btnPng').addEventListener('click', () => exportPng());
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && SH.ui.windows.closeTop()) return;
       if (e.target.closest('input, select, textarea, button')) return;
-      if (e.code === 'Space') { e.preventDefault(); $('btnPlay').click(); }
-      if (e.key === 'Escape') app.select(null);
+      if (e.code === 'Space') { e.preventDefault(); togglePlay(); }
+      if (e.key === 'Escape') {
+        if (app.mode === 'config' || app.mode === 'tutorial') app.setMode('base');
+        else app.select(null);
+      }
     });
-    syncHeader();
     app.settingsSet = SH.ui.storeGet('aqz-sh-set', 'base') || 'base';
     loadScenario('tcc2015');
+    app.renderAll();
     requestAnimationFrame(loop);
     window.AQZ = app; // acesso pelo console do navegador
   }
