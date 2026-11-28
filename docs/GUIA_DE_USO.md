@@ -55,7 +55,7 @@ Ao abrir, o site mostra só o diagrama e as faltas para escolher. Ao escolher um
 |---|---|
 | **Passo a passo** | Corrente de falta, primeiro relé com o ciclo e primeira abertura com o tempo morto; depois, uma linha de etapas que acende conforme a animação: falta aplicada, detecção (elemento e tempo, seletividade lógica, 50BF), ciclo de religamento em serpentina (aberturas, religamentos, tempos mortos nas ligações, bloqueio ou sucesso), isolamento e recomposição. Etapas futuras mostram só o título. Embaixo: Diagrama de tempos, GOOSE, Copiar CSV e o registro completo de eventos. |
 | **Informações da falta** | Cartões com localização e tipo de defeito, impedância de Thévenin no ponto e correntes 3F, 2F, FT e FTm, atuação e ajustes do relé que abriu (curva, dial, pickup, múltiplo, tempo, ciclo), curva tempo × corrente do relé que atuou ou do caminho completo, e os relés entre a fonte e a falta. |
-| **Trecho da rede** | Identificação e topologia (alimentador, suprimento normal, socorro interligado), condutor e carregamento, geometria da estrutura com desenho e DMG (cruzeta normal N1 para cabo nu, espaçador para rede compacta, como no TCC), impedâncias do trecho e por km, e chaves de isolamento e socorro. Para um religador: estado e ajustes, com Editar ajustes. Para o barramento de uma SE: equivalente e curto na barra. |
+| **Trecho da rede** | Identificação e topologia (alimentador, suprimento normal, socorro interligado), condutor e carregamento, geometria da estrutura em prancha técnica com cotas, selo e DMG, e a figura original do TCC (cruzeta normal N1 para cabo nu, espaçador para rede compacta, como no TCC), impedâncias do trecho e por km, e chaves de isolamento e socorro. Para um religador: estado e ajustes, com Editar ajustes. Para o barramento de uma SE: equivalente e curto na barra. |
 
 ## 4. Roteiros passo a passo
 
@@ -132,4 +132,4 @@ Em **Configurações**, troque para **Ajustes de campo (extra)** e repita os rot
 
 ## 7. Limitações
 
-Fluxo de carga simplificado, relés não direcionais, sem saturação de TC nem transitórios eletromagnéticos, tempos fixos de abertura do disjuntor (50 ms) e de GOOSE (3 ms), sem modelar a rede Ethernet. A lista completa está em `docs/METODOLOGIA.md` e na janela Fontes e premissas.
+Fluxo de carga simplificado, relés não direcionais, sem saturação de TC nem transitórios eletromagnéticos, tempos fixos de abertura do disjuntor (50 ms) e de GOOSE (3 ms), sem modelar a rede Ethernet. A lista completa está em `docs/METODOLOGIA.md` (seções 8 e 9) e no tutorial Fontes e premissas.

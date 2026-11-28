@@ -17,6 +17,8 @@ A rede é um grafo com dois tipos de ramo:
 
 As impedâncias vêm da Tab. 4.6. Elas foram conferidas a partir da composição de cabos (Tab. 4.5) e das impedâncias por quilômetro (Tab. 4.4): a diferença máxima é de 0,0006 pu, atribuível a arredondamento.
 
+**Estruturas.** O TCC calculou as impedâncias por quilômetro (Tab. 4.4) com a geometria das estruturas padronizadas da Coelce (Fig. 4.5): cruzeta normal N1 para os cabos nus (Dab = 1,20 m, Dbc = 0,60 m, Dac = 1,80 m, DMG = 1,0903 m) e espaçador da rede compacta (305 mm e 285 mm, DMG = 0,2915 m). O simulador não recalcula as impedâncias; usa as da Tab. 4.6. As DMGs entram só nas pranchas do painel *Trecho da rede* e foram conferidas pela reatância: com X1 = 0,0754 · ln(DMG/RMG) Ω/km, a N1 reproduz a Tab. 4.4 para o CAA 266,8 MCM (RMG de tabela de 6,61 mm: 0,3850 Ω/km) e o cobre 95 mm² (RMG = 0,758 r: 0,4101 Ω/km), e o espaçador reproduz o Spacer 240 mm² (RMG = 0,7788 r: 0,2762 Ω/km). Para o CAA 1/0 a conta dá 0,424 Ω/km contra 0,4374 da tabela; o TCC não informa o RMG usado. A figura do espaçador no TCC é esquemática: as cotas até o mensageiro (130 mm e 400 mm) não fecham com 305 mm e 285 mm entre as fases, e a reatância confirma que o autor usou 305 e 285 mm.
+
 As subestações são fontes ideais atrás de suas impedâncias equivalentes de Thévenin. Para a SE AQZ usa-se o trecho "AQZ" da Tab. 4.6; para as SEs ESB e AGF, o relatório ANAFAS do Anexo A, necessário quando trechos passam a ser alimentados por essas subestações.
 
 **Energização.** A partir de cada fonte em serviço, uma busca em largura percorre trechos e chaves fechadas. Cada nó recebe a fonte que o alimenta, o ramo pai e as impedâncias acumuladas Z1 e Z0. Se uma chave fechada ligar dois nós já energizados, a configuração é marcada como malha ou paralelismo entre fontes; o intertravamento impede esse fechamento e o SRA descarta essas alternativas.
@@ -130,3 +132,18 @@ O tempo avança de evento em evento. Tipos de evento: falta, trip de relé, cheg
 | Processamento do relé | 0 ms (livre) e 13 ms (ensaios) | calibrado nos relatórios da mala |
 | Latência GOOSE | 3 ms | classe TT6 da IEC 61850-5 |
 | Fator de potência | 0,92 | só para a queda de tensão informativa |
+
+## 9. O que fica fora do simulador
+
+Lista atualizada em 28/11/2026. Os itens do TCC que não foram implementados e o motivo:
+
+| Item do TCC | Motivo |
+|---|---|
+| Proteções diferencial (87) e de linha da SE AQZ, e as funções 51NS, 46 e de condutor partido citadas nos ajustes de campo | não constam da Tab. 4.13 nem dos ensaios do Cap. 5 |
+| Coordenação de sequência (79SEQ), rearme após bloqueio (79RSLD) e supervisão de fechamento (79CLS) | não foram usados nos ensaios; o bloqueio só termina por comando ou pelo SRA |
+| Rede Ethernet redundante da arquitetura proposta | a perda de mensagens GOOSE é simulada como total ou nula, sem switches, VLAN ou prioridade |
+| Capacidade dos transformadores na recomposição | o TCC usa só a ampacidade dos cabos e faltam dados das SEs ESB e AGF |
+| Primeira topologia (Fig. 4.1, Nobre, 2013) | implementada nas versões iniciais e removida a pedido da equipe |
+| Fluxo de carga iterativo e queda de tensão exata | o TCC também soma as correntes em módulo (seção 2.5.3) |
+
+Itens que constavam como pendentes no registro (seção 12.5) e já foram implementados depois: ajustes de campo do Anexo B (conjunto extra) e a Tab. 4.8 de dimensionamento dos TCs (tutorial *Dados da rede e validação*).

@@ -90,47 +90,7 @@
     return ops;
   }
 
-  const CAT_COLOR = {
-    falta: 'var(--fault)', trip: 'var(--crit)', disjuntor: 'var(--ink)', goose: 'var(--goose-sl)', '50bf': 'var(--goose-bf)',
-    79: 'var(--src-aqz)', bloqueio: 'var(--warn)', sra: 'var(--ok)', siap: 'var(--src-esb)', partida: 'var(--muted)', alerta: 'var(--warn)', info: 'var(--muted)',
-  };
 
-  /** Linha do tempo indexada por evento (espaçamento uniforme, legível mesmo com eventos em ms e em s). */
-  function timeline(svgEl, events, onSeek) {
-    while (svgEl.firstChild) svgEl.removeChild(svgEl.firstChild);
-    const W = 1000;
-    const H = 46;
-    svgEl.setAttribute('viewBox', `0 0 ${W} ${H}`);
-    svgEl.setAttribute('preserveAspectRatio', 'none');
-    const n = events.length;
-    const x0 = 10;
-    const x1 = W - 10;
-    const xs = events.map((e, i) => (n <= 1 ? x0 : x0 + ((x1 - x0) * i) / (n - 1)));
-    svgEl.append(svg('line', { x1: x0, y1: 22, x2: x1, y2: 22, stroke: 'var(--line)', 'stroke-width': 2 }));
-    events.forEach((e, i) => {
-      const tick = svg('rect', { x: xs[i] - 2.5, y: 10, width: 5, height: 24, rx: 1.5, fill: CAT_COLOR[e.cat] || 'var(--muted)', style: 'cursor:pointer' });
-      tick.append(svg('title', { text: `${fmt.evt(e.t)} · ${e.text}` }));
-      tick.addEventListener('click', () => onSeek && onSeek(e.t, i));
-      svgEl.append(tick);
-    });
-    const head = svg('line', { x1: x0, y1: 4, x2: x0, y2: 42, stroke: 'var(--signal)', 'stroke-width': 3 });
-    svgEl.append(head);
-    return {
-      update(t) {
-        if (!n) return;
-        let i = 0;
-        while (i < n - 1 && events[i + 1].t <= t) i++;
-        let x = xs[i];
-        if (i < n - 1 && t > events[i].t) {
-          const f = (t - events[i].t) / Math.max(1e-9, events[i + 1].t - events[i].t);
-          x = xs[i] + (xs[i + 1] - xs[i]) * Math.min(1, f);
-        }
-        if (t < events[0].t) x = x0;
-        head.setAttribute('x1', x);
-        head.setAttribute('x2', x);
-      },
-    };
-  }
 
   /**
    * Gráfico I × t de um ensaio de sobrecorrente (como as Figs. A1 a A4 do TCC):
@@ -288,5 +248,5 @@
     container.append(root);
   }
 
-  SH.ui.charts = { coordinogram, timeline, itChart, timing, CURVE_COLORS };
+  SH.ui.charts = { coordinogram, itChart, timing, CURVE_COLORS };
 })(typeof window !== 'undefined' ? window : globalThis);

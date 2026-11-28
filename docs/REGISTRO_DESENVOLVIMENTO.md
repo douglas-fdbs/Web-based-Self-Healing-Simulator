@@ -166,6 +166,8 @@ Arquivos que o conector do Drive não conseguiu baixar (acima de cerca de 6 MB):
 
 ### 12.5 O que continua fora do simulador
 
+*Situação na terceira sessão. A lista atual está em `docs/METODOLOGIA.md`, seção 9: o Anexo B e a Tab. 4.8 foram implementados depois.*
+
 | Item | Motivo |
 |---|---|
 | Ajustes de campo do Anexo B como conjunto alternativo | o Anexo B não informa os atrasos dos elementos 50; seria preciso adotá-los |
@@ -388,3 +390,13 @@ Duas diferenças em relação à prancha da Equipe 2, porque ela diverge do TCC:
 
 - Na N1 da Equipe 2 o poste fica a cerca de 1,0 m da fase A e 0,2 m da fase B, com a cruzeta deslocada. O TCC dá 900 mm e 300 mm; aqui o poste fica nessas posições e a cruzeta é centrada nele, com as fases externas simétricas (900 mm para cada lado).
 - No espaçador, a figura do TCC é esquemática: as cotas de 130 mm e 400 mm até o mensageiro não fecham com 305 mm entre A e B e 285 mm até C (dariam cerca de 310 mm de A até C, e 200 mm em vez de 260 mm do mensageiro até B). A prancha posiciona as fases por Dab, Dac e Dbc, que são os valores que entram na DMG, e não mostra as cotas até o mensageiro.
+
+## 20. Décima sessão (encerramento): revisão da documentação e limpeza
+
+**Pedido:** revisar a documentação, confirmar se os resultados batem com o TCC, listar o que do TCC não foi implementado, avaliar se o objetivo do artigo foi atingido e excluir arquivos sem uso.
+
+- Resultados: `node tools/validation-report.js` regenerou `docs/VALIDACAO.md` sem nenhuma diferença; os 25 testes passam.
+- Nova conferência: as DMGs da N1 e do espaçador reproduzem a reatância X1 da Tab. 4.4 para três dos quatro cabos (METODOLOGIA, seção 1).
+- METODOLOGIA ganhou a seção 9, com a lista atualizada do que fica fora do simulador; a seção 12.5 deste registro ficou marcada como histórica.
+- Código sem uso removido: gráfico de linha do tempo (`charts.timeline` e as cores por categoria), da antiga aba de sequência de eventos; janela "Resumo da simulação" e a função `relayLine`; exportação `pathDevices`; 38 linhas de CSS de componentes que saíram da interface (barra de estado, etapas e cadeias antigas, linha do tempo, exemplos, leitura de correntes, lançadores e rodapé). Nenhum arquivo inteiro estava sem uso.
+- README e guia: referências a "janela" corrigidas para os lugares atuais (painel e tutorial).

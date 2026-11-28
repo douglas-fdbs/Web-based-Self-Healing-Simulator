@@ -57,7 +57,7 @@ Configuração, feita uma vez por quem administra o repositório:
 
 **Animação e análises.** Com *Correntes nos trechos* ligado (padrão), corrente de cada trecho e fluxo animado com a cor da subestação que alimenta o trecho. Câmera lenta automática nos transitórios de milissegundos e avanço rápido nos tempos mortos, multiplicados pela velocidade escolhida; arcos das mensagens GOOSE, contagem regressiva do religamento e registro de eventos exportável em CSV. Diagrama exportável em PNG com legenda. Coordenograma do caminho da falta, curtos-circuitos comparados ao TCC, carregamento por trecho e edição dos ajustes.
 
-**Critérios de coordenação.** A janela *Critérios* (Tutoriais ou painel *Informações da falta*) verifica as margens de coordenação e a sensibilidade das cadeias de alcance máximo (seção 4.7.1 do TCC) no esquema escolhido e mostra os pares fora do critério.
+**Critérios de coordenação.** O botão *Critérios*, no painel *Informações da falta*, abre a janela que verifica as margens de coordenação e a sensibilidade das cadeias de alcance máximo (seção 4.7.1 do TCC) no esquema escolhido e mostra os pares fora do critério.
 
 **Gráficos do TCC.** Coordenogramas de fase e neutro das Figs. 4.9 a 4.13 (cadeias de alcance máximo da Fig. 4.6), famílias de curvas IEC e IEEE (Fig. 2.3 e Tab. 2.1), gráficos I × t dos ensaios de sobrecorrente (Figs. A1 a A4) e diagrama de tempos no estilo do Sequenc (Figs. 5.12 a 5.22), com partida, bloqueio recebido, estado do disjuntor, trip, 50BF e religamento de cada relé. A tabela de ajustes mostra o estado do religamento (repouso, ciclo ou bloqueio, Fig. 3.13).
 
@@ -134,7 +134,7 @@ As premissas adotadas onde as fontes não informam o dado aparecem em *Tutoriais
 - tempos fixos de interrupção do disjuntor (50 ms) e de transferência GOOSE (3 ms); processamento do relé de 0 ms na simulação livre (cálculo ideal, como no TCC) e de 13 ms nos ensaios, ajustável em *Configurações*;
 - relés não direcionais, como o SEL-751 nos ensaios do TCC.
 
-Divergências encontradas nas próprias fontes (por exemplo, o comprimento de T9 na Fig. 4.2 e na Tab. 4.5) também estão listadas nessa janela.
+Divergências encontradas nas próprias fontes (por exemplo, o comprimento de T9 na Fig. 4.2 e na Tab. 4.5) também estão listadas nesse tópico. O que do TCC ficou fora do simulador está em [`docs/METODOLOGIA.md`](docs/METODOLOGIA.md), seção 9.
 
 ## Referências
 
