@@ -352,3 +352,28 @@ Os modelos e os resultados não mudaram (25 testes).
 ### 18.1 Geometria das estruturas
 
 O TCC calculou as impedâncias dos cabos com o arranjo das cruzetas padronizadas da Coelce (cruzeta normal N1 para cabos nus; espaçador da rede compacta para cabo protegido) e mostra as duas com cotas. Na N1, os isoladores ficam a 900 mm à esquerda do poste e a 300 mm e 900 mm à direita: Dab = 1,20 m, Dbc = 0,60 m, Dac = 1,80 m e DMG = 1,090 m. No espaçador, Dab = 305 mm e Dac = 285 mm (Dbc igual por simetria), DMG ≈ 0,292 m. O simulador da Equipe 2 usa os mesmos valores. O desenho é atribuído pelo cabo de cada trecho: Spacer 240 mm² no espaçador e os demais na N1.
+
+## 19. Décima sessão: figuras reais das estruturas e pasta de fontes
+
+**Pedido:** explicar por que as estruturas tinham sido desenhadas em vez de usar a imagem do padrão da Coelce/Enel, procurar as imagens reais da cruzeta N1 e do espaçador e adotar no repositório o formato do repositório da Equipe 2, com a pasta `fontes/` (TCC e tarefa do Classroom).
+
+**Por que eram desenhos.** O agente desenhou as estruturas em SVG a partir das cotas do TCC sem procurar as figuras oficiais. O desenho garantia as cotas usadas no cálculo e se adaptava ao tema escuro, mas tinha um ponto fraco: o espaçador era um esquema fora de escala, sem a forma real da peça. Faltou verificar que a própria figura do TCC (adaptada da Coelce) já era a fonte das cotas e podia ser usada com a citação.
+
+**Busca das imagens oficiais.**
+
+| Estrutura | Documento | Situação |
+|---|---|---|
+| Cruzeta N1 (tangente, normal) | desenho 031.042 do padrão PE-C 031 (Coelce/Enel CE, rev. 4, 2016), citado na ET nº 135 da Enel CE (2018) | a ET 135 está no site da Enel, mas o desenho não vem anexado; o PE-C 031 só aparece em cópias de terceiros (Scribd, PDFCoffee), que bloqueiam acesso automatizado e não foram usadas |
+| Espaçador losangular 15 kV | Enel, ET nº 2078 (PM-Br 530.01.3), versão 3, 2022, figura 1; vale para Enel CE, GO, RJ e SP | publicado no site da Enel; a figura foi recortada e entra no tutorial com a fonte e o link |
+
+A ET 2078 deixa as distâncias entre os berços a cargo do fabricante (nota 2 da figura), então ela não traz Dab e Dac e não substitui as cotas do TCC no cálculo das impedâncias.
+
+**O que mudou.**
+
+- Painel *Trecho da rede* e tutorial *Dados da rede e validação*: os desenhos em SVG saíram e entraram os recortes da figura do TCC (cruzeta N1 e espaçador, extraídos do PDF a 300 dpi), com a legenda "Fonte: TCC de Rodrigues (2015), adaptado do padrão de estruturas da Coelce (atual Enel CE)". As figuras ficam sobre fundo branco nos dois temas.
+- Tutorial: figura do espaçador losangular da ET 2078 da Enel, com a fonte e o link do documento, e nota sobre a N1 oficial não publicada.
+- `assets/img/`: as três figuras em PNG de 16 tons de cinza (10 a 54 KiB). O gerador de arquivo único passou a embutir essas imagens como data URI.
+- `fontes/`: TCC (versão pós-defesa, revisão 3) e tarefa do Classroom, os mesmos arquivos do repositório da Equipe 2, com um `README.md` que descreve cada um e lista as normas da Enel só por link.
+- `README.md`: árvore da estrutura do repositório no formato da Equipe 2, referência às normas da Enel e nota de que `fontes/` e `assets/img/` não estão sob a licença MIT.
+
+A pasta `docs/` manteve o nome (a Equipe 2 usa `documentacao/`) para não quebrar os links já publicados.

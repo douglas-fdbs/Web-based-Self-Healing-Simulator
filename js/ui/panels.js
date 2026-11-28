@@ -899,49 +899,22 @@
   const dmg = (k) => Math.cbrt(STRUCT[k].d.reduce((a, [, v]) => a * v, 1));
   const structOfCable = (c) => (c === 'SP240' ? 'compacta' : 'n1');
 
-  function structureSvg(kind) {
-    const S = SH.ui.svg;
-    const svg = S('svg', { viewBox: '0 0 380 212', class: 'struct', role: 'img', 'aria-label': STRUCT[kind].name });
-    const dim = (x1, x2, y, label) => {
-      svg.append(S('line', { x1, y1: y, x2, y2: y, class: 'st-dim' }), S('line', { x1, y1: y - 5, x2: x1, y2: y + 5, class: 'st-dim' }), S('line', { x1: x2, y1: y - 5, x2, y2: y + 5, class: 'st-dim' }));
-      svg.append(S('text', { x: (x1 + x2) / 2, y: y - 6, class: 'st-lab', 'text-anchor': 'middle', text: label }));
-    };
-    const phase = (x, y, ph) => {
-      svg.append(S('circle', { cx: x, cy: y, r: 7, class: `st-ph ph-${ph}` }));
-      svg.append(S('text', { x, y: y + 3.5, class: 'st-phl', 'text-anchor': 'middle', text: ph.toUpperCase() }));
-    };
-    if (kind === 'n1') {
-      // isoladores a 0, 1200 e 1800 mm; poste a 900 mm (como no TCC); escala 0,17 px/mm
-      const X = (mm) => 36 + mm * 0.17;
-      svg.append(S('rect', { x: X(900) - 9, y: 92, width: 18, height: 46, class: 'st-pole' }));
-      svg.append(S('path', { d: `M${X(900) - 9},138 l4,6 l5,-6 l5,6 l4,-6`, class: 'st-dim' }));
-      svg.append(S('rect', { x: X(-120), y: 92, width: X(1920) - X(-120), height: 11, rx: 2, class: 'st-arm' }));
-      [0, 1200, 1800].forEach((mm, i) => {
-        svg.append(S('rect', { x: X(mm) - 4, y: 70, width: 8, height: 22, rx: 2, class: 'st-ins' }));
-        phase(X(mm), 62, 'abc'[i]);
-      });
-      dim(X(0), X(900), 22, '900 mm');
-      dim(X(900), X(1200), 22, '300');
-      dim(X(1200), X(1800), 22, '600 mm');
-      dim(X(0), X(1200), 168, 'Dab = 1,20 m');
-      dim(X(1200), X(1800), 168, 'Dbc = 0,60 m');
-      dim(X(0), X(1800), 198, 'Dac = 1,80 m');
-    } else {
-      // esquema fora de escala do espaçador losangular; cotas do TCC
-      const M = [190, 40]; const A = [128, 98]; const B = [252, 98]; const C = [190, 170];
-      svg.append(S('line', { x1: 30, y1: M[1], x2: 350, y2: M[1], class: 'st-msg' }));
-      svg.append(S('circle', { cx: M[0], cy: M[1], r: 5, class: 'st-msgc' }));
-      svg.append(S('polygon', { points: `${M[0]},${M[1] + 8} ${B[0] - 10},${B[1]} ${C[0]},${C[1] - 10} ${A[0] + 10},${A[1]}`, class: 'st-spacer' }));
-      svg.append(S('text', { x: 300, y: M[1] - 8, class: 'st-lab', text: 'mensageiro' }));
-      phase(A[0], A[1], 'a'); phase(B[0], B[1], 'b'); phase(C[0], C[1], 'c');
-      dim(A[0], B[0], 80, 'Dab = 305 mm');
-      svg.append(S('line', { x1: A[0], y1: A[1] + 10, x2: C[0] - 8, y2: C[1], class: 'st-dim' }));
-      svg.append(S('text', { x: 118, y: 150, class: 'st-lab', 'text-anchor': 'middle', text: 'Dac = 285 mm' }));
-      svg.append(S('line', { x1: B[0], y1: B[1] + 10, x2: C[0] + 8, y2: C[1], class: 'st-dim' }));
-      svg.append(S('text', { x: 262, y: 150, class: 'st-lab', 'text-anchor': 'middle', text: 'Dbc = 285 mm' }));
-      svg.append(S('text', { x: 190, y: 202, class: 'st-note', 'text-anchor': 'middle', text: 'esquema fora de escala' }));
-    }
-    return svg;
+  // Figuras das estruturas: recortes da figura do TCC (adaptada do padrão da
+  // Coelce), de onde saem as cotas usadas no cálculo das impedâncias, e o
+  // desenho do espaçador da especificação técnica atual da Enel.
+  const IMG = {
+    n1: 'assets/img/estrutura-n1-coelce.png',
+    compacta: 'assets/img/estrutura-espacador-coelce.png',
+    et2078: 'assets/img/espacador-losangular-enel-et2078.png',
+  };
+  const SRC_TCC = 'Fonte: TCC de Rodrigues (2015), adaptado do padrão de estruturas da Coelce (atual Enel CE). Cotas em mm.';
+  const ET2078_URL = 'https://www.eneldistribuicao.com.br/rj/documentos/MAT-PMCB-EeA-22-2078-EDBR%20(PM-Br%20530.01.3)%20-%20Espa%C3%A7adores%20para%20Rede%20Compacta.pdf';
+
+  function structureFig(kind, caption) {
+    const name = STRUCT[kind] ? STRUCT[kind].name : 'Espaçador losangular (Enel)';
+    const img = el('img', { src: IMG[kind], alt: `${name}: desenho com as cotas entre os condutores`, loading: 'lazy', decoding: 'async' });
+    return el('figure', { class: `struct-fig struct-${kind}` }, el('div', { class: 'struct-box' }, img),
+      el('figcaption', { class: 'small muted' }, caption || SRC_TCC));
   }
 
   function infoTrecho(app, root) {
@@ -1003,13 +976,13 @@
       const S = STRUCT[k];
       root.append(icCard('Geometria e arranjo dos condutores',
         el('div', { class: 'row' }, pill(S.name), pill(`DMG = ${fmt.num(dmg(k), k === 'n1' ? 2 : 3)} m`), pill(S.net)),
-        el('div', { class: 'struct-box' }, structureSvg(k)),
+        structureFig(k),
         icRows([
           ['Estrutura', S.name, 'val'],
           ['Espaçamento entre fases', S.d.map(([n, v]) => `${n} = ${fmt.num(v, k === 'n1' ? 2 : 3)} m`).join(' · '), 'val'],
           ['Distância média geométrica', `DMG = ∛(Dab·Dbc·Dac) = ${fmt.num(dmg(k), 4)} m`, 'val'],
         ]),
-        el('p', { class: 'small muted', text: k === 'n1' ? 'Padrão da Coelce que o TCC adotou para calcular as impedâncias de todos os cabos nus da rede.' : 'Espaçador padronizado da Coelce para o cabo protegido; Dbc igual a Dac pela simetria do espaçador.' })));
+        el('p', { class: 'small muted', text: k === 'n1' ? 'O TCC adotou a cruzeta N1 para calcular as impedâncias de todos os cabos nus, por ser a estrutura predominante nessa rede rural. Os isoladores ficam a 900 mm à esquerda do poste e a 300 mm e 900 mm à direita.' : 'Fases nos berços laterais e no inferior; o gancho de cima prende o mensageiro. Dbc igual a Dac pela simetria do espaçador.' })));
     });
     const perKm = (s.cable || []).map(([c]) => c).filter((c, i, a) => a.indexOf(c) === i).map((c) => {
       const k = scn.cables[c];
@@ -1179,10 +1152,17 @@
       winEnsaios(app, box);
     } else if (name === 'structures') {
       const grid = el('div', { class: 'tut-structs' });
-      ['n1', 'compacta'].forEach((k) => grid.append(el('figure', { class: 'tut-fig' }, structureSvg(k),
-        el('figcaption', { class: 'small' }, el('b', { text: STRUCT[k].name }), ` · DMG = ${fmt.num(dmg(k), 3)} m · ${STRUCT[k].net.toLowerCase()}`))));
+      ['n1', 'compacta'].forEach((k) => grid.append(el('div', { class: 'tut-fig' },
+        el('p', { class: 'small' }, el('b', { text: STRUCT[k].name }), ` · ${STRUCT[k].net.toLowerCase()} · DMG = ${fmt.num(dmg(k), 3)} m`),
+        structureFig(k))));
+      box.append(grid);
+      box.append(el('h4', { class: 'tut-h', text: 'Espaçador losangular no padrão atual da Enel' }),
+        el('div', { class: 'tut-fig tut-fig-wide' }, structureFig('et2078',
+          el('span', {}, 'Fonte: Enel, Especificação Técnica nº 2078, Espaçadores para Rede Compacta (PM-Br 530.01.3), versão 3, 2022, figura 1. ',
+            el('a', { href: ET2078_URL, target: '_blank', rel: 'noopener', text: 'Documento original' }), '.'))),
+        el('p', { class: 'small muted', text: 'A especificação vale para a Enel Ceará, Goiás, Rio de Janeiro e São Paulo. Ela deixa as distâncias entre os berços a cargo do fabricante, respeitadas as distâncias de escoamento, e por isso não substitui as cotas do TCC no cálculo das impedâncias. O desenho oficial da cruzeta N1 (desenho 031.042 do padrão PE-C 031 da Enel CE) não está publicado no site da distribuidora.' }));
       const cabs = model.scn.cables;
-      box.append(grid, el('div', { class: 'table-wrap' }, el('table', { class: 'ic-table' },
+      box.append(el('h4', { class: 'tut-h', text: 'Impedâncias dos cabos calculadas no TCC' }), el('div', { class: 'table-wrap' }, el('table', { class: 'ic-table' },
         el('thead', {}, el('tr', {}, ['Cabo (Ω/km)', 'R1', 'X1', 'R0', 'X0', 'Ampacidade'].map((h, i) => el('th', { class: i ? '' : 'l', text: h })))),
         el('tbody', {}, Object.values(cabs).map((c) => el('tr', {}, el('td', { class: 'l', text: c.name }),
           ...[c.r1, c.x1, c.r0, c.x0].map((v) => el('td', { text: fmt.num(v, 4) })), el('td', { text: fmt.amp(c.amp) })))))));

@@ -558,21 +558,14 @@ h1, h2, h3 { letter-spacing: -.01em; }
 .snode-ring { fill: none; stroke: var(--src-aqz); stroke-width: 2; opacity: .6; animation: ring 1.4s ease-out infinite; transform-box: fill-box; transform-origin: center; }
 @keyframes ring { from { transform: scale(.75); opacity: .8; } to { transform: scale(1.35); opacity: 0; } }
 
-/* estruturas dos condutores */
-.struct-box { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 6px; }
-.struct { width: 100%; height: auto; display: block; }
-.st-pole { fill: #b9bec2; stroke: #6b7378; }
-.st-arm { fill: #c9ced1; stroke: #6b7378; }
-.st-ins { fill: #8a5a2b; }
-.st-ph { stroke: #333; stroke-width: 1.2; }
-.ph-a { fill: #d9534f; } .ph-b { fill: #3b7dd8; } .ph-c { fill: #2e9e5b; }
-.st-phl { font-size: 8px; font-weight: 700; fill: #fff; font-family: var(--font-body); }
-.st-dim { stroke: #333; stroke-width: 1; }
-.st-lab { font-size: 10px; fill: #222; font-family: var(--font-mono); }
-.st-note { font-size: 9px; fill: #777; font-style: italic; }
-.st-msg { stroke: #555; stroke-width: 1.5; }
-.st-msgc { fill: #555; }
-.st-spacer { fill: none; stroke: #8a5a2b; stroke-width: 6; stroke-linejoin: round; opacity: .55; }
+/* estruturas dos condutores: desenhos em fundo branco nos dois temas */
+.struct-fig { margin: 0; display: flex; flex-direction: column; gap: 4px; }
+.struct-box { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 10px; display: flex; justify-content: center; }
+.struct-box img { display: block; width: 100%; height: auto; }
+.struct-n1 .struct-box img { max-width: 360px; }
+.struct-compacta .struct-box img { max-width: 230px; }
+.struct-et2078 .struct-box img { max-width: 440px; }
+.struct-fig figcaption { line-height: 1.4; }
 
 /* tutoriais em formato de documento */
 .tut { grid-template-columns: 250px minmax(0, 1fr); }
@@ -587,8 +580,8 @@ h1, h2, h3 { letter-spacing: -.01em; }
 .tut-route { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; display: flex; flex-direction: column; gap: 6px; }
 .tut-chart { max-width: 560px; }
 .tut-structs { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
-.tut-fig { margin: 0; display: flex; flex-direction: column; gap: 6px; background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 8px; }
-.tut-fig figcaption { color: #333; }
+.tut-fig { margin: 0; display: flex; flex-direction: column; gap: 6px; }
+.tut-fig > p { margin: 0; }
 .tut-pager { display: flex; justify-content: space-between; gap: 10px; border-top: 1px solid var(--line); padding-top: 12px; margin-top: 6px; }
 
 /* nada encolhe dentro das colunas roláveis; barras fixas não encolhem */
