@@ -132,6 +132,30 @@ select, input[type="number"], input[type="text"] {
 .chip.ok { border-color: var(--ok); color: var(--ok); }
 .chip.assumed { border-color: var(--warn); color: var(--warn); }
 
+/* barra de simulação: reprodução, casos do TCC, esquema */
+.toolbar {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px;
+  margin-top: 12px; padding: 8px 12px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+}
+.toolbar .cap, .ctrl .cap { font-size: .7rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+.cases { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1 1 360px; }
+@media (max-width: 720px) { .cases { flex-basis: 100%; } }
+.case-list { display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; padding: 2px; }
+.cases .cap { white-space: nowrap; flex: none; }
+@media (max-width: 720px) { .case-list { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin; } }
+.case-btn {
+  flex: none; cursor: pointer; border: 1px solid var(--line); background: var(--bg); border-radius: 999px;
+  padding: 5px 11px; font-family: var(--font-display); font-weight: 600; font-size: .86rem; white-space: nowrap;
+}
+.case-btn:hover { border-color: var(--ink); }
+.case-btn[aria-pressed="true"] { background: var(--ink); color: var(--panel); border-color: var(--ink); }
+.side-head {
+  padding: 9px 14px 0; font-size: .7rem; text-transform: uppercase; letter-spacing: .1em; color: var(--muted);
+  font-family: var(--font-display); font-weight: 600;
+}
+.topic-group { display: flex; flex-direction: column; gap: 6px; }
+.howto { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 4px; font-size: .88rem; }
+
 /* linha do tempo indexada por evento */
 .timeline { padding: 8px 12px 10px; }
 .timeline .tl-head { display: flex; justify-content: space-between; font-size: .72rem; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; margin-bottom: 4px; }
@@ -246,7 +270,8 @@ tr.active td { background: color-mix(in srgb, var(--signal) 18%, transparent); }
 .seg-base { fill: none; stroke: var(--dead); stroke-width: 3.2; stroke-dasharray: 5 5; stroke-linejoin: round; }
 .seg.on .seg-base { stroke: var(--src); stroke-dasharray: none; stroke-width: 4.5; opacity: 1; }
 .seg-flow { fill: none; stroke: var(--panel); stroke-width: 2.2; stroke-dasharray: 3 17; stroke-linejoin: round; stroke-linecap: round; opacity: 0; }
-.seg.on .seg-flow { opacity: 1; animation: flow var(--dur, 1.2s) linear infinite; }
+/* o fluxo animado só aparece com "Correntes nos trechos" ligado */
+svg.flow-on .seg.on .seg-flow { opacity: 1; animation: flow var(--dur, 1.2s) linear infinite; }
 .seg.on.rev .seg-flow { animation-direction: reverse; }
 .seg.fpath .seg-base { stroke: var(--fault); opacity: .9; stroke-width: 6; }
 .seg.fpath .seg-flow { stroke: var(--panel); stroke-width: 2.6; }
@@ -312,7 +337,7 @@ tr.active td { background: color-mix(in srgb, var(--signal) 18%, transparent); }
 .op-tx { font-family: var(--font-mono); font-size: 9.5px; font-weight: 600; }
 
 @media (prefers-reduced-motion: reduce) {
-  .seg.on .seg-flow { animation: none; opacity: 0; }
+  svg.flow-on .seg.on .seg-flow { animation: none; opacity: 0; }
   .swg.flash rect.box { animation: none; }
 }
 

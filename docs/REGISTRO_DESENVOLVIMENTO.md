@@ -278,3 +278,36 @@ Repositório `pvictor25/self-healing-aquiraz-gemini`, commit 98d4382 (9 nov. 202
 - **Dependência do simulador da Equipe 3.** `documentacao/PLANO_IMPLEMENTACAO_RECURSOS_SIMULADOR.md` declara como objetivo incorporar "o conjunto completo de recursos [...] identificados no simulador de referência desenvolvido pela Equipe Claude" e aponta para este repositório; a tabela do plano compara item a item "Versão Claude (Equipe 3)" e "Versão Gemini Atual (Equipe 2)". Os dados em `simulacao/src/data` e os módulos de `simulacao/src/core` seguem a estrutura daqui. Para o artigo, isso é uma ameaça à independência da comparação e precisa constar no método (o que cada equipe viu, quando, e com quais prompts).
 - **Motor efetivamente usado pelo `index.html` deles:** curto calculado só a partir da SE AQZ (sem as fontes ESB e AGF após a recomposição); curva só IEC MI; 13 ms de processamento somados também ao 51; recomposição com chaves de isolamento e de encontro fixas por trecho; nenhuma ocorrência de GOOSE, 50BF ou seletividade lógica no código.
 - **Recursos de interface que eles têm e este simulador não tinha:** tema claro/escuro (incorporado nesta sessão), desfazer/refazer, exportar o diagrama em PNG, modos de inserir e remover falta e de manobra, mostrar ou ocultar comprimentos e grade, várias faltas simultâneas, cartão didático passo a passo e publicação no GitHub Pages (incorporada nesta sessão).
+
+## 16. Sétima sessão: interface simplificada a partir da comparação com o Gemini
+
+**Pedido:** comparar de novo com o simulador da Equipe 2 e simplificar o nosso. Itens: (1) menos informação visível; (2) não citar "Fig. x" ou "Tab. x" do TCC no site, só dizer o que é; (3) exportar o diagrama em PNG; (4) remover a sequência de eventos; (5) "Correntes nos trechos" ligado ao abrir e fluxo animado só com essa opção; (6) velocidade de 1x a 5x; (7) tabelas e figuras levadas para o manual, em tópicos que abrem janelas; (8) casos do TCC, falta manual e coordenogramas como estrutura principal, com painel lateral de informações técnicas.
+
+### 16.1 Simulador da Equipe 2 (commit 1c4addc, 11/11/2026)
+
+O site publicado é igual ao `index.html` desse commit. Estrutura: cabeçalho com desfazer/refazer, Exportar PNG e tema; abas de modo (Faltas do TCC, Inserção Manual, Configurações, Tutoriais); barra com play, parar, reiniciar, velocidade (0,25x, 0,5x, 1x, 2x, 3x e 5x) e seis faltas prontas (T1, T2, T5, T8, T12 e T16); diagrama com comprimentos dos trechos; painel recolhível "Informações técnicas"; tutorial em seis páginas com anterior e próximo.
+
+A página continua sem nenhuma ocorrência de GOOSE, 50BF ou seletividade lógica. O tutorial tem divergências com os dados do TCC: os transformadores aparecem com 15 MVA no texto e com 25 MVA no diagrama ("TR1 (25 MVA)"); RL3 é descrito como ligação com a SE Água Fria, mas no TCC ele liga T9 a T10, que vai à SE Eusébio por 21S1; o alimentador 3 é descrito com cabo CAA 4/0 AWG, mas o TCC dá CAA 266,8 MCM e CAA 1/0 AWG.
+
+### 16.2 Alterações
+
+| Item | Antes | Agora |
+|---|---|---|
+| Organização | barra superior com esquema e reprodução; seis abas laterais | cabeçalho (Manual, Exportar PNG, tema); barra de simulação (reprodução, velocidade, casos do TCC, esquema, self-healing); painel "Informações técnicas" com as abas Como usar, Seleção, Eventos, Proteção e IEC 61850 |
+| Casos do TCC | lista na aba Falta | nove botões na barra de simulação: T1, temporária em T2, T5, T8, T12, T16, fase-terra mínima em T5, perda da SE ESB e falta na barra AQZ (T5, T8 e T16 acrescentados, como no simulador da Equipe 2; descrições conferidas por simulação) |
+| Manual | guia em uma janela | aba Como usar com três passos e 15 tópicos agrupados (primeiros passos, proteção, rede e cálculos, ensaios, IEC 61850 e simulação, referências), cada um abrindo uma janela |
+| Abas Análises e Ensaios | abas do painel | removidas; o conteúdo virou tópicos do Manual |
+| Proteção | lista de botões | conjunto de ajustes, coordenograma do caminho da falta (com a rede no instante da falta e a corrente marcada) e botões para tabela de ajustes, coordenogramas por alimentador e critérios |
+| Sequência de eventos | linha do tempo abaixo do diagrama | removida; o registro em Eventos e o diagrama de tempos cobrem o mesmo conteúdo |
+| Correntes nos trechos | desligado ao abrir; fluxo animado sempre | ligado ao abrir; o fluxo animado só aparece com a opção ligada |
+| Velocidade | Automática, câmera lenta, tempo real | 0,25x, 0,5x, 1x, 2x, 3x e 5x; 1x mantém a câmera lenta nos transitórios e o avanço rápido nos tempos mortos, e as outras velocidades multiplicam essa base |
+| Exportar PNG | não havia | diagrama no instante exibido, com faixa de legenda, instante e esquema (`js/ui/export.js`) |
+| Referências ao TCC | "Fig. 4.3", "Tab. 4.13", "seção 5.7.3" nos textos | removidas da interface; os textos dizem o que é ("tabela de ajustes do TCC", "exemplo de recomposição do TCC"). A correspondência com o TCC ficou no `docs/GUIA_DE_USO.md` e no relatório de validação |
+
+Os modelos e os números não mudaram: os 25 testes passam e, em `docs/VALIDACAO.md`, só mudou a redação de uma nota.
+
+### 16.3 O que não foi copiado e por quê
+
+- **Desfazer/refazer:** "Voltar à operação normal" e o clique em qualquer evento do registro já cobrem o uso, porque a simulação é determinística.
+- **Abas de modo separando falta do TCC e falta manual:** aqui as duas convivem. Os casos ficam na barra e a falta manual é um clique no diagrama, sem trocar de modo.
+- **Tutorial paginado:** o pedido foi manter tópicos clicáveis em vez de páginas.

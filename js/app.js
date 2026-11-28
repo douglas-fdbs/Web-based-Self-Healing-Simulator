@@ -17,7 +17,8 @@
     stuck: new Set(),
     sel: null,
     faultCfg: { x: 0.5, type: '3F', rf: 0, temporary: false },
-    tab: 'falta',
+    tab: 'manual',
+    activeCase: null,
     result: null,
     cause: null,
     edited: {},
@@ -26,7 +27,7 @@
     logMinor: false,
     logHidePick: false,
     chartKind: null,
-    showCurrents: false,
+    showCurrents: true,
     pt: 0,
     diagram: null,
   };
@@ -150,6 +151,7 @@
 
   function runInput(input, opts = {}) {
     if (!player.atEnd()) player.toEnd();
+    if (!opts.fromCase && !runningCase) app.activeCase = null;
     const base = app.currentState();
     // a falha de abertura vem sempre da seleção visível do usuário
     Object.entries(base.sw).forEach(([id, sw]) => { sw.stuck = app.stuck.has(id); });
@@ -157,11 +159,21 @@
     const res = SH.simulator.run(app.model, full);
     app.cause = res.siapCause;
     player.load(res, true);
+    renderCases();
     if (!opts.keepTab) app.setTab('eventos'); else app.renderPanel();
     return res;
   }
 
   app.applyFault = (spec, temporary) => runInput({ script: [{ t: 0, type: 'fault', spec, temporary }] });
+  // casos do TCC na barra de simulação
+  function renderCases() {
+    const box = $('caseList');
+    box.innerHTML = '';
+    SH.labs.examples.forEach((ex) => box.append(el('button', {
+      type: 'button', class: 'case-btn', title: ex.description, 'aria-pressed': app.activeCase === ex.id ? 'true' : 'false',
+      onclick: () => app.runExample(ex),
+    }, ex.short || ex.title)));
+  }
   app.manual = (sw, action) => runInput({ script: [{ t: 0, type: action, sw }] }, { keepTab: true });
   app.sourceLoss = (id) => runInput({ script: [{ t: 0, type: 'sourceLoss', source: id }] });
   app.sourceOn = (id) => runInput({ script: [{ t: 0, type: 'sourceOn', source: id }] }, { keepTab: true });
@@ -173,14 +185,17 @@
   };
   app.reset = () => {
     app.cause = null;
+    app.activeCase = null;
     app.stuck = new Set();
     app.lastTest = null;
+    renderCases();
     setIdle(N.normalState(app.model));
     app.renderPanel();
   };
 
   app.runExample = (ex) => {
     if (ex.scenario && ex.scenario !== app.scnId) loadScenario(ex.scenario, true);
+    app.activeCase = ex.id;
     app.cause = null;
     setIdle(N.normalState(app.model));
     if (ex.fault) {
@@ -190,13 +205,19 @@
         app.sel = { type: 'seg', id: ex.fault.seg, x: ex.fault.x };
       } else app.sel = { type: 'bus', id: ex.fault.node };
       app.diagram.setSelection(app.sel);
+      runningCase = true;
       app.applyFault(ex.fault, !!ex.temporary);
+      runningCase = false;
     } else if (ex.sourceLoss) {
       app.sel = null;
       app.diagram.setSelection(null);
+      runningCase = true;
       app.sourceLoss(ex.sourceLoss);
+      runningCase = false;
     }
+    renderCases();
   };
+  let runningCase = false;
 
   app.setSettingsSet = (v) => {
     app.settingsSet = v;
@@ -206,10 +227,11 @@
   };
   app.settingsSetLabel = () => {
     const sets = (app.model && app.model.scn.settingsSets) || {};
-    return app.settingsSet !== 'base' && sets[app.settingsSet] ? sets[app.settingsSet].name : 'Tab. 4.13 (base do TCC)';
+    return app.settingsSet !== 'base' && sets[app.settingsSet] ? sets[app.settingsSet].name : 'Ajustes do estudo (base)';
   };
 
   app.runTest = (t) => {
+    app.activeCase = null;
     // os ensaios partem da base (Tab. 4.13), com os ajustes do relé ensaiado
     if (app.scnId !== 'tcc2015' || app.settingsSet !== 'base') { app.settingsSet = 'base'; SH.ui.storeSet('aqz-sh-set', 'base'); loadScenario('tcc2015', true); }
     app.cause = null;
@@ -234,7 +256,7 @@
     if (sel && sel.type === 'seg') app.faultCfg.x = sel.x != null ? sel.x : 0.5;
     app.diagram.setSelection(sel);
     app.editRelay = sel && sel.type === 'sw' ? app.model.switches[sel.id].relay || null : app.editRelay;
-    if (app.tab !== 'protecao') app.tab = 'falta';
+    if (sel && app.tab !== 'protecao') app.tab = 'falta';
     renderTabs();
     app.renderPanel();
   };
@@ -259,7 +281,7 @@
     if (!W) return;
     const t = id === 'ensaio' && app.lastTest ? SH.labs.tests.find((x) => x.id === app.lastTest.id) : null;
     SH.ui.windows.open(id, {
-      title: t ? `Ensaio: ${t.title}` : W.title, sub: t ? t.ref : W.sub, width: W.width, live: W.live,
+      title: t ? `Ensaio: ${t.title}` : W.title, sub: t ? t.group.replace(/^[\d.]+\s*/, '') : W.sub, width: W.width, live: W.live,
       render: (body) => W.render(app, body), onClose: () => renderPanelOnly(),
     });
     renderPanelOnly();
@@ -339,7 +361,7 @@
       snap.fault && snap.fault.active ? el('span', { class: 'chip crit', text: 'Falta presente' }) : null,
       kv('Suprida', fmt.amp(snap.served)),
       kv('Sem suprimento', fmt.amp(snap.unserved), snap.unserved > 0 ? 'err-bad' : ''),
-      res.test ? kv('Configuração', `ensaio ${res.test.ref.split(',')[0].replace('Seção ', '')}: ${res.test.title}`) : kv('Esquema', app.schemeLabel()),
+      res.test ? kv('Configuração', `ensaio: ${res.test.title}`) : kv('Esquema', app.schemeLabel()),
       res.test ? null : kv('Self-healing', app.options.sra ? 'ligado' : 'desligado'),
       res.test || app.settingsSet === 'base' ? null : kv('Ajustes', app.settingsSetLabel(), 'err-bad'),
     ].filter(Boolean));
@@ -348,7 +370,7 @@
 
   // ------------------------------------------------------------- reprodução
   const player = {
-    res: null, idx: 0, playing: false, hold: 0, logPtr: 0, goosePtr: 0, tl: null, lastTs: 0,
+    res: null, idx: 0, playing: false, hold: 0, logPtr: 0, goosePtr: 0, lastTs: 0,
     load(res, autoplay) {
       app.result = res;
       this.res = res;
@@ -359,9 +381,6 @@
       this.hold = autoplay ? 0.6 : 0;
       app.diagram.clearGoose();
       app.diagram.render(res.snaps[0]);
-      const evs = res.log.filter((e) => !e.minor && e.cat !== 'partida');
-      this.tl = SH.ui.charts.timeline($('timeline'), evs, (t) => app.seek(t));
-      $('tlInfo').textContent = res.idle ? 'sem simulação' : `${evs.length} eventos · fim em ${fmt.evt(res.endTime)}`;
       this.playing = !!autoplay && res.snaps.length > 1;
       if (!this.playing && !res.idle) this.toEnd();
       setPlayIcon();
@@ -396,17 +415,19 @@
       this.frame(true);
     },
     step(dt) {
-      const mode = $('speedSel').value;
+      // 1x: câmera lenta nos transitórios de milissegundos (0,25 s simulado por
+      // segundo) e avanço rápido nos tempos mortos (6 s por segundo), com uma
+      // pausa curta em cada evento. As outras velocidades multiplicam essa base.
+      const k = app.speed;
       if (this.hold > 0) { this.hold -= dt; return; }
       const snaps = this.res.snaps;
       const next = this.idx + 1 < snaps.length ? snaps[this.idx + 1].t : null;
-      let rate = 1;
+      let rate = k;
       let hold = 0;
-      if (mode !== 'real' && next != null) {
+      if (next != null) {
         const gap = next - app.pt;
-        const slow = mode === 'slow' ? 0.08 : 0.25;
-        rate = gap > 1.2 ? 6 : slow;
-        hold = mode === 'slow' ? 0.7 : 0.45;
+        rate = (gap > 1.2 ? 6 : 0.25) * k;
+        hold = 0.45 / k;
       }
       let np = app.pt + dt * rate;
       if (next != null && np >= next) { np = next; this.hold = hold; }
@@ -421,7 +442,7 @@
       }
       while (this.goosePtr < res.goose.length && res.goose[this.goosePtr].tSend <= app.pt + 1e-9) {
         const g = res.goose[this.goosePtr++];
-        if (!force) app.diagram.goose(g, $('speedSel').value === 'slow' ? 1500 : 900);
+        if (!force) app.diagram.goose(g, Math.max(250, 900 / app.speed));
       }
       let changed = false;
       while (this.idx + 1 < res.snaps.length && res.snaps[this.idx + 1].t <= app.pt + 1e-9) { this.idx++; changed = true; }
@@ -429,7 +450,6 @@
       if (this.idx >= res.snaps.length - 1 && app.pt >= this.endT()) { if (this.playing) { this.playing = false; setPlayIcon(); } }
       $('clock').textContent = `t = ${app.pt < 10 ? fmt.num(app.pt, 3) : fmt.num(app.pt, 2)} s`;
       app.diagram.updateCountdowns(res.snaps[this.idx], app.pt);
-      if (this.tl) this.tl.update(app.pt);
       if (changed || force) {
         renderStatus();
         if (app.tab === 'eventos') app.highlightLog();
@@ -457,6 +477,22 @@
       player.frame(false);
     }
     requestAnimationFrame(loop);
+  }
+
+  // ------------------------------------------------------------- exportar PNG
+  function exportPng() {
+    const legend = [
+      { kind: 'box', color: getComputedStyle(document.documentElement).getPropertyValue('--closed').trim(), text: 'fechado' },
+      { kind: 'box', color: getComputedStyle(document.documentElement).getPropertyValue('--open').trim(), text: 'aberto' },
+      ...Object.values(app.model.sources).map((s) => ({ kind: 'line', color: getComputedStyle(document.documentElement).getPropertyValue(`--src-${s.color}`).trim(), text: s.name.replace(/^SE /, '') })),
+      { kind: 'line', color: getComputedStyle(document.documentElement).getPropertyValue('--fault').trim(), text: 'corrente de falta' },
+    ];
+    const res = app.result;
+    const what = res && !res.idle ? (res.test ? `ensaio: ${res.test.title}` : `esquema ${app.schemeLabel()}`) : 'operação normal';
+    const caption = `Aquiraz Self-Healing · t = ${fmt.num(app.pt, 3)} s · ${what}`;
+    const stamp = `t${fmt.num(app.pt, 2).replace(',', '_')}s`;
+    SH.ui.exportDiagramPng($('diagram'), { filename: `aquiraz-diagrama-${stamp}.png`, legend, caption })
+      .catch((e) => console.error('exportar PNG', e));
   }
 
   // ------------------------------------------------------------- tema
@@ -488,7 +524,13 @@
   function init() {
     loadOptions();
     initTheme();
-    $('btnGuide').addEventListener('click', () => app.openWin('guia'));
+    app.speed = Number(SH.ui.storeGet('aqz-sh-speed', 1)) || 1;
+    $('speedSel').value = String(app.speed);
+    if ($('speedSel').value !== String(app.speed)) { app.speed = 1; $('speedSel').value = '1'; }
+    $('speedSel').addEventListener('change', (e) => { app.speed = Number(e.target.value) || 1; SH.ui.storeSet('aqz-sh-speed', app.speed); });
+    $('btnGuide').addEventListener('click', () => { app.setTab('manual'); $('tabpanel').scrollTop = 0; });
+    $('btnPng').addEventListener('click', () => exportPng());
+    renderCases();
     $('btnSources').addEventListener('click', () => app.openWin('fontes'));
     document.querySelectorAll('#schemeToggle button').forEach((b) => b.addEventListener('click', () => setScheme(b.dataset.v)));
     $('sraToggle').addEventListener('change', (e) => { app.options.sra = e.target.checked; app.optionsChanged(); });
