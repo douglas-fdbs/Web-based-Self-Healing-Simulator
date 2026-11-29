@@ -1,6 +1,6 @@
 # Guia de uso do simulador Aquiraz Self-Healing
 
-Este guia explica, passo a passo, como usar o site, o que cada parte da tela mostra e onde encontrar cada resultado do TCC de Rodrigues (2015). O mesmo conteúdo, resumido, está na aba **Tutoriais** do site. No site, os textos descrevem o conteúdo sem citar números de figuras e tabelas do TCC; a correspondência com o TCC está na seção 5 deste guia.
+Este guia explica, passo a passo, como usar o site, o que cada parte da tela mostra e onde encontrar cada resultado do TCC de Rodrigues (2015). O mesmo conteúdo, resumido, está na aba **Tutoriais** do site. Estado da interface em 29/11/2026. No site, os textos descrevem o conteúdo sem citar números de figuras e tabelas do TCC; a correspondência com o TCC está na seção 5 deste guia.
 
 ## 1. Como abrir
 
@@ -93,7 +93,7 @@ Depois de uma falta, **Informações da falta** mostra o coordenograma do caminh
 
 ### Roteiro 7. Ensaios de laboratório
 
-**Tutoriais**, **Ensaios de laboratório**: clique em **Executar** e depois em **▶**. O site volta ao diagrama, anima o ensaio e abre o resultado (valor citado no TCC, medido na mala CE-6006 e simulado, com o diagrama de tempos). **Sobrecorrente: curvas e pontos medidos** mostra os gráficos I × t dos quatro relés.
+**Tutoriais**, **Ensaios de laboratório**: clique em **Executar** e depois em **▶**. O site volta ao diagrama, anima o ensaio e abre o resultado (valor citado no TCC, medido na mala CE-6006 e simulado, com o diagrama de tempos). **Ensaios de sobrecorrente: curvas e pontos medidos** mostra os gráficos I × t dos quatro relés.
 
 ### Roteiro 8. Ajustes de campo e edição de ajustes
 
@@ -108,7 +108,7 @@ Em **Configurações**, troque para **Ajustes de campo (extra)** e repita os rot
 | Item do TCC | Onde ver no site |
 |---|---|
 | Fig. 4.2 (topologia) e Fig. 4.3 (recomposição) | diagrama; Faltas base, **Falta em T1** |
-| Tabs. 4.1, 4.2, 4.4 a 4.6 e Fig. 4.5 (cabos, cargas, impedâncias, cruzetas) | painel, Trecho da rede; Tutoriais, Dados da rede e validação |
+| Tabs. 4.1, 4.2, 4.4 a 4.6 e Fig. 4.5 (cabos, cargas, impedâncias, estruturas) | painel, Trecho da rede (prancha técnica e figura original do TCC); Tutoriais, Dados da rede e validação (também a figura do espaçador da Enel) |
 | Tab. 4.7 e Fig. 4.6 (curtos) | Tutoriais, Dados da rede e validação; painel, Informações da falta, para qualquer ponto |
 | Tab. 4.8 (TCs) | Tutoriais, Dados da rede e validação |
 | Tabs. 4.9 a 4.12 e seção 4.7.3 (critérios e pontos críticos) | Tutoriais, Proteção de sobrecorrente; painel, Informações da falta, Critérios; roteiro 3 |
@@ -119,7 +119,7 @@ Em **Configurações**, troque para **Ajustes de campo (extra)** e repita os rot
 | Tab. 5.1 (datasets GOOSE) | Tutoriais, IEC 61850 |
 | Seção 5.5 e Apêndice A | Tutoriais, Ensaios de laboratório (sobrecorrente) |
 | Seções 5.6 e 5.7, Apêndices B e C | Tutoriais, Ensaios de laboratório; Diagrama de tempos |
-| Anexo A (ANAFAS) | impedâncias das SEs ESB e AGF (Fontes e premissas) |
+| Anexo A (ANAFAS) | impedâncias das SEs ESB e AGF (Tutoriais, Fontes e premissas) |
 | Anexo B (ajustes de campo) | Configurações, Ajustes de campo (extra) |
 
 ## 6. Como ler os resultados

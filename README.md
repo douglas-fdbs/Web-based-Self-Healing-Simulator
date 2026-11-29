@@ -12,6 +12,8 @@ A referência principal é o TCC de Mário Sérgio de Lima Rodrigues (UFC, 2015)
 
 **Guia de uso passo a passo:** [`docs/GUIA_DE_USO.md`](docs/GUIA_DE_USO.md) (o resumo está na aba *Tutoriais* do site). Ele explica cada parte da tela, traz roteiros com o que se obtém em cada um e indica onde está cada figura e tabela do TCC.
 
+**Documentação:** [`docs/METODOLOGIA.md`](docs/METODOLOGIA.md) (modelos, premissas e o que do TCC fica fora), [`docs/VALIDACAO.md`](docs/VALIDACAO.md) (comparação com o TCC, gerada do código) e [`docs/REGISTRO_DESENVOLVIMENTO.md`](docs/REGISTRO_DESENVOLVIMENTO.md) (pedidos da equipe, decisões, erros do agente e divergências do TCC, para o artigo).
+
 ## Como executar
 
 1. Abra o arquivo `index.html` em um navegador (Chrome, Edge ou Firefox). Não há instalação nem servidor: os scripts são carregados direto do disco.
@@ -49,7 +51,7 @@ Configuração, feita uma vez por quem administra o repositório:
 
 **Contingências.** Falta em qualquer ponto de qualquer trecho (clique no diagrama): trifásica, bifásica, fase-terra franca, fase-terra mínima (Rc = 100 Ω) ou com resistência definida pelo usuário; permanente ou temporária. Também perda de subestação, falta no barramento de 13,8 kV da SE AQZ, falha de abertura de disjuntor e comandos manuais de abrir/fechar com intertravamento contra paralelismo.
 
-**Proteção.** Relés SEL-751 modelados com elementos 50P/51P/50N/51N (curvas IEC), ciclo de religamento pelo critério do autor (na SE, `1I+2T` = um religamento instantâneo e dois temporizados, isto é, aberturas 50, 50, 51, 51; nos religadores de linha, `3I` = três aberturas), bloqueio, rearme e grupos de ajuste selecionados automaticamente conforme o sentido de alimentação ou a contingência (função SIAP do projeto Aquiraz).
+**Proteção.** Relés SEL-751 modelados com elementos 50P/51P/50N/51N (curvas IEC e IEEE), ciclo de religamento pelo critério do autor (na SE, `1I+2T` = um religamento instantâneo e dois temporizados, isto é, aberturas 50, 50, 51, 51; nos religadores de linha, `3I` = três aberturas), bloqueio, rearme e grupos de ajuste selecionados automaticamente conforme o sentido de alimentação, como no RL3 (função SIAP do projeto Aquiraz).
 
 **IEC 61850.** Seletividade lógica (bloqueio do instantâneo a montante por GOOSE) e falha de disjuntor (50BF) com trip remoto, latência configurável, perda seletiva de mensagens e a solução do TCC com bloqueio do 51 e 51 de retaguarda com somador de 200 ms. Os datasets e nós lógicos seguem a Tabela 5.1 do TCC.
 
@@ -84,7 +86,7 @@ Resumo (detalhes em [`docs/VALIDACAO.md`](docs/VALIDACAO.md), gerado por `node t
 
 A base do simulador é a que o TCC documenta como final:
 
-- **Topologia:** Fig. 4.2, com as SEs Aquiraz II (230/69 kV, a montante da SE AQZ) e Eusébio (69/13,8 kV). Todos os cálculos, ajustes e ensaios do TCC usam essa rede.
+- **Topologia:** Fig. 4.2: SE Aquiraz (69/13,8 kV, alimentada pela Regional Aquiraz II) com quatro alimentadores e interligações normalmente abertas com as SEs Eusébio e Água Fria. Todos os cálculos, ajustes e ensaios do TCC usam essa rede.
 - **Ajustes:** Tab. 4.13. Os relés que ficam fora dela (21S7 e 21S1 da SE ESB, 21I2 da SE AGF e RS7) usam os cálculos do autor na planilha do TCC, com o ciclo 1I+2T e tempo morto de 10 s da Tab. 4.11 e das abas "SE ESB" e "SE AGF".
 - **Esquema convencional:** 50/50N da proteção geral de barra bloqueado, como descreve a seção 3.3.2.
 
