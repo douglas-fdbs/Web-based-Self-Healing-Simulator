@@ -1,10 +1,10 @@
 # Metodologia do simulador
 
-Este documento descreve os modelos implementados, as equações usadas e as premissas adotadas onde as fontes não trazem o dado. As referências a tabelas e seções sem autor indicado são do TCC de Rodrigues (2015).
+Este documento descreve os modelos implementados, as equações usadas, as premissas adotadas onde as fontes não trazem o dado e o que do TCC fica fora do simulador. As referências a tabelas e seções sem autor indicado são do TCC de Rodrigues (2015), disponível em `fontes/`. Estado em 29/11/2026.
 
 ## 0. Base e extras
 
-A base é a que o TCC documenta como final: topologia da Fig. 4.2 e ajustes da Tab. 4.13. Os relés fora da Tab. 4.13 (21S7, 21S1, 21I2 e RS7) usam os cálculos do autor na planilha do TCC. No esquema convencional, o 50/50N da proteção geral de barra fica bloqueado (seção 3.3.2). Ficam como extras, selecionáveis e identificados na interface: os ajustes de campo do Anexo B e os ajustes do laboratório, estes só nos presets de ensaio. A primeira topologia (Fig. 4.1, dados de Nobre, 2013) existiu nas versões iniciais e foi removida a pedido da equipe (registro, seção 15).
+A base é a que o TCC documenta como final: topologia da Fig. 4.2 e ajustes da Tab. 4.13. Os relés fora da Tab. 4.13 (21S7, 21S1, 21I2 e RS7) usam os cálculos do autor na planilha do TCC. No esquema convencional, o 50/50N da proteção geral de barra fica bloqueado (seção 3.3.2). Ficam como extras, selecionáveis e identificados na interface: os ajustes de campo do Anexo B e os ajustes do laboratório, estes só nos presets de ensaio. A primeira topologia (Fig. 4.1, dados de Nobre, 2013) existiu nas versões iniciais e foi removida a pedido da equipe (registro, seções 3 e 4).
 
 Cada grupo de ajuste pode ter ciclo e tempo morto próprios. Isso é necessário para o RL3: alimentado por 21I6 ele é o terceiro nível (1I, 13 s) e alimentado por 21I5, o segundo (2I, 12 s).
 
@@ -16,6 +16,8 @@ A rede é um grafo com dois tipos de ramo:
 - **chaves**: religadores e disjuntores, com estado aberto ou fechado e relé associado.
 
 As impedâncias vêm da Tab. 4.6. Elas foram conferidas a partir da composição de cabos (Tab. 4.5) e das impedâncias por quilômetro (Tab. 4.4): a diferença máxima é de 0,0006 pu, atribuível a arredondamento.
+
+**Estruturas.** O TCC calculou as impedâncias por quilômetro (Tab. 4.4) com a geometria das estruturas padronizadas da Coelce (Fig. 4.5): cruzeta normal N1 para os cabos nus (Dab = 1,20 m, Dbc = 0,60 m, Dac = 1,80 m, DMG = 1,0903 m) e espaçador da rede compacta (305 mm e 285 mm, DMG = 0,2915 m). O simulador não recalcula as impedâncias; usa as da Tab. 4.6. As DMGs entram só nas pranchas técnicas do painel *Trecho da rede* e do tutorial *Dados da rede e validação* e foram conferidas pela reatância: com X1 = 0,0754 · ln(DMG/RMG) Ω/km, a N1 reproduz a Tab. 4.4 para o CAA 266,8 MCM (RMG de tabela de 6,61 mm: 0,3850 Ω/km) e o cobre 95 mm² (RMG = 0,758 r: 0,4101 Ω/km), e o espaçador reproduz o Spacer 240 mm² (RMG = 0,7788 r: 0,2762 Ω/km). Para o CAA 1/0 a conta dá 0,424 Ω/km contra 0,4374 da tabela; o TCC não informa o RMG usado. A figura do espaçador no TCC é esquemática: as cotas até o mensageiro (130 mm e 400 mm) não fecham com 305 mm e 285 mm entre as fases, e a reatância confirma que o autor usou 305 e 285 mm.
 
 As subestações são fontes ideais atrás de suas impedâncias equivalentes de Thévenin. Para a SE AQZ usa-se o trecho "AQZ" da Tab. 4.6; para as SEs ESB e AGF, o relatório ANAFAS do Anexo A, necessário quando trechos passam a ser alimentados por essas subestações.
 
@@ -71,11 +73,11 @@ O tempo morto é o da Tab. 4.11/4.12 (10 s nos religadores da SE, mais 1 s a cad
 
 ### 4.3 Grupos de ajuste (SIAP)
 
-Cada grupo pode ter uma condição de ativação: o terminal pelo qual o relé está sendo alimentado (caso do RL3 no TCC, com grupo 1 quando alimentado por 21I6 e grupo 2 quando alimentado por 21I5) ou a contingência que levou à recomposição (Nobre, 2013, por exemplo "curto em T7" ou "curto na SE AQZ"). A seleção é refeita a cada mudança topológica.
+Cada grupo pode ter uma condição de ativação: o terminal pelo qual o relé está sendo alimentado ou a contingência que levou à recomposição, como nos grupos por contingência de Nobre (2013). A base usa só a primeira, no RL3: grupo 1 quando alimentado por 21I6 e grupo 2 quando alimentado por 21I5. A seleção é refeita a cada mudança topológica.
 
 ### 4.4 Proteção geral de barramento
 
-Os disjuntores secundários 01Z1 e 01Z2 são modelados como um equivalente único (AQZ_MT) que enxerga toda a corrente de falta da SE AQZ, como nos cálculos do TCC. O 50/50N desse relé fica bloqueado no esquema convencional (Anexo B) e pode ser habilitado no esquema com seletividade lógica (Tab. 4.13).
+Os disjuntores secundários 01Z1 e 01Z2 são modelados como um equivalente único (AQZ_MT) que enxerga toda a corrente de falta da SE AQZ, como nos cálculos do TCC. O 50/50N desse relé fica bloqueado no esquema convencional (seção 3.3.2) e é habilitado no esquema com seletividade lógica (4.079 A e 100 ms na Tab. 4.13).
 
 ## 5. Funções IEC 61850
 
@@ -88,7 +90,7 @@ Os disjuntores secundários 01Z1 e 01Z2 são modelados como um equivalente únic
 
 ### 5.1 Ensaios de laboratório
 
-Os ensaios de laboratório (Manual do site) reproduzem o laboratório e não a Tab. 4.13 quando as duas diferem. Os ajustes vêm do arquivo do AcSELerator (`SDMT_Aquiraz Settings.rdb`, set 1 dos relés AQZ_MT, AQZ, RL1 e RL2): atraso de 0,02 s no 50 de RL2 (0,03 s na Tab. 4.13); os ciclos (E79 = 3, 2 e 1 em AQZ, RL1 e RL2) coincidem com a base lida pelo critério do autor (seção 4.2). Os demais ajustes do arquivo conferem com a Tab. 4.13, salvo o arredondamento dos valores secundários (por exemplo 51N de 21I5 com 0,05 A × 500 = 25 A, contra 26 A).
+Os ensaios de laboratório (tutorial *Ensaios de laboratório*) reproduzem o laboratório e não a Tab. 4.13 quando as duas diferem. Os ajustes vêm do arquivo do AcSELerator (`SDMT_Aquiraz Settings.rdb`, set 1 dos relés AQZ_MT, AQZ, RL1 e RL2): atraso de 0,02 s no 50 de RL2 (0,03 s na Tab. 4.13); os ciclos (E79 = 3, 2 e 1 em AQZ, RL1 e RL2) coincidem com a base lida pelo critério do autor (seção 4.2). Os demais ajustes do arquivo conferem com a Tab. 4.13, salvo o arredondamento dos valores secundários (por exemplo 51N de 21I5 com 0,05 A × 500 = 25 A, contra 26 A).
 
 Nos relatórios fase-terra, a mala injetou só as correntes de fase (I1 a I3 em um relé e I4 a I6 no outro). No SEL-751, os elementos 50N/51N usam o canal IN, que ficou sem corrente. Os tempos medidos só são reproduzidos com os elementos de neutro fora de serviço (opção `groundElements: false`), por isso esses ensaios validam os elementos de fase com corrente monofásica e não a proteção de neutro.
 
@@ -106,7 +108,7 @@ O tempo avança de evento em evento. Tipos de evento: falta, trip de relé, cheg
 
 **Desempate.** Eventos no mesmo instante são processados na ordem falta, trip, GOOSE, 50BF, disjuntor, religamento, bloqueio, SRA. Se o temporizador de um relé a montante vencer exatamente quando o disjuntor a jusante interrompe a corrente, o relé a montante também atua: margem nula é tratada como descoordenação. Esse caso aparece no ensaio 5.6.2, em que 21I5 (50 em 100 ms) e RS4 (50 em 50 ms + 50 ms de abertura) atuam juntos na primeira falta, como relatado no TCC.
 
-**Parâmetros padrão** (editáveis na aba Proteção): interrupção do disjuntor 50 ms; GOOSE 3 ms; processamento do relé 0 ms; BFD 200 ms; rearme do 79 em 45 s; decisão do SRA 2 s após o último bloqueio; 1 s entre manobras telecomandadas.
+**Parâmetros padrão** (editáveis em *Configurações*, *Parâmetros*): interrupção do disjuntor 50 ms; GOOSE 3 ms; processamento do relé 0 ms; BFD 200 ms; rearme do 79 em 45 s; decisão do SRA 2 s após o último bloqueio; 1 s entre manobras telecomandadas.
 
 ## 7. Recomposição automática (SRA)
 
@@ -130,3 +132,21 @@ O tempo avança de evento em evento. Tipos de evento: falta, trip de relé, cheg
 | Processamento do relé | 0 ms (livre) e 13 ms (ensaios) | calibrado nos relatórios da mala |
 | Latência GOOSE | 3 ms | classe TT6 da IEC 61850-5 |
 | Fator de potência | 0,92 | só para a queda de tensão informativa |
+
+## 9. O que fica fora do simulador
+
+Itens do TCC que não foram implementados e o motivo. A lista foi feita conferindo o sumário, as listas de figuras e tabelas e os capítulos 2 a 6 do TCC.
+
+| Item do TCC | Motivo |
+|---|---|
+| Proteções diferencial (R3), de sobrecorrente do lado de 69 kV (R4) e de saída de linha (R5) da SE AQZ (Fig. 4.4), e as funções 51NS, 46 e de condutor partido citadas nos ajustes de campo | não constam da Tab. 4.13 nem dos ensaios do Cap. 5 |
+| Cálculo dos ajustes a partir dos critérios (Tabs. 4.9 a 4.12, feito no TCC em planilha Excel) | o simulador usa os ajustes prontos da Tab. 4.13 e só verifica os critérios (VALIDACAO, seções 5 e 6.2); não há uma ferramenta que gere os ajustes |
+| Lógicas internas do SEL-751 descritas nas seções 3.3.3 e 3.3.4: tempo mínimo de trip (TDURD), falha de fechamento (CFD), supervisão de religamento (79CLS e 79CLSD), coordenação de sequência (79SEQ) e rearme após bloqueio (79RSLD) | não foram usadas nos ensaios; trip e fechamento são instantâneos e o bloqueio só termina por comando ou pelo SRA |
+| Configuração de engenharia do Cap. 5 (arquivos SCL/CID, mapeamento de virtual bits no AcSELerator e da mala) | o simulador usa diretamente os datasets da Tab. 5.1, sem gerar arquivos de configuração |
+| Transformadores de instrumento além do dimensionamento (saturação de TC, seção 2.6) | o TCC só dimensiona os TCs (Tab. 4.8), o que o simulador reproduz |
+| Rede Ethernet redundante da arquitetura proposta | a perda de mensagens GOOSE é simulada como total ou nula, sem switches, VLAN ou prioridade |
+| Capacidade dos transformadores na recomposição | o TCC usa só a ampacidade dos cabos e faltam dados das SEs ESB e AGF |
+| Primeira topologia (Fig. 4.1, Nobre, 2013) | implementada nas versões iniciais e removida a pedido da equipe |
+| Fluxo de carga iterativo e queda de tensão exata | o TCC também soma as correntes em módulo (seção 2.5.3) |
+
+O que o simulador reproduz do TCC: topologia final e recomposição da Fig. 4.3; Tabs. 4.1 a 4.8 e 4.13; critérios das Tabs. 4.9 a 4.12 como verificação; coordenogramas das Figs. 4.9 a 4.13; pontos críticos da seção 4.7.3; curvas da Tab. 2.1; lógicas de seletividade lógica, 50BF e qualidade da mensagem (Cap. 3); estados do religamento (Fig. 3.13); datasets da Tab. 5.1; todos os ensaios do Cap. 5 e dos Apêndices A a C; Anexos A e B.

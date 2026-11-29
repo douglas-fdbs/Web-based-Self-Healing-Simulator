@@ -1,33 +1,125 @@
 # Registro do desenvolvimento assistido por IA (Equipe 3, Claude)
 
-Registro factual das sessões de desenvolvimento, para subsidiar a comparação com o simulador da Equipe 2 (Gemini) no artigo. As seções 1 a 10 tratam da primeira sessão; a seção 11, da revisão feita com a pasta ARTIGO_REI; a seção 12, da auditoria de cobertura contra o TCC; a seção 13, da definição da base; a seção 14, do critério de religamento, dos gráficos do TCC e do guia de uso.
+Registro factual do desenvolvimento, escrito para a comparação com o simulador da Equipe 2 (Gemini) no artigo. As seções 1 a 8 resumem o estado em 29/11/2026: fontes, sequência de pedidos, decisões da equipe, erros do agente, divergências do TCC, comparação com a Equipe 2 e estado do repositório. A seção 9 guarda o registro detalhado de cada rodada, feito ao fim dela.
 
-## 1. Contexto
+## 1. Ferramenta e forma de trabalho
 
-- **Ferramenta:** Claude (Anthropic), usado pelo Claude Code numa sessão em nuvem com acesso ao repositório `douglas-fdbs/Web-based-Self-Healing-Simulator` e ao Google Drive do responsável da equipe.
-- **Data:** 30/10/2026.
-- **Pedido inicial (resumo):** replicar em JavaScript, de forma didática, a rede de Aquiraz estudada no TCC de Mário Sérgio (2015), com animação do fluxo, simulação de faltas permanentes e outras análises, tendo como objetivo o tema do TCC (teste e validação das funções de proteção IEC 61850 do projeto piloto de Aquiraz).
+- **Agente:** Claude (Anthropic), pelo Claude Code em sessões na nuvem, com escrita no repositório `douglas-fdbs/Web-based-Self-Healing-Simulator` e leitura da pasta do projeto no Google Drive por conector.
+- **Fluxo:** cada pedido do responsável pela equipe (Douglas) foi escrito em linguagem natural. O agente lia as fontes, escrevia e testava o código, registrava o que fez neste documento e publicava as alterações na branch `claude/sweet-bohr-yii6ud`. A equipe revisava e incorporava à `main` por pull request (PRs #1 a #6). O GitHub Pages publica a `main`.
+- **Verificação antes de cada envio:** suíte `npm test` (25 testes), relatório de validação regenerado por script e navegação automatizada da interface (Playwright) nos temas claro e escuro, em 1440×900, 1366×768 e 390 px de largura.
 
-## 2. Acesso às fontes
+## 2. Fontes usadas
 
-Os arquivos indicados estavam no computador do usuário (`C:\Users\dougl\...`), fora do alcance da sessão em nuvem. Cópias foram localizadas no Google Drive pelo conector:
+| Fonte | Conteúdo usado |
+|---|---|
+| RODRIGUES (2015), TCC, versão pós-defesa revisão 3 (`fontes/`) | topologia final (Fig. 4.2), cabos, cargas, impedâncias, curtos, TCs, critérios e ajustes (Tabs. 4.1 a 4.13), estruturas (Fig. 4.5), datasets GOOSE (Tab. 5.1), ensaios (Cap. 5, Apêndices A a C), ANAFAS (Anexo A) e ajustes de campo (Anexo B) |
+| Tarefa do Classroom (`fontes/`) | escopo do artigo e divisão das equipes |
+| NOBRE (2013), TCC | critério de recomposição pela maior carga restabelecida e grupos de ajuste por contingência, adotados no TCC; dados da primeira topologia (Fig. 4.1), usados nas versões iniciais e removidos depois |
+| VIEIRA (2015), TCC | conferência qualitativa da recomposição com falta na barra da SE AQZ |
+| Pasta ARTIGO_REI (Drive) | planilha de cálculos do autor (`Planilha dos Calculos.xlsm`), arquivo de ajustes dos quatro SEL-751 do laboratório (`SDMT_Aquiraz Settings.rdb`), 13 relatórios do Sequenc da mala Conprove CE-6006, OAP 165/2013 da SE AQZ, estudos do ProteCAD e rascunho dos critérios de ajuste |
+| Enel, ET nº 2078 (2022) e Enel CE, ET nº 135 (2018) | figura oficial do espaçador losangular (tutorial) e nomenclatura das estruturas (N1 = cruzeta normal, tangente) |
+| Repositório da Equipe 2 (`pvictor25/self-healing-aquiraz-gemini`) | modelo de organização da interface (modos, painel, tutoriais, prancha das estruturas) e formato da pasta `fontes/` |
 
-| Arquivo (Drive) | Conteúdo | Uso |
+Como cada fonte chegou ao agente: na primeira rodada só os PDFs dos TCCs estavam no Drive; a pasta ARTIGO_REI foi enviada na segunda rodada, e a partir dela todos os valores foram conferidos com os arquivos originais do autor. Dois arquivos acima de cerca de 6 MB não puderam ser baixados pelo conector (relatórios de religamento de 7,2 MB e um artigo de 9,6 MB); os tempos de religamento foram conferidos com as tabelas de GOOSEs do Apêndice B do TCC. A ET 2078 está no site da Enel; o desenho oficial da N1 (desenho 031.042 do padrão PE-C 031) não está publicado pela distribuidora, só em cópias de terceiros, que não foram usadas.
+
+## 3. Sequência de pedidos
+
+| Rodada | Data | Pedido da equipe | Resultado | Commit |
+|---|---|---|---|---|
+| 1 | 29 e 30/10 | replicar em JavaScript, de forma didática, a rede de Aquiraz do TCC, com animação do fluxo e simulação de faltas, mantendo o foco do TCC (funções de proteção IEC 61850) | motor (rede, curto, fluxo, relés 50/51/79, GOOSE, 50BF, SRA), interface com diagrama animado, relatório de validação e testes | 413c2c3, 51fd321 |
+| 2 | 30/10 | revisar a pasta ARTIGO_REI e corrigir o que faltasse | ajustes de 21S7, 21S1, 21I2 e RS7 pela planilha; 42 curtos da planilha; valores medidos nos 13 relatórios; tempo de processamento do relé calibrado em 13 ms; cinco ensaios fase-terra | 0926a56 |
+| 3 | 30/10 | verificar se o simulador reproduz tudo o que o TCC defende | ensaios de sobrecorrente (Apêndice A) e de religamento (Apêndice B), qualidade da mensagem GOOSE, verificação automática dos critérios de coordenação, curvas IEEE; varredura de 384 faltas | 73e7224 |
+| 4 | 30/10 | usar como base o que o TCC documenta como final e conferir tudo com o TCC e a planilha | base = Fig. 4.2 e Tab. 4.13; Anexo B como conjunto extra; RTCs e alcance de 21I4 corrigidos; Tab. 4.8 conferida | 9f77129 |
+| 5 | 30/10 | verificar o critério de religamento do autor; o que o TCC faz e o site não; guia de uso | ciclo corrigido para o critério do autor; coordenogramas por alimentador, gráficos I × t, diagrama de tempos, famílias de curvas; `docs/GUIA_DE_USO.md` | 2d9d3c8 |
+| 6 | 09/11 | tema claro e escuro; tabelas em janelas; comparar com a Equipe 2; remover a Fig. 4.1; link pelo GitHub | janelas flutuantes, tema, remoção da primeira topologia, GitHub Pages | d041048, d474304 |
+| 7 | 28/11 | simplificar a interface comparando com a Equipe 2 (oito itens: menos poluição, sem "Fig./Tab." no site, PNG, sem sequência de eventos, correntes ligadas, velocidade 1x a 5x, manual em tópicos, casos e painel lateral) | versão com casos na barra e manual em tópicos | a9373a0 |
+| 8 | 28/11 | versão anterior recusada; interface por modos como a da Equipe 2 ("Faltas base", painel só depois de iniciar a falta) | abas de modo, lobby só com o diagrama, painel *Informações técnicas* | aa70452 |
+| 9 | 28/11 | nove correções: tela sem rolagem, chave de correntes, velocidade em opções, início só no play, passo a passo animado, painel com imagens, tutoriais só de ajuda, interruptor de tema, aparência | tela fixa, painel em cartões, religamento em serpentina, tutoriais em nove tópicos | 7734850 |
+| 10 | 28/11 | por que as estruturas eram desenhos; buscar as imagens reais; pasta `fontes/` como a da Equipe 2 | recortes da figura do TCC, figura da ET 2078, `fontes/` com o TCC e a tarefa | f34e2c1 |
+| 11 | 28/11 | figuras mais vivas, como a prancha da Equipe 2 | pranchas técnicas em SVG com cotas, selo e legenda | 88e39cb |
+| 12 | 28/11 | revisar a documentação, confirmar os resultados, listar o que falta do TCC, excluir o que não é usado | conferência das DMGs pela reatância, lista do que fica fora, remoção de código sem uso | aae5061, 0d0dd01 |
+| 13 | 29/11 | refazer os documentos com o estado atual | este registro, metodologia, guia, README e relatório de validação revisados | (este) |
+
+Pedidos sem alteração de código (abertura dos PRs, perguntas sobre o andamento) não entram na tabela.
+
+## 4. Decisões da equipe
+
+- **Topologia e ajustes de base:** Fig. 4.2 e Tab. 4.13, que o TCC usa em todos os cálculos e ensaios. Os ajustes de campo do Anexo B ficaram como conjunto extra, e os do laboratório só nos ensaios (rodada 4).
+- **Primeira topologia (Fig. 4.1, Nobre, 2013):** implementada na rodada 1 e removida na rodada 6.
+- **Interface:** adotar a organização do simulador da Equipe 2 (rodadas 8 e 9) depois de recusar a versão da rodada 7. Os textos do site descrevem o conteúdo sem números de figuras e tabelas do TCC, porque o usuário nem sempre tem o TCC em mãos; a correspondência fica no guia de uso.
+- **Estruturas:** mostrar as cotas do TCC em prancha técnica no estilo da Equipe 2, com a figura original do TCC disponível no painel (rodadas 10 e 11).
+- **Repositório:** pasta `fontes/` no formato da Equipe 2; a pasta `docs/` manteve o nome para não quebrar links publicados.
+
+## 5. Erros do agente e como foram detectados
+
+| Rodada | Erro | Detecção | Correção |
+|---|---|---|---|
+| 1 a 4 | ciclo `1I+2T` dos religadores da SE lido como três aberturas, e não como três religamentos | a equipe pediu a verificação do critério do autor | rodada 5: o texto, os ensaios, o arquivo de ajustes do laboratório e a seção 5.8 confirmam quatro aberturas (50, 50, 51, 51) |
+| 1 | ajustes de 21S7, 21S1, 21I2 e RS7 copiados de equipamentos equivalentes | o agente, ao receber a planilha do autor | rodada 2: valores da planilha |
+| 1 | explicação do ensaio 5.7.3(a) por uma margem de menos de 1 ms | o agente, ao comparar com o relatório da mala | rodada 2: com o ajuste real de RL2 a margem vem do tempo de processamento do relé |
+| 1 a 3 | RTCs provisórias de 21S7, 21S1 e 21I2 e alcance máximo de 21I4 até a SE AGF | o agente, na conferência pedida na rodada 4 | rodada 4: RTCs da aba de TCs da planilha e alcance até RS7 aberto, como na Fig. 4.6(d) |
+| 7 | interface mais carregada do que a anterior | a equipe recusou ("só poluiu mais") | rodada 8: interface por modos |
+| 8 | recursos retirados sem pedido (chave de correntes) e página com rolagem que escondia parte da rede | a equipe | rodada 9 |
+| 9 | passo a passo descrevia o trip remoto do 50BF como falta de seletividade e um trip sem abertura (disjuntor travado) como abertura; coordenograma depois de um caso mostrava o caminho da rede já recomposta | o agente, nos testes da interface | rodada 9 |
+| 9 | estruturas desenhadas a partir das cotas sem procurar as figuras oficiais | a equipe perguntou por que não havia a imagem do padrão | rodada 10 |
+| 10 | afirmação de que commits tinham entrado no PR #5, já mergeado | o agente, ao consultar o PR na rodada 12 | os commits chegaram à `main` pelo PR #6, aberto pela equipe |
+| 13 | ao refazer este registro, o agente cortou o detalhamento das rodadas (de 390 para 109 linhas), perdendo dados úteis ao artigo: validação e métricas da primeira versão, varredura de faltas, mudanças da interface por rodada | a equipe perguntou se os cortes eram necessários | seção 9 restaurada, com as frases desatualizadas reescritas no passado |
+
+## 6. Divergências encontradas no TCC e nos arquivos do autor
+
+| Onde | Divergência | Como o simulador trata |
 |---|---|---|
-| Pasta "Projeto Final - Referências" / TCC_MarioSergio_2015_pós defesa (revisão 3).pdf | TCC de Rodrigues (2015), 155 p. | fonte principal: topologia da Fig. 4.2, Tabs. 4.1 a 4.13, Cap. 5, Anexos A e B |
-| FONTES COMPLEMENTARES / Estudo para a Definicao dos Grupos de Ajuste... .pdf | TCC de Nobre (2013) | dados da Fig. 4.1 (primeira topologia) e validação da recomposição |
-| FONTES COMPLEMENTARES / TFC_Final_PosDefesa_Rafaella Barboza.pdf | TCC de Vieira (2015), citado no TCC de Rodrigues | confirmação qualitativa da recomposição |
-| Pasta "Projeto Final - Referências" / 1-S20-~1.PDF | artigo PowerChain (EPSR, 2027) sobre IA agêntica em redes de distribuição | referência bibliográfica (Equipe 1); sem dados de rede |
+| Fig. 4.2 x Tab. 4.5 | T9 com 3.664 m na figura e 4.114 m na tabela | 4.114 m, coerente com a impedância da Tab. 4.6 |
+| Fig. 4.6(c) x Tab. 4.7 | Icc2F de 972,7 A na barra RL2, contra 907,7 A (= √3/2 · Icc3F) | Tab. 4.7 |
+| Fig. 4.6(d) x Tab. 4.7 | IccFTm de 75,3 A na barra RS7, contra 75,6 A | Tab. 4.7 |
+| Tab. 2.1 | curva IEEE moderadamente inversa com α = 2 e L = 0,18; a IEEE C37.112 dá α = 0,02 e L = 0,114 | coeficientes da norma |
+| Tab. 4.13 | RL3 alimentado por 21I5 com `1I`, contra `2I` pelo critério, no Anexo B e no relé ensaiado | `2I`; nenhum resultado do TCC usa `1I` |
+| Fig. 4.5 | no espaçador, as cotas de 130 e 400 mm até o mensageiro não fecham com 305 e 285 mm entre as fases | 305 e 285 mm, confirmados pela reatância da Tab. 4.4 |
+| Seção 5.5 x Apêndice A | o texto diz que todas as atuações ficaram na margem; as tabelas marcam "Reprov." em pontos de RL1 e RL2 | explicado pelo processamento do relé e pela medição do pickup com rampa |
+| Seção 5.6.2 x Apêndice B | o texto diz que AQZ não atuou nas faltas seguintes; a tabela de GOOSEs registra trip de AQZ também na segunda falta | o simulador reproduz a tabela |
+| Seção 5.7.3(b) x relatório | 204 ms no texto, 214 ms no relatório (204,8 ms é do ensaio 5.7.3(a)) | comparação com o relatório |
+| Seção 5.3.2 x arquivo de ajustes | 52ABF = Y e REMTRIP = VB002 no texto; o arquivo do laboratório tem 52ABF = N e REMTRIP = VB001 AND NOT VB002 | registrado |
+| Seção 4.7.1 | RS5 (2,32) e RL4 (2,03) abaixo do múltiplo 2,4 de fase com o curto bifásico na barra remota | registrado na verificação de critérios |
+| Tab. 4.8 | Icc/FS = 509 A nos alimentadores da SE AQZ, acima do primário de 500 A escolhido | registrado |
+| Planilha, aba "SE AQZ" | 50/50N da barra em 4.707 A e 5.090 A e dial do 51N em 0,356, contra 4.079 A e 0,30 na Tab. 4.13 e no relé ensaiado | Tab. 4.13 |
+| Anexo B | a coluna "Ajuste 50/50N (s)" traz correntes; os atrasos não são informados | 0,1 s nos alimentadores (OAP 165/2013) e os da Tab. 4.13 nos religadores de linha |
 
-A pasta "TCC" mencionada no pedido não foi encontrada no Drive com esse conteúdo (a pasta "TCC" existente é o modelo LaTeX de outro trabalho). Os anexos com "todos os dados da rede" que seriam enviados depois ainda não haviam chegado; os dados usados vieram dos documentos acima.
+## 7. Comparação com o simulador da Equipe 2
 
-A extração de texto do Drive para o TCC parou no fim do Cap. 4. O PDF original foi então baixado e lido por inteiro, com as páginas de figuras e tabelas renderizadas como imagem para conferência (as tabelas de Nobre só existem como imagem no PDF).
+Repositório `pvictor25/self-healing-aquiraz-gemini`, último commit consultado 1c4addc (11/11/2026). O site publicado é o `index.html` desse commit.
 
-## 3. Decisão sobre a figura
+- **Funções IEC 61850.** O `index.html` não tem nenhuma ocorrência de GOOSE, 50BF ou seletividade lógica. Existe um módulo `simulacao/src/core/goose_simulator.js` na pasta de desenvolvimento, mas a página publicada não o usa. Por isso essas funções não podem ser comparadas entre as equipes por enquanto.
+- **Independência.** O plano de implementação da Equipe 2 (`documentacao/PLANO_IMPLEMENTACAO_RECURSOS_SIMULADOR.md`, versão de 9/11) declara como objetivo incorporar os recursos do simulador da Equipe 3 e compara item a item as duas versões. A Equipe 3, por sua vez, adotou a organização da interface e o estilo das pranchas da Equipe 2 nas rodadas 8 a 11. O artigo precisa registrar o que cada equipe viu do trabalho da outra e quando.
+- **Divergências do tutorial da Equipe 2 com o TCC:** transformadores de 15 MVA no texto e 25 MVA no diagrama; RL3 descrito como ligação com a SE Água Fria (no TCC ele liga T9 a T10, que vai à SE Eusébio); alimentador 3 com cabo CAA 4/0 AWG (o TCC dá CAA 266,8 MCM e CAA 1/0 AWG).
+- **Prancha da N1 da Equipe 2:** o poste fica a cerca de 1,0 m da fase A e 0,2 m da fase B, e a cruzeta está deslocada; o TCC dá 900 mm e 300 mm, com a cruzeta centrada no poste. As distâncias entre fases (1,20, 0,60 e 1,80 m) estão certas.
+- **Motor da página publicada (verificado em 9/11):** curto calculado só a partir da SE AQZ, curva IEC MI apenas, recomposição com chaves fixas por trecho.
 
-O pedido citou a "figura 4.1: Sistema de distribuição Aquiraz". No TCC, a Fig. 4.1 é a primeira topologia, apresentada como histórico e sem dados elétricos; a Fig. 4.2 é a topologia usada em todos os cálculos e ensaios. As duas foram implementadas, com a Fig. 4.2 como padrão. Na quarta sessão a equipe confirmou a Fig. 4.2 como base (seção 13).
+Protocolo sugerido para a comparação, com as mesmas entradas para as duas equipes: erro relativo dos curtos da Tab. 4.7; acerto da recomposição da Fig. 4.3; reprodução dos ensaios do Cap. 5 em comportamento e em tempo (quando as duas tiverem GOOSE e 50BF); lista de funcionalidades; número de pedidos e de correções humanas; erros introduzidos pela IA e detectados pela equipe; separação entre cálculo e interface, testes e rastreabilidade dos dados até as tabelas de origem.
 
-## 4. Etapas
+## 8. Estado atual
+
+| Item | Situação |
+|---|---|
+| Código | 5.655 linhas de JavaScript e 570 de CSS, sem bibliotecas externas; motor independente da interface, executável no Node.js |
+| Testes | 25 verificações automáticas (`npm test`), todas passando |
+| Validação | `docs/VALIDACAO.md`, gerado do código: curtos da Tab. 4.7 com erro máximo de 0,061%, curtos da planilha com 0,0098%, Tab. 4.8 com 0,01%, ensaios a até 12 ms dos medidos, curvas do Apêndice A a até 1,74% |
+| Interface | modos Faltas base, Inserção manual, Configurações e Tutoriais; painel *Informações técnicas* com Passo a passo, Informações da falta e Trecho da rede; janelas para diagrama de tempos, GOOSE, ajustes, coordenogramas, critérios e ensaios; exportação PNG; tema claro e escuro |
+| Publicação | <https://douglas-fdbs.github.io/Web-based-Self-Healing-Simulator/> (GitHub Pages, branch `main`) e arquivo único gerado por `npm run build:standalone` |
+| Documentos | `README.md`, `docs/GUIA_DE_USO.md`, `docs/METODOLOGIA.md` (modelos, premissas e o que fica fora), `docs/VALIDACAO.md`, este registro e `fontes/README.md` |
+
+O que do TCC não foi implementado está em `docs/METODOLOGIA.md`, seção 9.
+
+## 9. Detalhes por rodada
+
+Registro feito ao fim de cada rodada, mantido para documentar o processo. Os valores e as listas de cada rodada valiam naquele momento; o estado atual está nas seções 1 a 8, em `docs/METODOLOGIA.md` e em `docs/VALIDACAO.md`.
+
+### 9.1 Rodada 1: primeira versão
+
+**Figura de partida.** O pedido citou a "figura 4.1: Sistema de distribuição Aquiraz". No TCC, a Fig. 4.1 é a primeira topologia, apresentada como histórico e sem dados elétricos; a Fig. 4.2 é a topologia usada em todos os cálculos e ensaios. As duas foram implementadas, com a Fig. 4.2 como padrão, e a equipe confirmou a Fig. 4.2 como base na rodada 4.
+
+**Fontes disponíveis.** Os arquivos indicados no pedido estavam no computador do usuário, fora do alcance da sessão na nuvem. Foram usadas as cópias do Drive: os TCCs de Rodrigues (2015), Nobre (2013) e Vieira (2015). A extração de texto do Drive parou no fim do Cap. 4 do TCC, e o PDF foi baixado e lido por inteiro, com as páginas de figuras e tabelas renderizadas como imagem (as tabelas de Nobre só existem como imagem).
+
+#### Etapas
 
 1. Leitura integral do TCC e extração dos dados (topologia, cabos, impedâncias, cargas, curtos, ajustes, ensaios).
 2. Leitura de Nobre (2013) e Vieira (2015).
@@ -36,23 +128,20 @@ O pedido citou a "figura 4.1: Sistema de distribuição Aquiraz". No TCC, a Fig.
 5. Interface web (diagrama SVG animado, painéis, coordenograma, ensaios) e verificação visual em navegador automatizado, nos temas claro e escuro e em largura de celular.
 6. Documentação, relatório de validação gerado por script e testes automatizados.
 
-## 5. Divergências encontradas nas fontes
+#### Divergências nas fontes complementares
 
-- Fig. 4.2 indica T9 = 3.664 m; a Tab. 4.5 soma 4.114 m, valor coerente com a impedância da Tab. 4.6.
-- Fig. 4.6(c) indica Icc2F = 972,7 A na barra RL2 (21I5); a Tab. 4.7 dá 907,7 A, igual a √3/2 · Icc3F.
-- Ciclo `1I+2T` da Tab. 4.13 contra a lógica do ensaio 5.6.1 ("AND (SH0 OR SH1)" e três religamentos com as duas últimas aberturas temporizadas).
 - Tab. 4.13 de Nobre: os grupos listados sob RS2 para "curto em T7" e "curto na SE AQZ" repetem os valores de RP2.
 - Tab. 3.8 de Nobre: ajuste instantâneo de neutro de 21I4 impresso como 12,8 (os demais 2,56), com o mesmo valor primário de 256 A.
 
-## 6. Achados que surgiram da simulação
+#### Achados que surgiram da simulação
 
 - O valor de Rc = 100 Ω da falta fase-terra mínima não está escrito no TCC; foi obtido reproduzindo a coluna IccFTm da Tab. 4.7.
 - Os coordenogramas do TCC são coerentes com a limitação do múltiplo da curva em 30. Sem essa limitação, o 51N dos religadores da SE perderia a coordenação com os religadores de linha em faltas à terra de alta corrente.
-- No par RL1/RL2 do ensaio 5.7.3, a curva 51 de RS4 vence o trip remoto por 50BF por menos de 1 ms (232,2 ms contra 233 ms) com a falta na barra RL3. Essa explicação foi revista na segunda sessão (seção 11): com o ajuste real do relé ensaiado, a margem vem do tempo de processamento do IED.
+- No par RL1/RL2 do ensaio 5.7.3, a curva 51 de RS4 vence o trip remoto por 50BF por menos de 1 ms (232,2 ms contra 233 ms) com a falta na barra RL3. Essa explicação foi revista na rodada 2: com o ajuste real do relé ensaiado, a margem vem do tempo de processamento do IED.
 - Com os ajustes de Nobre (instantâneos sem atraso), faltas no início de T8 abrem 21I5 e RS3 juntos; o SRA corrige religando 21I5 após isolar a falta.
 - Na rede atual, a SE AGF não comporta T13 e T14 juntos (T16 iria a 454 A, acima de 438 A); o SRA recompõe só T14, resultado qualitativamente igual ao de Vieira (2015).
 
-## 7. Resultado da validação
+#### Validação da primeira versão
 
 | Verificação | Resultado |
 |---|---|
@@ -62,37 +151,21 @@ O pedido citou a "figura 4.1: Sistema de distribuição Aquiraz". No TCC, a Fig.
 | Fig. 4.3 do TCC | igual |
 | Ensaios do Cap. 5 (11 casos) | comportamentos iguais; tempos 0 a 57 ms abaixo dos medidos |
 
-Detalhes em `docs/VALIDACAO.md`; verificação automática com `npm test` (19 testes na primeira sessão, 20 após a segunda).
+Detalhes em `docs/VALIDACAO.md`; verificação automática com `npm test` (19 testes na primeira rodada, 20 após a segunda).
 
-## 8. Métricas do código nesta versão
+As linhas de Nobre (2013) saíram da validação junto com a Fig. 4.1, na rodada 6.
+
+#### Métricas da primeira versão
 
 - Aproximadamente 4.500 linhas (JavaScript, CSS e HTML), sem dependências externas além de fontes do Google Fonts (opcionais).
 - Motor de cálculo separado da interface e executável no Node.js.
 - 19 testes automatizados de validação.
 
-## 9. Limitações conhecidas
+### 9.2 Rodada 2: revisão com a pasta ARTIGO_REI
 
-- Fluxo de carga simplificado (correntes somadas em módulo, sem cálculo iterativo de tensões).
-- Relés não direcionais e sem modelagem de saturação de TC, componente contínua ou transitórios eletromagnéticos.
-- Tempos fixos de abertura de disjuntor e de transferência GOOSE; sem modelagem de rede Ethernet (switches, VLAN, prioridade).
-- Capacidade dos transformadores das subestações não é verificada na recomposição.
+**Pedido:** revisar a pasta ARTIGO_REI, enviada ao Google Drive porque a sessão na nuvem não lia o disco local do usuário, e verificar o que faltava ou precisava ser modificado.
 
-## 10. Sugestões para o protocolo comparativo
-
-Para comparar as Equipes 2 e 3 com critérios objetivos:
-
-1. **Mesmas entradas:** mesmo pedido inicial e mesmos documentos de referência para as duas ferramentas.
-2. **Exatidão numérica:** erro relativo dos curtos da Tab. 4.7 e acerto das recomposições da Fig. 4.3 e da Tab. 4.2 de Nobre.
-3. **Fidelidade da proteção:** reprodução dos onze ensaios do Cap. 5 (qualitativa e em tempo).
-4. **Funcionalidades:** lista de verificação (topologia correta, tipos de falta, religamento, 50BF, seletividade lógica, self-healing com ampacidade, animação, coordenograma).
-5. **Processo:** número de interações e correções humanas necessárias, tempo até a primeira versão funcional, erros introduzidos pela IA e detectados pela equipe.
-6. **Qualidade de software:** separação entre cálculo e interface, testes, documentação das premissas e rastreabilidade dos dados até as tabelas de origem.
-
-## 11. Segunda sessão: revisão com a pasta ARTIGO_REI
-
-**Pedido:** revisar a pasta ARTIGO_REI, enviada ao Google Drive porque a primeira sessão não tinha acesso ao disco local, e verificar o que faltava ou precisava ser modificado.
-
-### 11.1 Conteúdo útil encontrado
+#### Conteúdo útil encontrado
 
 | Material | Uso |
 |---|---|
@@ -104,19 +177,19 @@ Para comparar as Equipes 2 e 3 com critérios objetivos:
 | Documento de critérios (`Critérios de Ajuste de Proteção Rede Smart Grid2.docx`) | rascunho dos critérios; o 51N fixo de 24 A dos alimentadores confere com a planilha |
 | 31 artigos em "Projeto Final - Referências" | bibliografia do artigo (Equipe 1); nenhum traz dados da rede |
 
-Arquivos que o conector do Drive não conseguiu baixar (acima de cerca de 6 MB): os relatórios de religamento de 7,2 MB e a versão em PDF de 9,6 MB de um dos artigos. Os relatórios dos ensaios 5.6.1 e 5.6.2 continuam sem conferência numérica.
+Arquivos que o conector do Drive não conseguiu baixar (acima de cerca de 6 MB): os relatórios de religamento de 7,2 MB e a versão em PDF de 9,6 MB de um dos artigos. Os tempos de religamento foram conferidos na rodada 3 com as tabelas de GOOSEs do Apêndice B.
 
-### 11.2 Achados
+#### Achados
 
-- **Ajustes de ESB, AGF e RS7.** Os valores adotados na primeira sessão (cópia de dispositivos equivalentes) foram substituídos pelos da planilha. O 51N de RS7 na planilha (71,1 A) segue um critério anterior e deixaria RS7 menos sensível que 21I2 (24 A); foi usado o critério da Tab. 4.12 (22 A).
-- **Ajustes do laboratório diferem da Tab. 4.13 em dois pontos:** ciclo de AQZ (E79 = 3, 50 só em SH0 e SH1, isto é, 2I+2T) e atraso do 50 de RL2 (0,02 s contra 0,03 s). RL2 também tinha E79 = 1 com 12 s, contra "1I" na tabela. (Revisto na seção 14: o ciclo de AQZ é o 1I+2T do TCC lido como religamentos.)
+- **Ajustes de ESB, AGF e RS7.** Os valores adotados na primeira rodada (cópia de dispositivos equivalentes) foram substituídos pelos da planilha. O 51N de RS7 na planilha (71,1 A) segue um critério anterior e deixaria RS7 menos sensível que 21I2 (24 A); foi usado o critério da Tab. 4.12 (22 A).
+- **Ajustes do laboratório diferem da Tab. 4.13 em dois pontos:** ciclo de AQZ (E79 = 3, 50 só em SH0 e SH1, isto é, 2I+2T) e atraso do 50 de RL2 (0,02 s contra 0,03 s). RL2 também tinha E79 = 1 com 12 s, contra "1I" na tabela. (Revisto na rodada 5: o ciclo de AQZ é o 1I+2T do TCC lido como religamentos.)
 - **Tempo de processamento do relé.** Nos relatórios, o GOOSE de trip sai de 10 a 16 ms depois do atraso ajustado e o de 50BF, de 8 a 13 ms depois do BFD. Sem esse atraso, o simulador ficava 13 a 14 ms abaixo nos intervalos trip → trip remoto. Com 13 ms (mediana), tempos de trip e intervalos ficam a até 12 ms dos medidos.
 - **Ensaio 5.7.3(a).** Com o atraso real de RL2 (0,02 s) e relés ideais, o 50BF chegaria a RS4 antes da curva 51, ao contrário do medido. O resultado do laboratório só é reproduzido com o tempo de processamento: o 50BF sai em 246 ms e a 51 atua em 232 ms (medido: 238 ms).
 - **Ensaios fase-terra.** Cinco relatórios monofásicos não descritos no texto do TCC foram reproduzidos. A mala injetou só as fases, e os elementos de neutro do SEL-751 medem o canal IN. Os tempos medidos só são coerentes com os elementos de fase: com o 51N ativo, 21I5 abriria em cerca de 200 ms no ensaio AQZ-RL1 sem 50BF, e não em 654 ms. Esses ensaios não validam a proteção de neutro.
 - **Texto do TCC x relatório.** O TCC cita 204 ms no ensaio 5.7.3(b); o relatório registra 214 ms (204,8 ms é o valor do ensaio 5.7.3(a)).
-- **Correntes injetadas** (11,77/18,84 A, 9,43/15,72 A, 7,15 A, 12,72/20 A e 6,62/11,03 A secundários) conferem com os pontos de falta escolhidos na primeira sessão (9.419 A, 4.715 A, 2.145 A, 10.176 A e 3.309 A primários).
+- **Correntes injetadas** (11,77/18,84 A, 9,43/15,72 A, 7,15 A, 12,72/20 A e 6,62/11,03 A secundários) conferem com os pontos de falta escolhidos na primeira rodada (9.419 A, 4.715 A, 2.145 A, 10.176 A e 3.309 A primários).
 
-### 11.3 Alterações
+#### Alterações
 
 1. `js/data/aquiraz_tcc2015.js`: ajustes de 21S7, 21S1, 21I2 e RS7; 42 curtos da planilha para validação; novas notas na aba *Fontes*.
 2. `js/core/simulator.js` e `protection.js`: parâmetros `relayDelay`, `groundElements` e `instDelayOverrides`; rearme do 79 em 45 s.
@@ -130,23 +203,23 @@ Arquivos que o conector do Drive não conseguiu baixar (acima de cerca de 6 MB):
 | Tempos de trip e intervalos entre GOOSEs (16 ensaios) | a até 12 ms dos medidos (exceto um trip 50P perto do pickup, 9 ms acima) |
 | Eliminação da falta | 6 a 23 ms antes do pós-falta da mala, diferença atribuída à recepção do GOOSE pela mala |
 
-## 12. Terceira sessão: auditoria de cobertura contra o TCC
+### 9.3 Rodada 3: auditoria de cobertura contra o TCC
 
 **Pedido:** verificar se o simulador reproduz tudo o que o TCC defende, o que falta e se a simulação é satisfatória.
 
-### 12.1 Método
+#### Método
 
 1. Leitura do sumário, das listas de figuras e tabelas, dos capítulos 3 a 6 e dos Apêndices A a E e Anexos A e B, item por item contra o simulador.
 2. Varredura de faltas: 16 trechos × 3 posições × 4 tipos × 2 esquemas na configuração normal (384 casos), nas quatro configurações de alcance máximo da Fig. 4.6 (3 esquemas) e na topologia de Nobre (360 casos), verificando eliminação da falta, paralelismo entre fontes, sobrecarga e seletividade da primeira atuação.
 
-### 12.2 Resultado da varredura
+#### Resultado da varredura
 
 - Nenhum caso terminou com falta alimentada, fontes em paralelo ou trecho sobrecarregado.
 - Na configuração normal, só dois pares atuam sem seletividade no esquema convencional: 21I5 com RS4 (faltas no início de T9) e RS5 com RS6 (faltas fase-terra em T14). Nas configurações de alcance máximo aparecem também RS1 com RL1, RL2 com RS2 e RL3 com RS4. São os pontos críticos da seção 4.7.3 do TCC e a "alta sensibilidade das proteções de neutro" da seção 4.8.
 - Com o 50 da barra habilitado sem seletividade lógica, AQZ_MT abre junto com o alimentador em faltas próximas da SE (primeiro ponto crítico do TCC).
 - Com a solução final do TCC (seletividade lógica no 50 e no 51, retaguarda de 200 ms e 50BF), todas as faltas na configuração normal são eliminadas só pelo relé mais próximo. A única exceção nas configurações de alcance máximo é RS7 alimentado no sentido inverso por 21I4 (faltas em T16), fora do estudo do TCC, porque RS7 só tem ajuste para o sentido AGF → AQZ.
 
-### 12.3 Lacunas encontradas e corrigidas
+#### Lacunas encontradas e corrigidas
 
 | Item do TCC | Antes | Agora |
 |---|---|---|
@@ -156,7 +229,7 @@ Arquivos que o conector do Drive não conseguiu baixar (acima de cerca de 6 MB):
 | Seções 4.7.1 e 4.7.3 (critérios e pontos críticos) | só o coordenograma visual | verificação automática de margens e sensibilidade nas cadeias da Fig. 4.6 |
 | Tab. 2.1 (curvas IEEE) | só curvas IEC | curvas IEEE MI, VI e EI |
 
-### 12.4 Divergências do próprio TCC encontradas nesta sessão
+#### Divergências do próprio TCC encontradas nesta rodada
 
 - **Seção 5.6.2 x Apêndice B.** O texto diz que AQZ "não mais atuou durante as faltas subsequentes"; a tabela de GOOSEs registra trip de AQZ também na segunda falta (12,28 s), coerente com o 50 habilitado em SH0 e SH1.
 - **Seção 5.5 x Apêndice A.** O texto diz que todas as atuações ficaram dentro da margem; as tabelas marcam "Reprov." em quatro pontos de tempo definido de RL1, cinco de RL2 e no pickup do 51 de RL1 e RL2. Nos pontos de tempo definido, a causa é o processamento do relé (13 a 20 ms), que a janela de ±10% da mala não comporta. No pickup do 51, a rampa registra o instante do trip temporizado em vez da partida.
@@ -164,29 +237,19 @@ Arquivos que o conector do Drive não conseguiu baixar (acima de cerca de 6 MB):
 - **Sensibilidade.** Pelo critério da seção 4.7.1(a), RS5 (2,32) e RL4 (2,03) ficam abaixo do múltiplo 2,4 de fase com o curto bifásico na barra remota.
 - **Texto x arquivo de ajustes.** A seção 5.3.2 cita 52ABF = Y e REMTRIP = VB002; o arquivo `SDMT_Aquiraz Settings.rdb` (salvo em 27/09/2015, antes dos ensaios) tem 52ABF = N e REMTRIP = VB001 AND NOT VB002.
 
-### 12.5 O que continua fora do simulador
+A lista do que ficava fora nessa rodada foi superada: o Anexo B e a Tab. 4.8 foram implementados depois, e a lista atual está em `docs/METODOLOGIA.md`, seção 9.
 
-| Item | Motivo |
-|---|---|
-| Ajustes de campo do Anexo B como conjunto alternativo | o Anexo B não informa os atrasos dos elementos 50; seria preciso adotá-los |
-| Dimensionamento dos TCs (Tab. 4.8) | verificação de projeto, não muda a simulação |
-| Proteções diferencial (87) e de linha (R3 a R5) da SE AQZ, funções 51NS, 46 e condutor partido | fora da Tab. 4.13 e dos ensaios |
-| Coordenação de sequência (79SEQ), rearme após bloqueio (79RSLD) e supervisão de religamento (79CLS) | não usados nos ensaios; o bloqueio só termina por comando ou pelo SRA |
-| Rede Ethernet redundante (Fig. 3.4b) | a perda de mensagens é simulada como total ou nula |
-| Capacidade dos transformadores na recomposição | o TCC não usa esse critério e faltam dados de ESB e AGF e dos três alimentadores de AQZ fora da rede inteligente |
-| Detecção mais lenta do 50 perto do pickup e recepção do GOOSE pela mala | diferenças de 6 a 23 ms nos tempos de eliminação e de 9 ms em um trip |
-
-## 13. Quarta sessão: base do simulador
+### 9.4 Rodada 4: base do simulador
 
 **Pedido:** usar como base o que o TCC documenta (Fig. 4.2 e seus ajustes), deixando o restante como extra; conferir os resultados com o TCC e os arquivos do autor; verificar o ciclo de religamento dos alimentadores de ESB e AGF.
 
-### 13.1 Conferência da base
+#### Conferência da base
 
 - Os 15 relés do simulador foram comparados valor a valor com a Tab. 4.13 (RTC, pickups, dials, 50/50N, atrasos, curvas e ciclos): todos iguais. A base já era a Tab. 4.13; o Anexo B não estava implementado.
 - O bloqueio do 50/50N da proteção de barra no esquema convencional tinha como referência o Anexo B. A referência passou a ser a seção 3.3.2 do TCC, que descreve esse bloqueio no esquema tradicional; na Tab. 4.13 o 50 aparece com 4.079 A e 100 ms, valor usado com seletividade lógica.
 - A Tab. 4.13 não lista tempos mortos. Os valores vêm do critério das Tabs. 4.11 e 4.12 (10 s na SE e +1 s por nível). O RL3 passou a ter 13 s no grupo 1 e 12 s no grupo 2, como o relé ensaiado.
 
-### 13.2 Alterações
+#### Alterações
 
 | Item | Antes | Agora |
 |---|---|---|
@@ -197,9 +260,9 @@ Arquivos que o conector do Drive não conseguiu baixar (acima de cerca de 6 MB):
 | Alcance máximo de 21I4 | até a SE AGF (RS7 fechado, 21I2 aberto) | até RS7 aberto, como na Fig. 4.6(d); com T16 a corrente iria a 580 A, acima dos 438 A do cabo |
 | Rótulos | "Rede atual" e "Primeira topologia" | "Fig. 4.2: rede do TCC (base)" e "Fig. 4.1: primeira topologia (extra)" |
 
-A correção do alcance de 21I4 elimina a exceção relatada na seção 12.2: com a solução do TCC, todas as faltas das configurações de alcance máximo passam a ser seletivas.
+A correção do alcance de 21I4 elimina a exceção relatada na rodada 3: com a solução do TCC, todas as faltas das configurações de alcance máximo passam a ser seletivas.
 
-### 13.3 Novas conferências com o TCC e a planilha
+#### Novas conferências com o TCC e a planilha
 
 | Verificação | Resultado |
 |---|---|
@@ -208,7 +271,7 @@ A correção do alcance de 21I4 elimina a exceção relatada na seção 12.2: co
 | Sete configurações de alcance máximo | sem paralelismo e sem sobrecarga |
 | Tempo do 51 na própria barra (Tabs. 4.11 e 4.12) | 200 ms nos quatro religadores da SE e 97 ms em RS4; demais religadores de linha no dial mínimo (0,05) |
 
-### 13.4 Divergências registradas nesta sessão
+#### Divergências registradas nesta rodada
 
 - RL3 alimentado por 21I5: "1I" na Tab. 4.13, contra "2I" pelo critério da Tab. 4.12, no Anexo B e no relé ensaiado.
 - Aba "SE AQZ" da planilha: 50/50N da barra em 4.707 A e 5.090 A e dial do 51N em 0,356, contra 4.079 A e 0,30 na Tab. 4.13 e no relé ensaiado.
@@ -216,11 +279,11 @@ A correção do alcance de 21I4 elimina a exceção relatada na seção 12.2: co
 - Anexo B: a coluna "Ajuste 50/50N (s)" traz correntes, e os atrasos não são informados.
 - Tab. 4.8: Icc/FS = 509 A nos alimentadores da SE AQZ, acima do primário de 500 A escolhido.
 
-## 14. Quinta sessão: critério de religamento, gráficos do TCC e guia de uso
+### 9.5 Rodada 5: critério de religamento, gráficos do TCC e guia de uso
 
 **Pedido:** verificar o critério do autor para o ciclo do RL3 e se o "1I" foi usado nos resultados; verificar o que o TCC faz e o site não; verificar se há guia de uso passo a passo.
 
-### 14.1 Critério de religamento do autor
+#### Critério de religamento do autor
 
 | Fonte | O que diz |
 |---|---|
@@ -235,7 +298,7 @@ A correção do alcance de 21I4 elimina a exceção relatada na seção 12.2: co
 
 Conclusão: na Tab. 4.13 o ciclo dos religadores da SE conta religamentos (1I+2T = quatro aberturas, 50, 50, 51, 51) e o dos religadores de linha conta aberturas (3I = três aberturas). Com essa leitura, cada nível tem um religamento a menos que o anterior, como pedem o texto e a seção 5.8, e todos os ensaios conferem. A primeira versão do simulador lia 1I+2T como três aberturas; isso foi corrigido. O "1I" do RL3 alimentado por 21I5 é a única entrada que contraria o critério; nenhum resultado do TCC o usa (o ensaio de RL2 tem duas aberturas), e o simulador passou a usar 2I.
 
-### 14.2 Gráficos e funções do TCC que faltavam no site
+#### Gráficos e funções do TCC que faltavam no site
 
 | Item do TCC | Antes | Agora |
 |---|---|---|
@@ -245,17 +308,17 @@ Conclusão: na Tab. 4.13 o ciclo dos religadores da SE conta religamentos (1I+2T
 | Fig. 2.3 e Tab. 2.1 (famílias de curvas) | não havia | curvas IEC e IEEE com dial ajustável |
 | Fig. 3.13 (estados do religamento) | só os selos no diagrama | coluna 79 na tabela de ajustes (repouso, ciclo, bloqueio) |
 
-Itens do TCC que continuam fora: diagramas de lógica copiados do manual do SEL-751 (Figs. 3.5 e 3.8 a 3.11), cuja lógica o simulador executa sem desenhá-la; telas de configuração dos relés e da mala (Figs. 5.3 a 5.10, Apêndices D e E); formas de onda das correntes da mala; dimensionamento dos TCs como cálculo de projeto (a Tab. 4.8 é conferida, mas o tipo de TC não é escolhido pelo simulador).
+Itens do TCC que ficaram fora nessa rodada (lista atual em `docs/METODOLOGIA.md`, seção 9): diagramas de lógica copiados do manual do SEL-751 (Figs. 3.5 e 3.8 a 3.11), cuja lógica o simulador executa sem desenhá-la; telas de configuração dos relés e da mala (Figs. 5.3 a 5.10, Apêndices D e E); formas de onda das correntes da mala; dimensionamento dos TCs como cálculo de projeto (a Tab. 4.8 é conferida, mas o tipo de TC não é escolhido pelo simulador).
 
-### 14.3 Guia de uso
+#### Guia de uso
 
 Não havia guia passo a passo: o README explicava como executar e o que o site faz, e a aba Falta tinha um parágrafo de instruções. Foram criados `docs/GUIA_DE_USO.md` (mapa da tela, função de cada aba, doze roteiros com o resultado esperado, mapa item do TCC → local no site e leitura dos resultados) e a aba **Guia** no site, com o mesmo conteúdo resumido.
 
-## 15. Sexta sessão: interface em janelas, tema, remoção da Fig. 4.1 e GitHub Pages
+### 9.6 Rodada 6: interface em janelas, tema, remoção da Fig. 4.1 e GitHub Pages
 
 **Pedido:** (1) tema claro/escuro; (2) tabelas, valores e gráficos em janelas que se fecham, para despoluir o painel; (3) comparar com o repositório da Equipe 2 (Gemini); (4) remover a primeira topologia (Fig. 4.1, Nobre, 2013) e o seletor de topologia; (5) guia no lugar do seletor, aberto em janela, e fontes em local discreto; (6) link web pelo GitHub para a equipe.
 
-### 15.1 Alterações
+#### Alterações
 
 | Item | Antes | Agora |
 |---|---|---|
@@ -271,25 +334,25 @@ Não havia guia passo a passo: o README explicava como executar e o que o site f
 
 Os valores, modelos e resultados não mudaram: a suíte passou de 28 para 25 testes só pela retirada dos testes da Fig. 4.1, e `docs/VALIDACAO.md` foi regenerado com as seções renumeradas. Nobre (2013) continua citado como origem do critério de recomposição pela maior carga restabelecida e dos grupos de ajuste por contingência, que o TCC adota.
 
-### 15.2 Comparação com o repositório da Equipe 2 (Gemini)
+#### Comparação com o repositório da Equipe 2 (Gemini)
 
 Repositório `pvictor25/self-healing-aquiraz-gemini`, commit 98d4382 (9 nov. 2026).
 
 - **Dependência do simulador da Equipe 3.** `documentacao/PLANO_IMPLEMENTACAO_RECURSOS_SIMULADOR.md` declara como objetivo incorporar "o conjunto completo de recursos [...] identificados no simulador de referência desenvolvido pela Equipe Claude" e aponta para este repositório; a tabela do plano compara item a item "Versão Claude (Equipe 3)" e "Versão Gemini Atual (Equipe 2)". Os dados em `simulacao/src/data` e os módulos de `simulacao/src/core` seguem a estrutura daqui. Para o artigo, isso é uma ameaça à independência da comparação e precisa constar no método (o que cada equipe viu, quando, e com quais prompts).
 - **Motor efetivamente usado pelo `index.html` deles:** curto calculado só a partir da SE AQZ (sem as fontes ESB e AGF após a recomposição); curva só IEC MI; 13 ms de processamento somados também ao 51; recomposição com chaves de isolamento e de encontro fixas por trecho; nenhuma ocorrência de GOOSE, 50BF ou seletividade lógica no código.
-- **Recursos de interface que eles têm e este simulador não tinha:** tema claro/escuro (incorporado nesta sessão), desfazer/refazer, exportar o diagrama em PNG, modos de inserir e remover falta e de manobra, mostrar ou ocultar comprimentos e grade, várias faltas simultâneas, cartão didático passo a passo e publicação no GitHub Pages (incorporada nesta sessão).
+- **Recursos de interface que eles têm e este simulador não tinha:** tema claro/escuro (incorporado nesta rodada), desfazer/refazer, exportar o diagrama em PNG, modos de inserir e remover falta e de manobra, mostrar ou ocultar comprimentos e grade, várias faltas simultâneas, cartão didático passo a passo e publicação no GitHub Pages (incorporada nesta rodada).
 
-## 16. Sétima sessão: interface simplificada a partir da comparação com o Gemini
+### 9.7 Rodada 7: interface simplificada a partir da comparação com o Gemini
 
 **Pedido:** comparar de novo com o simulador da Equipe 2 e simplificar o nosso. Itens: (1) menos informação visível; (2) não citar "Fig. x" ou "Tab. x" do TCC no site, só dizer o que é; (3) exportar o diagrama em PNG; (4) remover a sequência de eventos; (5) "Correntes nos trechos" ligado ao abrir e fluxo animado só com essa opção; (6) velocidade de 1x a 5x; (7) tabelas e figuras levadas para o manual, em tópicos que abrem janelas; (8) casos do TCC, falta manual e coordenogramas como estrutura principal, com painel lateral de informações técnicas.
 
-### 16.1 Simulador da Equipe 2 (commit 1c4addc, 11/11/2026)
+#### Simulador da Equipe 2 (commit 1c4addc, 11/11/2026)
 
 O site publicado é igual ao `index.html` desse commit. Estrutura: cabeçalho com desfazer/refazer, Exportar PNG e tema; abas de modo (Faltas do TCC, Inserção Manual, Configurações, Tutoriais); barra com play, parar, reiniciar, velocidade (0,25x, 0,5x, 1x, 2x, 3x e 5x) e seis faltas prontas (T1, T2, T5, T8, T12 e T16); diagrama com comprimentos dos trechos; painel recolhível "Informações técnicas"; tutorial em seis páginas com anterior e próximo.
 
-A página continua sem nenhuma ocorrência de GOOSE, 50BF ou seletividade lógica. O tutorial tem divergências com os dados do TCC: os transformadores aparecem com 15 MVA no texto e com 25 MVA no diagrama ("TR1 (25 MVA)"); RL3 é descrito como ligação com a SE Água Fria, mas no TCC ele liga T9 a T10, que vai à SE Eusébio por 21S1; o alimentador 3 é descrito com cabo CAA 4/0 AWG, mas o TCC dá CAA 266,8 MCM e CAA 1/0 AWG.
+A página não tinha nenhuma ocorrência de GOOSE, 50BF ou seletividade lógica. O tutorial tem divergências com os dados do TCC: os transformadores aparecem com 15 MVA no texto e com 25 MVA no diagrama ("TR1 (25 MVA)"); RL3 é descrito como ligação com a SE Água Fria, mas no TCC ele liga T9 a T10, que vai à SE Eusébio por 21S1; o alimentador 3 é descrito com cabo CAA 4/0 AWG, mas o TCC dá CAA 266,8 MCM e CAA 1/0 AWG.
 
-### 16.2 Alterações
+#### Alterações
 
 | Item | Antes | Agora |
 |---|---|---|
@@ -306,17 +369,17 @@ A página continua sem nenhuma ocorrência de GOOSE, 50BF ou seletividade lógic
 
 Os modelos e os números não mudaram: os 25 testes passam e, em `docs/VALIDACAO.md`, só mudou a redação de uma nota.
 
-### 16.3 O que não foi copiado e por quê
+#### O que não foi copiado e por quê
 
 - **Desfazer/refazer:** "Voltar à operação normal" e o clique em qualquer evento do registro já cobrem o uso, porque a simulação é determinística.
 - **Abas de modo separando falta do TCC e falta manual:** aqui as duas convivem. Os casos ficam na barra e a falta manual é um clique no diagrama, sem trocar de modo.
 - **Tutorial paginado:** o pedido foi manter tópicos clicáveis em vez de páginas.
 
-## 17. Oitava sessão: interface por modos, no modelo do simulador da Equipe 2
+### 9.8 Rodada 8: interface por modos, no modelo do simulador da Equipe 2
 
-**Pedido:** a versão da seção 16 foi recusada ("só poluiu mais"). Trocar "Faltas do TCC" por "Faltas base"; lobby como o da Equipe 2, em que a execução só aparece depois de escolher a falta e o painel lateral só abre depois de iniciá-la; as demais informações de cada falta, coordenograma incluído, ficam nas informações técnicas.
+**Pedido:** a versão da rodada 7 foi recusada ("só poluiu mais"). Trocar "Faltas do TCC" por "Faltas base"; lobby como o da Equipe 2, em que a execução só aparece depois de escolher a falta e o painel lateral só abre depois de iniciá-la; as demais informações de cada falta, coordenograma incluído, ficam nas informações técnicas.
 
-### 17.1 Estrutura nova
+#### Estrutura nova
 
 | Parte | Conteúdo |
 |---|---|
@@ -332,7 +395,7 @@ Saíram da tela principal a barra de status, as abas Como usar, Seleção, Event
 
 Os modelos e os resultados não mudaram (25 testes).
 
-## 18. Nona sessão: tela fixa, painel no estilo do simulador da Equipe 2 e tutoriais de ajuda
+### 9.9 Rodada 9: tela fixa, painel no estilo da Equipe 2 e tutoriais de ajuda
 
 **Pedido (nove itens):** painel sem rolagem da página, com a rede inteira à vista; chave de correntes de volta; velocidade em controle deslizante; falta escolhida só começa com o play; passo a passo mais animado e didático; informações da falta e trecho da rede no estilo do simulador da Equipe 2, com imagens; tutoriais só com ajuda, sem itens configuráveis nem imagens desproporcionais; interruptor animado de tema; deixar o sistema mais bonito.
 
@@ -349,11 +412,11 @@ Os modelos e os resultados não mudaram (25 testes).
 | Tema | interruptor com sol e lua e animação do botão |
 | Aparência | fonte Inter no texto e JetBrains Mono nos números; valores em destaque de cor; pílulas de estado |
 
-### 18.1 Geometria das estruturas
+#### Geometria das estruturas
 
 O TCC calculou as impedâncias dos cabos com o arranjo das cruzetas padronizadas da Coelce (cruzeta normal N1 para cabos nus; espaçador da rede compacta para cabo protegido) e mostra as duas com cotas. Na N1, os isoladores ficam a 900 mm à esquerda do poste e a 300 mm e 900 mm à direita: Dab = 1,20 m, Dbc = 0,60 m, Dac = 1,80 m e DMG = 1,090 m. No espaçador, Dab = 305 mm e Dac = 285 mm (Dbc igual por simetria), DMG ≈ 0,292 m. O simulador da Equipe 2 usa os mesmos valores. O desenho é atribuído pelo cabo de cada trecho: Spacer 240 mm² no espaçador e os demais na N1.
 
-## 19. Décima sessão: figuras reais das estruturas e pasta de fontes
+### 9.10 Rodadas 10 e 11: figuras das estruturas, pasta de fontes e pranchas técnicas
 
 **Pedido:** explicar por que as estruturas tinham sido desenhadas em vez de usar a imagem do padrão da Coelce/Enel, procurar as imagens reais da cruzeta N1 e do espaçador e adotar no repositório o formato do repositório da Equipe 2, com a pasta `fontes/` (TCC e tarefa do Classroom).
 
@@ -378,7 +441,7 @@ A ET 2078 deixa as distâncias entre os berços a cargo do fabricante (nota 2 da
 
 A pasta `docs/` manteve o nome (a Equipe 2 usa `documentacao/`) para não quebrar os links já publicados.
 
-### 19.1 Pranchas técnicas no estilo da Equipe 2
+#### Pranchas técnicas no estilo da Equipe 2
 
 **Pedido:** deixar as figuras das estruturas mais vivas, como a prancha do simulador da Equipe 2 (folha com moldura, cores, cotas definidas e legenda), chegando o mais perto possível dela.
 
@@ -388,3 +451,20 @@ Duas diferenças em relação à prancha da Equipe 2, porque ela diverge do TCC:
 
 - Na N1 da Equipe 2 o poste fica a cerca de 1,0 m da fase A e 0,2 m da fase B, com a cruzeta deslocada. O TCC dá 900 mm e 300 mm; aqui o poste fica nessas posições e a cruzeta é centrada nele, com as fases externas simétricas (900 mm para cada lado).
 - No espaçador, a figura do TCC é esquemática: as cotas de 130 mm e 400 mm até o mensageiro não fecham com 305 mm entre A e B e 285 mm até C (dariam cerca de 310 mm de A até C, e 200 mm em vez de 260 mm do mensageiro até B). A prancha posiciona as fases por Dab, Dac e Dbc, que são os valores que entram na DMG, e não mostra as cotas até o mensageiro.
+
+### 9.11 Rodada 12: revisão da documentação e limpeza
+
+**Pedido:** revisar a documentação, confirmar se os resultados batem com o TCC, listar o que do TCC não foi implementado, avaliar se o objetivo do artigo foi atingido e excluir arquivos sem uso.
+
+- Resultados: `node tools/validation-report.js` regenerou `docs/VALIDACAO.md` sem nenhuma diferença; os 25 testes passam.
+- Nova conferência: as DMGs da N1 e do espaçador reproduzem a reatância X1 da Tab. 4.4 para três dos quatro cabos (METODOLOGIA, seção 1).
+- METODOLOGIA ganhou a seção 9, com a lista atualizada do que fica fora do simulador; a lista antiga deste registro ficou marcada como histórica.
+- Código sem uso removido: gráfico de linha do tempo (`charts.timeline` e as cores por categoria), da antiga aba de sequência de eventos; janela "Resumo da simulação" e a função `relayLine`; exportação `pathDevices`; 38 linhas de CSS de componentes que saíram da interface (barra de estado, etapas e cadeias antigas, linha do tempo, exemplos, leitura de correntes, lançadores e rodapé). Nenhum arquivo inteiro estava sem uso.
+- README e guia: referências a "janela" corrigidas para os lugares atuais (painel e tutorial).
+
+### 9.12 Rodada 13: documentos com o estado atual
+
+**Pedido:** refazer os documentos da pasta `docs` com o estado atual, porque o registro ainda tinha frases da fase inicial, como a falta de acesso à pasta ARTIGO_REI.
+
+- Registro reorganizado: seções 1 a 8 com o estado atual e esta seção 9 com o detalhamento por rodada. A primeira versão da reorganização cortou o detalhamento; ele foi restaurado depois que a equipe questionou os cortes (seção 5).
+- METODOLOGIA, guia e README: referências a abas e seções antigas corrigidas; METODOLOGIA, seção 9, passou a listar também o que o simulador reproduz do TCC.

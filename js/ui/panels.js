@@ -17,13 +17,6 @@
 
   const KIND_LABEL = { feeder: 'Saída de alimentador', recloser: 'Religador de linha (normalmente fechado)', tie: 'Religador de interligação (normalmente aberto)', bus: 'Proteção geral de barramento' };
 
-  function relayLine(s, label) {
-    if (!s) return null;
-    return el('div', { class: 'small' },
-      el('b', { text: `${label}: ` }),
-      `51 ${fmt.amp(s.pickup, s.pickup % 1 ? 1 : 0)} · dial ${fmt.num(s.dial, 2)} · ${s.curve}`,
-      s.inst > 0 ? ` · 50 ${fmt.amp(s.inst, s.inst % 1 ? 1 : 0)} em ${fmt.ms((s.instDelay || 0) * 1000)}` : '');
-  }
 
   // Diagrama de tempos (estilo Sequenc) da última simulação
   function timingBlock(app, res, compact) {
@@ -54,21 +47,6 @@
     root.append(timingBlock(app, res, false));
   }
 
-  function winResumo(app, root) {
-    const res = app.result;
-    if (!res || res.idle) return noSim(root);
-    const m = res.metrics;
-    const t0 = m.faultAt != null ? m.faultAt : 0;
-    root.append(el('dl', { class: 'kvlist' },
-      el('dt', { text: 'Primeiro trip' }), el('dd', { text: m.firstTrip != null ? fmt.ms((m.firstTrip - t0) * 1000) : '-' }),
-      el('dt', { text: 'Primeira eliminação' }), el('dd', { text: m.firstClear != null ? fmt.ms((m.firstClear - t0) * 1000) : '-' }),
-      el('dt', { text: 'Eliminação definitiva' }), el('dd', { text: m.clearedAt != null ? fmt.sec(m.clearedAt - t0) : '-' }),
-      el('dt', { text: 'Carga interrompida (pico)' }), el('dd', { text: fmt.amp(m.unservedPeak) }),
-      el('dt', { text: 'Carga sem suprimento ao final' }), el('dd', { text: fmt.amp(res.snaps[res.snaps.length - 1].unserved) }),
-      el('dt', { text: 'SRA' }), el('dd', { text: m.sraStart != null ? `de ${fmt.sec(m.sraStart, 2)} a ${fmt.sec(m.sraEnd, 2)}` : 'não atuou' }),
-      el('dt', { text: 'Esquema' }), el('dd', { text: res.test ? `ensaio: ${res.test.title}` : app.schemeLabel() }),
-      el('dt', { text: 'Ajustes' }), el('dd', { text: app.settingsSetLabel() })));
-  }
 
   // ------------------------------------------------------------------ Análises
 
@@ -1371,7 +1349,6 @@
   const WINDOWS = {
     fontes: { title: 'Fontes e premissas', sub: 'Dados, modelagem e referências', render: winFontes, width: 640 },
     tempos: { title: 'Diagrama de tempos', sub: 'Partida, bloqueio, trip e religamento de cada relé', render: winTempos, width: 760 },
-    resumo: { title: 'Resumo da simulação', render: winResumo, width: 420 },
     carga: { title: 'Carregamento dos trechos', sub: 'Corrente / ampacidade', render: winCarga, live: true, width: 480 },
     tab47: { title: 'Curtos-circuitos nas barras', sub: 'Simulador comparado com o TCC', render: winTab47, width: 800 },
     tab48: { title: 'TCs: curto e carga máximos por relé', sub: 'Simulador comparado com o TCC', render: winTab48, width: 560 },
@@ -1388,5 +1365,5 @@
   };
 
   const INFO = { passos: infoPassos, falta: infoFalta, trecho: infoTrecho };
-  SH.ui.panels = { WINDOWS, INFO_TABS, INFO, pageConfig, pageTutorial, pathDevices };
+  SH.ui.panels = { WINDOWS, INFO_TABS, INFO, pageConfig, pageTutorial };
 })(typeof window !== 'undefined' ? window : globalThis);
