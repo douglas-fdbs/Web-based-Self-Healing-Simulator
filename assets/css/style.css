@@ -650,3 +650,4 @@ a.btn { text-decoration: none; color: var(--ink); }
 .pv-st { font-family: var(--font-mono); font-size: .66rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); white-space: nowrap; }
 .pv-st.ok { color: var(--ok); } .pv-st.crit { color: var(--crit); } .pv-st.warn { color: var(--warn); } .pv-st.info { color: var(--src-aqz); }
 .pv-step p { margin: 0; }
+#baseType { flex: none; width: auto; max-width: 170px; }

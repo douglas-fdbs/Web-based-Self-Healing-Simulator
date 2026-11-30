@@ -29,6 +29,7 @@
     stuck: new Set(),
     sel: null,
     faultCfg: { x: 0.5, type: '3F', rf: 0, temporary: false },
+    baseCfg: { type: '3F', temporary: false }, // faltas base: tipo e regime, como no simulador da Equipe 2
     mode: 'manual',
     lastMain: 'manual',
     tool: 'fault', // inserção manual: fault | switch | stuck
@@ -234,13 +235,15 @@
     setIdle(N.normalState(app.model));
     app.activeCase = ex.id;
     if (ex.fault) {
-      app.faultCfg.type = ex.fault.type || '3F';
+      const f = ex.std ? Object.assign({}, ex.fault, { type: app.baseCfg.type }) : ex.fault;
+      const temporary = ex.std ? app.baseCfg.temporary : !!ex.temporary;
+      app.faultCfg.type = f.type || '3F';
       if (ex.fault.kind === 'segment') {
         app.faultCfg.x = ex.fault.x;
         app.sel = { type: 'seg', id: ex.fault.seg, x: ex.fault.x };
       } else app.sel = { type: 'bus', id: ex.fault.node };
       app.diagram.setSelection(app.sel);
-      app.applyFault(ex.fault, !!ex.temporary);
+      app.applyFault(f, temporary);
     } else if (ex.sourceLoss) {
       app.sel = null;
       app.diagram.setSelection(null);
@@ -438,6 +441,10 @@
   }
   document.addEventListener('click', () => document.querySelectorAll('.speed-pop').forEach((p) => { p.hidden = true; }));
 
+  function rerunActive() {
+    const ex = app.activeCase && SH.labs.examples.find((e) => e.id === app.activeCase);
+    if (ex && ex.std) app.runExample(ex);
+  }
   function renderToolbar() {
     const tb = $('toolbar');
     tb.innerHTML = '';
@@ -450,6 +457,14 @@
           type: 'button', class: 'case-btn', title: ex.description, 'aria-pressed': app.activeCase === ex.id ? 'true' : 'false',
           onclick: () => app.runExample(ex),
         }, ex.short || ex.title))));
+      // tipo e regime das faltas nos trechos (T1, T2, T5, T8, T12, T16)
+      const bc = app.baseCfg;
+      const typeSel = el('select', { id: 'baseType', 'aria-label': 'Tipo das faltas base', title: 'Tipo das faltas nos trechos' },
+        Object.entries(SC.FAULT_TYPES).map(([k, v]) => el('option', { value: k, selected: bc.type === k ? true : null, text: v.label })));
+      typeSel.addEventListener('change', () => { bc.type = typeSel.value; rerunActive(); });
+      const temp = el('input', { type: 'checkbox', id: 'baseTemp', checked: bc.temporary ? true : null });
+      temp.addEventListener('change', () => { bc.temporary = temp.checked; rerunActive(); });
+      tb.append(sep(), typeSel, el('label', { class: 'switch', for: 'baseTemp' }, temp, 'Temporária'));
       return;
     }
     // Inserção manual

@@ -52,7 +52,7 @@
     {
       id: 'base', name: 'Faltas base',
       steps: [
-        { sel: () => $('.case-list'), before: (app) => app.setMode('base'), title: 'Faltas base', text: 'Casos prontos do estudo: falta permanente em T1 com recomposição, falta temporária, recomposição parcial em T12, perda da SE Eusébio, falta na barra e outros. Passe o mouse para ver o que acontece em cada um.' },
+        { sel: () => $('.case-list'), before: (app) => app.setMode('base'), title: 'Faltas base', text: 'Faltas no fim dos trechos T1, T2, T5, T8, T12 e T16, com o tipo e o regime (permanente ou temporária) escolhidos ao lado, além de fase-terra mínima em T5, perda da SE Eusébio e falta na barra. Passe o mouse para ver o que acontece em cada uma.' },
       ],
     },
     {

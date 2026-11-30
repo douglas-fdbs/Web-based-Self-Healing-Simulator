@@ -201,6 +201,31 @@
     observer.observe(document.documentElement, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ATTRS });
   }
 
+  // Dicionários carregados sob demanda: o português não precisa deles, e o
+  // alemão e o chinês usam o inglês como reserva. No arquivo único eles já vêm
+  // embutidos.
+  const SCRIPT_BASE = (typeof document !== 'undefined' && document.currentScript && document.currentScript.src)
+    ? document.currentScript.src.replace(/ui\/i18n\.js(\?.*)?$/, 'i18n/') : null;
+  const loading = {};
+  function ensureDict(l, done) {
+    const need = l === 'pt' ? [] : l === 'en' ? ['en'] : [l, 'en'];
+    const missing = need.filter((x) => !Object.keys(DICT[x] || {}).length);
+    if (!missing.length || !SCRIPT_BASE) return done();
+    let left = missing.length;
+    missing.forEach((x) => {
+      if (!loading[x]) {
+        loading[x] = new Promise((res) => {
+          const sc = document.createElement('script');
+          sc.src = `${SCRIPT_BASE}${x}.js`;
+          sc.onload = res;
+          sc.onerror = res;
+          document.head.append(sc);
+        });
+      }
+      loading[x].then(() => { left -= 1; if (!left) done(); });
+    });
+  }
+
   let ptTitle = null;
   function configure(opts) {
     const before = `${state.lang}|${effUnits()}`;
@@ -209,10 +234,15 @@
     if (typeof document === 'undefined') return;
     document.documentElement.lang = LANGS[state.lang].html;
     if (ptTitle == null) ptTitle = document.title;
-    document.title = state.lang === 'pt' ? ptTitle : translate(ptTitle);
     const first = !observer;
     start();
-    if (before !== `${state.lang}|${effUnits()}` || (first && active())) retranslateAll();
+    const changed = before !== `${state.lang}|${effUnits()}` || (first && active());
+    const lang = state.lang;
+    ensureDict(lang, () => {
+      if (lang !== state.lang) return;
+      document.title = state.lang === 'pt' ? ptTitle : translate(ptTitle);
+      if (changed || state.lang !== 'pt') retranslateAll();
+    });
   }
 
   if (typeof location !== 'undefined' && /[?&]i18n-collect\b/.test(location.search)) state.collect = new Map();

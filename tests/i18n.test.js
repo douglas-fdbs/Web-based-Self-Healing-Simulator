@@ -23,7 +23,7 @@ test('modelo separa números, identificadores, listas e entidades', () => {
 
 test('inglês: tradução, separador decimal e unidades inglesas automáticas', () => {
   I.configure({ lang: 'en', units: 'auto' });
-  assert.equal(I.t('Extensão do trecho'), 'Section length');
+  assert.equal(I.t('Trecho da rede'), 'Network section');
   assert.equal(I.t('0,3253 + j0,9534 pu'), '0.3253 + j0.9534 pu');
   assert.equal(I.t('4.153 A'), '4,153 A');
   assert.equal(I.t('5.040 m'), '3.13 mi');
@@ -39,7 +39,7 @@ test('português com quilômetros e alemão com recurso ao inglês', () => {
   assert.equal(I.t('3 m'), '3 m');
   I.configure({ lang: 'de', units: 'auto' });
   assert.equal(I.t('Faltas base'), 'Basisfehler');
-  assert.equal(I.t('Extensão do trecho'), 'Abschnittslänge');
+  assert.equal(I.t('Trecho da rede'), 'Netzabschnitt');
   assert.equal(I.t('Clique no ponto do trecho onde quer a falta.'), 'Click the point of the section where you want the fault.');
   I.configure({ lang: 'pt', units: 'auto' });
 });

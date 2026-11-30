@@ -23,6 +23,10 @@ html = html.replace(/<script src="(assets\/js\/[^"]+)"><\/script>/g, (m, src) =>
   return `<script>\n/* ${src} */\n${code}\n</script>`;
 });
 
+// dicionários de tradução: no site são carregados sob demanda; aqui entram embutidos
+const dicts = ['en', 'es', 'de', 'zh'].map((l) => `<script>\n/* assets/js/i18n/${l}.js */\n${fs.readFileSync(path.join(root, 'assets', 'js', 'i18n', `${l}.js`), 'utf8')}\n</script>`).join('\n');
+html = html.replace(/(<script>\n\/\* assets\/js\/ui\/i18n\.js \*\/[\s\S]*?<\/script>)/, (m) => `${m}\n${dicts}`);
+
 // imagens referenciadas pelo código (assets/img/...) entram como data URI
 html = html.replace(/assets\/img\/[\w.-]+\.png/g, (rel) => `data:image/png;base64,${fs.readFileSync(path.join(root, rel)).toString('base64')}`);
 
