@@ -47,7 +47,15 @@ Configuração, feita uma vez por quem administra o repositório:
 
 **Rede.** Topologia da Fig. 4.2 do TCC ("Topologia do sistema de distribuição Aquiraz"), com os dados elétricos das Tabs. 4.1 a 4.13 e dos Anexos A e B de Rodrigues (2015).
 
-**Interface.** Segue a organização do simulador da Equipe 2: cabeçalho (Exportar PNG e tema claro ou escuro), abas de modo (Faltas base, Inserção manual, Configurações e Tutoriais), barra de controles do modo e o diagrama. Ao abrir, o site mostra só o diagrama e as faltas para escolher. Ao escolher uma falta aparecem a reprodução (velocidade de 0,25x a 5x em controle deslizante; a simulação começa no play) e o painel recolhível *Informações técnicas*, com as abas Passo a passo (etapas animadas e religamento em serpentina), Informações da falta (impedância no ponto, relé que atuou, curva tempo × corrente) e Trecho da rede (condutor, carregamento, geometria da estrutura e chaves). No computador a tela é fixa: a rede aparece inteira e só o painel rola. Configurações e Tutoriais abrem em página própria. Os textos do site descrevem o conteúdo sem citar números de figuras e tabelas do TCC.
+**Interface.** Segue a organização do simulador da Equipe 2: cabeçalho (Exportar PNG, botão do TCC, idioma, tema claro ou escuro e ? para o tutorial guiado), abas de modo (Faltas base, Inserção manual, Configurações e Tutoriais), barra de controles do modo e o diagrama. O site abre em *Inserção manual*. Ao escolher ou inserir uma falta aparecem a reprodução (velocidade de 0,25x a 5x; a simulação começa no play) e o painel recolhível *Informações técnicas*, com as abas Passo a passo (etapas animadas, religamento em serpentina e exportação), Informações da falta (impedância no ponto, relé que atuou, coordenograma com ponto de operação, leitura ao passar o mouse e ampliação) e Trecho da rede (condutor, carregamento, prancha da estrutura e chaves). No computador a tela é fixa: a rede aparece inteira e só o painel rola. Configurações e Tutoriais abrem em página própria. Os textos do site descrevem o conteúdo sem citar números de figuras e tabelas do TCC.
+
+**Idiomas e unidades.** Português, inglês e espanhol completos; alemão e chinês na interface (menus, botões, títulos e tabelas), com o inglês nos textos longos. As unidades de comprimento podem ser automáticas (inglesas em inglês), metros, quilômetros ou inglesas (pés e milhas), em qualquer idioma. Os números seguem o separador decimal do idioma. A tradução é feita sobre o texto já renderizado (`js/ui/i18n.js`), com dicionários em `js/i18n/`; o roteiro para atualizá-los está na seção *Traduções*.
+
+**Tutorial guiado.** Na primeira visita abre uma janela de boas-vindas com o tutorial completo, as partes avulsas (visão geral, inserção manual, informações técnicas, faltas base, configurações) e a opção de pular. O botão ? reabre a qualquer momento. Cada passo destaca um elemento da tela, com Anterior, Avançar e Pular.
+
+**Exportação.** No *Passo a passo*: *Baixar CSV* (resumo da falta, correntes de curto no ponto e eventos, no idioma escolhido) e *Resultados (.zip)*, com tabelas CSV (resumo, eventos, curtos no ponto, relés do caminho, mensagens GOOSE, recomposição, trechos ao final), coordenogramas de fase e neutro, diagrama de tempos e diagrama unifilar no fim da simulação em SVG e PNG, além de `resumo.json`.
+
+**Reprodução.** Ritmo *didático* (câmera lenta nos milissegundos da proteção e avanço rápido nos tempos mortos) ou *tempo real* (1x = 1 s por segundo), escolhido em Configurações, onde também ficam o tamanho da fonte da interface e dos diagramas.
 
 **Contingências.** Falta em qualquer ponto de qualquer trecho (clique no diagrama): trifásica, bifásica, fase-terra franca, fase-terra mínima (Rc = 100 Ω) ou com resistência definida pelo usuário; permanente ou temporária. Também perda de subestação, falta no barramento de 13,8 kV da SE AQZ, falha de abertura de disjuntor e comandos manuais de abrir/fechar com intertravamento contra paralelismo.
 
@@ -112,10 +120,12 @@ Web-based-Self-Healing-Simulator/
 │   │   ├── simulator.js       simulador de eventos discretos (proteção, GOOSE, 50BF, 79, SRA)
 │   │   └── selfhealing.js     localização, isolamento e restauração
 │   ├── data/                  dados da rede, ensaios e tutoriais, com a origem de cada valor
-│   ├── ui/                    diagrama SVG, gráficos, painéis, janelas e exportação PNG
+│   ├── ui/                    diagrama SVG, gráficos, painéis, janelas, exportação (PNG, CSV, .zip), tutorial guiado e tradutor
+│   ├── i18n/                  dicionários en, es, de e zh (gerados por tools/i18n-build.js)
 │   └── app.js                 controlador da interface e reprodução animada
 ├── tests/validation.test.js   validação automática (node --test)
-├── tools/                     relatório de validação e gerador de arquivo único
+├── tools/                     relatório de validação, gerador de arquivo único e ferramentas de tradução
+│   └── i18n/                  modelos em português (keys.json) e traduções numeradas (en, es, de, zh)
 ├── docs/                      guia de uso, metodologia, validação e registro do desenvolvimento
 ├── fontes/                    documentos de base do trabalho
 │   ├── README.md              o que é cada arquivo e normas da Enel referenciadas
@@ -125,6 +135,15 @@ Web-based-Self-Healing-Simulator/
 ```
 
 Os arquivos de `js/core` e `js/data` funcionam tanto no navegador quanto no Node.js, o que permite testar o motor sem a interface.
+
+## Traduções
+
+A interface é escrita em português. Para incluir ou corrigir traduções:
+
+1. `node tools/i18n-harvest-node.js > coleta-node.json` e `node tools/i18n-harvest-ui.js > coleta-ui.json` coletam os modelos de texto (mensagens do motor e todas as telas do site).
+2. `node tools/i18n-keys.js coleta-ui.json coleta-node.json` atualiza `tools/i18n/keys.json` e renumera os arquivos de tradução.
+3. Traduza em `tools/i18n/<idioma>.txt` (uma linha por modelo: número, tabulação, texto; os marcadores `{0}`, `{1}` precisam ser mantidos).
+4. `node tools/i18n-build.js en es de zh` gera `js/i18n/*.js` e confere os marcadores; `npm test` roda os testes do tradutor.
 
 ## Premissas e limitações
 

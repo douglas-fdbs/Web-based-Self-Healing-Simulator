@@ -466,7 +466,7 @@
             } else {
               const dt = rt.dead[Math.min(rt.shot, rt.dead.length - 1)] || 10;
               rt.reclosingAt = round6(now + dt);
-              addLog('79', `${swLabel(rt.sw)}: tempo morto de ${dt.toFixed(1)} s até o religamento ${rt.shot + 1} de ${rt.ops.length - 1}.`, { dev: rt.sw });
+              addLog('79', `${swLabel(rt.sw)}: tempo morto de ${dt.toFixed(1).replace('.', ',')} s até o religamento ${rt.shot + 1} de ${rt.ops.length - 1}.`, { dev: rt.sw });
               push(now + dt, 'reclose', { relay: rt.id });
             }
           }

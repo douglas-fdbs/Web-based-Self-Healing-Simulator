@@ -13,6 +13,15 @@
   /** Tempo de evento: ms quando < 10 s, senão segundos. */
   const evt = (t) => (t < 10 ? `${NF[3].format(t)} s` : `${NF[2].format(t)} s`);
 
+  // Os painéis usam append(..., condição ? elemento : null). O append nativo
+  // escreveria "null" como texto; aqui null, undefined e false são ignorados.
+  if (typeof Element !== 'undefined' && !Element.prototype.append.__shSafe) {
+    const nativeAppend = Element.prototype.append;
+    const safe = function (...nodes) { return nativeAppend.apply(this, nodes.filter((n) => n != null && n !== false)); };
+    safe.__shSafe = true;
+    Element.prototype.append = safe;
+  }
+
   function el(tag, attrs = {}, ...children) {
     const e = document.createElement(tag);
     Object.entries(attrs || {}).forEach(([k, v]) => {

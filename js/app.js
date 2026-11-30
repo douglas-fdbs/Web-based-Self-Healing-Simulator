@@ -29,7 +29,8 @@
     stuck: new Set(),
     sel: null,
     faultCfg: { x: 0.5, type: '3F', rf: 0, temporary: false },
-    mode: 'base',
+    mode: 'manual',
+    lastMain: 'manual',
     tool: 'fault', // inserção manual: fault | switch | stuck
     infoTab: 'passos',
     panelOpen: false,
@@ -349,6 +350,7 @@
   // ------------------------------------------------------------- montagem da tela
   app.setMode = (m) => {
     app.mode = m;
+    if (m === 'base' || m === 'manual') app.lastMain = m;
     if (m !== 'manual') app.diagram.setSelection(app.sel);
     app.renderAll();
     window.scrollTo({ top: 0 });
@@ -630,6 +632,7 @@
       // segundo) e avanço rápido nos tempos mortos (6 s por segundo), com uma
       // pausa curta em cada evento. As outras velocidades multiplicam essa base.
       const k = app.speed;
+      if (app.prefs.timing === 'real') { app.pt += dt * k; return; }
       if (this.hold > 0) { this.hold -= dt; return; }
       const snaps = this.res.snaps;
       const next = this.idx + 1 < snaps.length ? snaps[this.idx + 1].t : null;
@@ -728,10 +731,43 @@
     });
   }
 
+  // ------------------------------------------------------------- preferências
+  // idioma, unidades, tamanho das fontes e ritmo da reprodução
+  const PREF_KEY = 'aqz-sh-prefs';
+  const PREF_DEFAULTS = { lang: 'pt', units: 'auto', uiFont: 'md', dgFont: 'md', timing: 'didactic' };
+  app.prefs = Object.assign({}, PREF_DEFAULTS);
+  function applyPrefs() {
+    const p = app.prefs;
+    const root = document.documentElement;
+    root.dataset.uiFont = p.uiFont;
+    root.dataset.dgFont = p.dgFont;
+    if (SH.i18n) SH.i18n.configure({ lang: p.lang, units: p.units });
+    const sel = $('langSel');
+    if (sel) sel.value = p.lang;
+  }
+  app.setPref = (k, v) => {
+    app.prefs[k] = v;
+    SH.ui.storeSet(PREF_KEY, app.prefs);
+    applyPrefs();
+    if (k === 'timing') player.hold = 0;
+    app.renderAll();
+    SH.ui.windows.refresh();
+  };
+  function tccHref() {
+    const rel = 'fontes/' + encodeURIComponent('TCC_MarioSergio_2015_pós defesa (revisão 3).pdf');
+    const local = location.protocol === 'file:' || /github\.io$|^localhost$|^127\./.test(location.hostname);
+    return local ? rel : `https://douglas-fdbs.github.io/Web-based-Self-Healing-Simulator/${rel}`;
+  }
+
   // ------------------------------------------------------------- inicialização
   function init() {
     loadOptions();
     initTheme();
+    Object.assign(app.prefs, SH.ui.storeGet(PREF_KEY, {}) || {});
+    applyPrefs();
+    $('langSel').addEventListener('change', (e) => app.setPref('lang', e.target.value));
+    $('lnkTcc').href = tccHref();
+    $('btnHelp').addEventListener('click', () => SH.ui.tour && SH.ui.tour.welcome(app, true));
     app.speed = Number(SH.ui.storeGet('aqz-sh-speed', 1)) || 1;
     if (!(app.speed >= 0.25 && app.speed <= 5)) app.speed = 1;
     $('btnPng').addEventListener('click', () => exportPng());
@@ -740,7 +776,7 @@
       if (e.target.closest('input, select, textarea, button')) return;
       if (e.code === 'Space') { e.preventDefault(); togglePlay(); }
       if (e.key === 'Escape') {
-        if (app.mode === 'config' || app.mode === 'tutorial') app.setMode('base');
+        if (app.mode === 'config' || app.mode === 'tutorial') app.setMode(app.lastMain);
         else app.select(null);
       }
     });
@@ -748,6 +784,7 @@
     loadScenario('tcc2015');
     app.renderAll();
     requestAnimationFrame(loop);
+    if (SH.ui.tour) SH.ui.tour.autoStart(app);
     window.AQZ = app; // acesso pelo console do navegador
   }
 
