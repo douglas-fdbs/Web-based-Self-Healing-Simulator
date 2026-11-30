@@ -1179,4 +1179,14 @@
 "Em Ref. FT = {0} A: retaguarda {1} apresenta Δt = {2} ms (margem estreita sem GOOSE SL).",
 "Em Ref. {0} = {1} A: retaguarda {2} apresenta Δt = {3} ms (margem estreita sem GOOSE SL).",
 "Trip remoto por {0} (retaguarda prevista no esquema): {1} em {2} s.",
-"Trip remoto por {0} (retaguarda prevista no esquema): {1} em {2} ms."]
+"Trip remoto por {0} (retaguarda prevista no esquema): {1} em {2} ms.",
+"abriu",
+"fechou",
+"SRA: abrir",
+"SRA: fechar",
+"SL = {0} · perdida",
+"{0}: trip remoto · perdida",
+"SL = {0} (bloqueio) · perdida",
+"SL = {0} · {1} ms",
+"{0}: trip remoto · {1} ms",
+"SL = {0} (bloqueio) · {1} ms"]

@@ -27,7 +27,9 @@ const EXTRA = [
   'Em Icc (FTm) = {0} A: retaguarda {1} apresenta Δt = {2} ms (margem estreita sem GOOSE SL).', 'Atuação: {0} ({1} s)', '{0} (NA)', '{0} (NA), {1} (NA)',
   // falha de disjuntor pelo menu Proteção: variantes com tempo em segundos
   'Trip remoto por {0} (retaguarda prevista no esquema): {1} em {2} ms.', 'Trip remoto por {0} (retaguarda prevista no esquema): {1} em {2} s.',
-  'falha {0} ({1} s)', 'deu trip pelo {0} em {1} s, mas o disjuntor não abriu ({2} = {3}): falha de disjuntor simulada.',
+  'falha {0} ({1} s)',
+  // rótulos das animações do diagrama (GOOSE, comandos do SRA, mudança de estado)
+  'SL = {0} (bloqueio) · {1} ms', 'SL = {0} · {1} ms', '{0}: trip remoto · {1} ms', 'SL = {0} (bloqueio) · perdida', 'SL = {0} · perdida', '{0}: trip remoto · perdida', 'SRA: abrir', 'SRA: fechar', 'abriu', 'fechou', 'deu trip pelo {0} em {1} s, mas o disjuntor não abriu ({2} = {3}): falha de disjuntor simulada.',
 ];
 const UNIT = '(?:A|ms|s|pu|Ω|kV|MVA|km|m|mm|%|x|kA|Hz|V|°)';
 function trivial(t) {

@@ -779,9 +779,10 @@
       let i = 0;
       while (i + 1 < this.res.snaps.length && this.res.snaps[i + 1].t <= t + 1e-9) i++;
       this.idx = i;
-      this.logPtr = this.res.log.findIndex((e) => e.t > t);
+      // no instante zero os eventos ficam para o play (o GOOSE enviado em t = 0 também anima)
+      this.logPtr = t <= 1e-9 ? 0 : this.res.log.findIndex((e) => e.t > t);
       if (this.logPtr < 0) this.logPtr = this.res.log.length;
-      this.goosePtr = this.res.goose.findIndex((g) => g.tSend > t);
+      this.goosePtr = t <= 1e-9 ? 0 : this.res.goose.findIndex((g) => g.tSend > t);
       if (this.goosePtr < 0) this.goosePtr = this.res.goose.length;
       app.diagram.clearGoose();
       app.diagram.render(this.res.snaps[i]);
@@ -810,12 +811,20 @@
     },
     frame(force) {
       const res = this.res;
-      // efeitos dos eventos atravessados
-      while (this.logPtr < res.log.length && res.log[this.logPtr].t <= app.pt + 1e-9) {
+      // efeitos dos eventos atravessados (parado em t = 0, ficam para o play)
+      const atStart = force && app.pt <= 1e-9 && !this.playing;
+      while (!atStart && this.logPtr < res.log.length && res.log[this.logPtr].t <= app.pt + 1e-9) {
         const e = res.log[this.logPtr++];
-        if (!force && (e.cat === 'trip' || e.cat === 'disjuntor') && e.dev) app.diagram.flash(e.dev);
+        if (force || !e.dev) continue;
+        if (e.cat === 'trip') app.diagram.flash(e.dev);
+        else if (e.cat === 'disjuntor') app.diagram.flash(e.dev, /fechou/.test(e.text) ? 'close' : /abriu/.test(e.text) ? 'open' : null);
+        else if (e.cat === 'sra' && /^(Abrir|Fechar|Religar)\b/.test(e.text)) {
+          // comando do SRA: parte do relé que detectou a falta (o primeiro a dar trip)
+          const src = res.log.find((x) => x.cat === 'trip' && x.dev && x.el !== 'REMTRIP');
+          app.diagram.command(e.dev, /^Abrir/.test(e.text) ? 'open' : 'close', src ? src.dev : null, Math.max(250, 900 / app.speed));
+        }
       }
-      while (this.goosePtr < res.goose.length && res.goose[this.goosePtr].tSend <= app.pt + 1e-9) {
+      while (!atStart && this.goosePtr < res.goose.length && res.goose[this.goosePtr].tSend <= app.pt + 1e-9) {
         const g = res.goose[this.goosePtr++];
         if (!force) app.diagram.goose(g, Math.max(250, 900 / app.speed));
       }

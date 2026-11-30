@@ -1147,5 +1147,15 @@
   "deu trip pelo {0} em {1} s, mas o disjuntor não abriu ({2} = {3}): falha de disjuntor simulada.": "dio trip por el {0} en {1} s, pero el interruptor no abrió ({2} = {3}): falla de interruptor simulada.",
   "deu trip pelo {0} em {1} ms, mas o disjuntor não abriu ({2} = {3}): falha de disjuntor simulada.": "dio trip por el {0} en {1} ms, pero el interruptor no abrió ({2} = {3}): falla de interruptor simulada.",
   "Trip remoto por {0} (retaguarda prevista no esquema): {1} em {2} s.": "Trip remoto por {0} (respaldo previsto en el esquema): {1} en {2} s.",
+  "SL = {0} (bloqueio) · {1} ms": "SL = {0} (bloqueo) · {1} ms",
+  "SL = {0} · {1} ms": "SL = {0} · {1} ms",
+  "{0}: trip remoto · {1} ms": "{0}: trip remoto · {1} ms",
+  "SL = {0} (bloqueio) · perdida": "SL = {0} (bloqueo) · perdido",
+  "SL = {0} · perdida": "SL = {0} · perdido",
+  "{0}: trip remoto · perdida": "{0}: trip remoto · perdido",
+  "SRA: abrir": "SRA: abrir",
+  "SRA: fechar": "SRA: cerrar",
+  "abriu": "abrió",
+  "fechou": "cerró",
   });
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -650,5 +650,15 @@
   "deu trip pelo {0} em {1} ms, mas o disjuntor não abriu ({2} = {3}): falha de disjuntor simulada.": "由 {0} 在 {1} ms 跳闸, 但断路器未分闸 ({2} = {3}): 模拟断路器失灵。",
   "Trip remoto por {0} (retaguarda prevista no esquema): {1} em {2} s.": "由 {0} 远方跳闸 (方案中预设的后备): {1} 于 {2} s。",
   "Trip remoto por {0} (retaguarda prevista no esquema): {1} em {2} ms.": "由 {0} 远方跳闸 (方案中预设的后备): {1} 于 {2} ms。",
+  "SL = {0} (bloqueio) · {1} ms": "SL = {0} (闭锁) · {1} ms",
+  "SL = {0} · {1} ms": "SL = {0} · {1} ms",
+  "{0}: trip remoto · {1} ms": "{0}: 远方跳闸 · {1} ms",
+  "SL = {0} (bloqueio) · perdida": "SL = {0} (闭锁) · 丢失",
+  "SL = {0} · perdida": "SL = {0} · 丢失",
+  "{0}: trip remoto · perdida": "{0}: 远方跳闸 · 丢失",
+  "SRA: abrir": "SRA: 分闸",
+  "SRA: fechar": "SRA: 合闸",
+  "abriu": "已分闸",
+  "fechou": "已合闸",
   });
 })(typeof window !== 'undefined' ? window : globalThis);

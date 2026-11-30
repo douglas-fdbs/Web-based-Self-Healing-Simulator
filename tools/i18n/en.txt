@@ -1146,3 +1146,13 @@ E	Fase-terra mínima (FTm, Rc = 100 Ω)	Minimum phase-to-ground (FTm, Rc = 100 �
 1168	tripped by {0} in {1} s, but the breaker did not open ({2} = {3}): simulated breaker failure.
 1169	tripped by {0} in {1} ms, but the breaker did not open ({2} = {3}): simulated breaker failure.
 1180	Remote trip by {0} (backup foreseen in the scheme): {1} in {2} s.
+1191	SL = {0} (block) · {1} ms
+1189	SL = {0} · {1} ms
+1190	{0}: remote trip · {1} ms
+1188	SL = {0} (block) · lost
+1186	SL = {0} · lost
+1187	{0}: remote trip · lost
+1184	SRA: open
+1185	SRA: close
+1182	opened
+1183	closed

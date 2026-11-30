@@ -648,3 +648,13 @@ E	Fase-terra mínima (FTm, Rc = 100 Ω)	Minimaler Erdschluss (FTm, Rc = 100 Ω)
 1169	löste durch {0} in {1} ms aus, aber der Schalter öffnete nicht ({2} = {3}): simulierter Schalterversager.
 1180	Fernauslösung durch {0} (im Schema vorgesehene Reserve): {1} in {2} s.
 1181	Fernauslösung durch {0} (im Schema vorgesehene Reserve): {1} in {2} ms.
+1191	SL = {0} (Sperre) · {1} ms
+1189	SL = {0} · {1} ms
+1190	{0}: Fernauslösung · {1} ms
+1188	SL = {0} (Sperre) · verloren
+1186	SL = {0} · verloren
+1187	{0}: Fernauslösung · verloren
+1184	SRA: öffnen
+1185	SRA: schließen
+1182	geöffnet
+1183	geschlossen

@@ -650,5 +650,15 @@
   "deu trip pelo {0} em {1} ms, mas o disjuntor não abriu ({2} = {3}): falha de disjuntor simulada.": "löste durch {0} in {1} ms aus, aber der Schalter öffnete nicht ({2} = {3}): simulierter Schalterversager.",
   "Trip remoto por {0} (retaguarda prevista no esquema): {1} em {2} s.": "Fernauslösung durch {0} (im Schema vorgesehene Reserve): {1} in {2} s.",
   "Trip remoto por {0} (retaguarda prevista no esquema): {1} em {2} ms.": "Fernauslösung durch {0} (im Schema vorgesehene Reserve): {1} in {2} ms.",
+  "SL = {0} (bloqueio) · {1} ms": "SL = {0} (Sperre) · {1} ms",
+  "SL = {0} · {1} ms": "SL = {0} · {1} ms",
+  "{0}: trip remoto · {1} ms": "{0}: Fernauslösung · {1} ms",
+  "SL = {0} (bloqueio) · perdida": "SL = {0} (Sperre) · verloren",
+  "SL = {0} · perdida": "SL = {0} · verloren",
+  "{0}: trip remoto · perdida": "{0}: Fernauslösung · verloren",
+  "SRA: abrir": "SRA: öffnen",
+  "SRA: fechar": "SRA: schließen",
+  "abriu": "geöffnet",
+  "fechou": "geschlossen",
   });
 })(typeof window !== 'undefined' ? window : globalThis);

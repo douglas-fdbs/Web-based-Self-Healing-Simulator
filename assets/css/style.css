@@ -697,3 +697,28 @@ a.btn { text-decoration: none; color: var(--ink); }
 #baseType { max-width: 140px; }
 @media (max-width: 1560px) { .tb-menu-btn.prot .tb-menu-lbl { display: none; } }
 .tb-ico svg { fill: none; stroke: currentColor; }
+
+/* Seta das mensagens GOOSE e comandos do SRA (abrir em verde, fechar em vermelho, como os estados das chaves) */
+.goose-arrow.sl { fill: var(--goose-sl); }
+.goose-arrow.bf { fill: var(--goose-bf); }
+.goose-arc.cmd-open { stroke: var(--open); }
+.goose-arc.cmd-close { stroke: var(--closed); }
+.goose-arrow.cmd-open, .goose-dot.cmd-open { fill: var(--open); }
+.goose-arrow.cmd-close, .goose-dot.cmd-close { fill: var(--closed); }
+.goose-lab.cmd-open { fill: var(--open); }
+.goose-lab.cmd-close { fill: var(--closed); }
+.goose-chip.cmd-open rect { stroke: var(--open); }
+.goose-chip.cmd-close rect { stroke: var(--closed); }
+.goose-ring.cmd-open { stroke: var(--open); }
+.goose-ring.cmd-close { stroke: var(--closed); }
+.goose-arc.cmd-open, .goose-arc.cmd-close { animation: flow .8s linear infinite; }
+/* pulso e rótulo quando um disjuntor muda de estado */
+.sw-fx { pointer-events: none; }
+.sw-pulse { fill: none; stroke-width: 2.5; transform-box: fill-box; transform-origin: center; animation: goose-ring 1s ease-out forwards; }
+.sw-pulse.open { stroke: var(--open); }
+.sw-pulse.close { stroke: var(--closed); }
+.sw-tag { font-family: var(--font-mono); font-size: 10px; font-weight: 700; paint-order: stroke; stroke: var(--panel); stroke-width: 3px; animation: sw-tag 1.4s ease-out forwards; }
+.sw-tag.open { fill: var(--open); }
+.sw-tag.close { fill: var(--closed); }
+@keyframes sw-tag { 0% { opacity: 0; transform: translateY(4px); } 15% { opacity: 1; transform: none; } 75% { opacity: 1; } 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .sw-pulse, .sw-tag, .goose-arc.cmd-open, .goose-arc.cmd-close { animation: none; } }
