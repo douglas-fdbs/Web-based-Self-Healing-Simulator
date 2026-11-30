@@ -28,8 +28,9 @@
     options: null,
     stuck: new Set(),
     sel: null,
-    faultCfg: { x: 0.5, type: '3F', rf: 0, temporary: false },
-    baseCfg: { type: '3F', temporary: false }, // faltas base: tipo e regime, como no simulador da Equipe 2
+    // temporary: 0 = permanente; n = falta temporária que se extingue no n-ésimo tempo morto
+    faultCfg: { x: 0.5, type: '3F', rf: 0, temporary: 0 },
+    baseCfg: { type: '3F', temporary: 0 }, // faltas base: tipo e regime, como no simulador da Equipe 2
     mode: 'manual',
     lastMain: 'manual',
     tool: 'fault', // inserção manual: fault | switch | stuck
@@ -188,12 +189,24 @@
     player.load(res, false);
   }
 
-  function runInput(input) {
+  function runInput(input, fromState, fromCause) {
     if (!player.atEnd()) player.toEnd();
-    const base = app.currentState();
+    const base = fromState || app.currentState();
+    const cause0 = fromState ? fromCause : app.cause;
+    // Falha de disjuntor pelo menu Proteção (como no simulador da Equipe 2): trava o
+    // disjuntor do relé que atuaria (52A = 1); o 50BF manda o trip remoto à retaguarda
+    if (app.autoStuck) { app.stuck.delete(app.autoStuck); app.autoStuck = null; }
+    if (app.options.bfSim && (input.script || []).some((x) => x.type === 'fault')) {
+      const st0 = JSON.parse(JSON.stringify(base));
+      Object.entries(st0.sw).forEach(([id, sw]) => { sw.stuck = app.stuck.has(id); });
+      const pre = SH.simulator.run(app.model, Object.assign({ state: st0, stuck: [...app.stuck], options: app.options, cause: cause0 }, input));
+      const tr = pre.log.find((e) => e.cat === 'trip' && e.dev && e.el !== 'REMTRIP');
+      if (tr && !app.stuck.has(tr.dev)) { app.stuck.add(tr.dev); app.autoStuck = tr.dev; }
+    }
     // a falha de abertura vem sempre da marcação visível do usuário
     Object.entries(base.sw).forEach(([id, sw]) => { sw.stuck = app.stuck.has(id); });
-    const full = Object.assign({ state: base, stuck: [...app.stuck], options: app.options, cause: app.cause }, input);
+    const full = Object.assign({ state: base, stuck: [...app.stuck], options: app.options, cause: cause0 }, input);
+    app.causeBefore = full.cause;
     const res = SH.simulator.run(app.model, full);
     app.cause = res.siapCause;
     app.panelOpen = true;
@@ -204,7 +217,58 @@
     return res;
   }
 
-  app.applyFault = (spec, temporary) => runInput({ script: [{ t: 0, type: 'fault', spec, temporary }] });
+  app.applyFault = (spec, temporary) => runInput({ script: [{ t: 0, type: 'fault', spec, temporary: spec.kind === 'segment' ? app.tempFor(spec.seg, temporary) : 0 }] });
+
+  /** Ciclo de religamento do relé que atua numa falta no trecho (para o menu do regime). */
+  app.faultCaps = (segId) => {
+    const model = app.model;
+    if (!segId || !model.segments[segId]) return null;
+    let sw = null;
+    const res = app.result;
+    if (res && !res.idle) {
+      const i = res.snaps.findIndex((sn) => sn.fault);
+      const sp = i >= 0 ? res.snaps[i].fault.spec : null;
+      if (sp && sp.kind === 'segment' && sp.seg === segId) {
+        const tr = res.log.find((e) => e.cat === 'trip' && e.dev && e.el !== 'REMTRIP');
+        if (tr && model.switches[tr.dev] && model.switches[tr.dev].relay) sw = tr.dev;
+      }
+    }
+    const topo = N.analyze(model, app.currentState());
+    if (!sw) {
+      const info = topo.seg[segId];
+      const up = info && info.energized ? N.protectiveDevicesUpstream(model, topo, info.up) : [];
+      sw = up[0] || null;
+    }
+    if (!sw) return { seg: segId, sw: null, recloses: 3, dead: [] };
+    const PR = SH.protection;
+    const cfg = model.relays[model.switches[sw].relay];
+    const up = topo.sw[sw] ? topo.sw[sw].up : null;
+    const group = PR.selectGroup(cfg, up, app.siapCtx());
+    const ops = PR.opsOf(cfg, group);
+    const d = PR.deadOf(cfg, group);
+    const dead = Array.isArray(d) ? d : new Array(Math.max(0, ops.length - 1)).fill(d || 10);
+    const c = PR.cycleOf(cfg, group);
+    return { seg: segId, sw, label: app.swLabel(sw), cycle: typeof c === 'string' ? c : PR.cycleLabel(ops), recloses: Math.max(0, ops.length - 1), dead };
+  };
+  // regime efetivo: a extinção no n-ésimo religamento só vale se o relé religar n vezes
+  app.tempFor = (segId, n) => {
+    const v = n === true ? 1 : Number(n) || 0;
+    if (!v) return 0;
+    const caps = app.faultCaps(segId);
+    return caps && v > caps.recloses ? 0 : v;
+  };
+  /** Refaz a simulação atual com as opções e o regime escolhidos (caso base ou última falta inserida). */
+  app.rerun = () => {
+    const ex = app.activeCase && SH.labs.examples.find((e) => e.id === app.activeCase);
+    if (ex) return app.runExample(ex);
+    const res = app.result;
+    if (!res || res.idle || res.test) return app.renderAll();
+    const i = res.snaps.findIndex((sn) => sn.fault);
+    if (i < 0) return app.renderAll();
+    const spec = res.snaps[i].fault.spec;
+    const st = app.stateFromSnap(res.snaps[Math.max(0, i - 1)]);
+    runInput({ script: [{ t: 0, type: 'fault', spec, temporary: spec.kind === 'segment' ? app.tempFor(spec.seg, app.faultCfg.temporary) : 0 }] }, st, app.causeBefore);
+  };
   app.manual = (sw, action) => runInput({ script: [{ t: 0, type: action, sw }] });
   app.sourceLoss = (id) => runInput({ script: [{ t: 0, type: 'sourceLoss', source: id }] });
   app.sourceOn = (id) => runInput({ script: [{ t: 0, type: 'sourceOn', source: id }] });
@@ -236,7 +300,7 @@
     app.activeCase = ex.id;
     if (ex.fault) {
       const f = ex.std ? Object.assign({}, ex.fault, { type: app.baseCfg.type }) : ex.fault;
-      const temporary = ex.std ? app.baseCfg.temporary : !!ex.temporary;
+      const temporary = ex.std ? app.baseCfg.temporary : (ex.temporary ? 1 : 0);
       app.faultCfg.type = f.type || '3F';
       if (ex.fault.kind === 'segment') {
         app.faultCfg.x = ex.fault.x;
@@ -441,6 +505,89 @@
   }
   document.addEventListener('click', () => document.querySelectorAll('.speed-pop').forEach((p) => { p.hidden = true; }));
 
+  // ---------- menus da barra (como no simulador da Equipe 2): proteção e regime da falta
+  const ICON_SHIELD = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>';
+  const ICON_CLOCK = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><polyline points="12 7 12 12 15 14"></polyline></svg>';
+  const CARET = '<svg class="tb-caret" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>';
+  const iconSpan = (html) => { const sp = el('span', { class: 'tb-ico', 'aria-hidden': 'true' }); sp.innerHTML = html; return sp; };
+  // menu suspenso; app.openMenu guarda qual fica aberto depois de redesenhar a barra
+  function tbMenu(id, icon, label, title, buildItems, extraCls) {
+    const wrap = el('div', { class: 'tb-menu' });
+    const btn = el('button', { type: 'button', class: `btn tb-menu-btn ${extraCls || ''}`, 'aria-haspopup': 'true', 'aria-expanded': 'false', title },
+      iconSpan(icon), el('span', { class: 'tb-menu-lbl', text: label }), iconSpan(CARET));
+    const pop = el('div', { class: 'tb-pop', hidden: true, role: 'menu' });
+    const open = (on) => {
+      document.querySelectorAll('.tb-pop, .speed-pop').forEach((p) => { if (p !== pop) p.hidden = true; });
+      document.querySelectorAll('.tb-menu-btn').forEach((b) => { if (b !== btn) { b.classList.remove('open'); b.setAttribute('aria-expanded', 'false'); } });
+      pop.hidden = !on;
+      btn.classList.toggle('open', on);
+      btn.setAttribute('aria-expanded', on ? 'true' : 'false');
+      app.openMenu = on ? id : null;
+      if (on) {
+        pop.innerHTML = '';
+        pop.append(...buildItems());
+        pop.style.left = '0px';
+        const r = pop.getBoundingClientRect();
+        if (r.right > window.innerWidth - 8) pop.style.left = `${window.innerWidth - 8 - r.right}px`;
+      }
+    };
+    btn.addEventListener('click', (e) => { e.stopPropagation(); open(pop.hidden); });
+    pop.addEventListener('click', (e) => e.stopPropagation());
+    wrap.append(btn, pop);
+    if (app.openMenu === id) requestAnimationFrame(() => open(true));
+    return wrap;
+  }
+  const menuHead = (text) => el('div', { class: 'tb-pop-head', text });
+  const menuSep = () => el('div', { class: 'tb-pop-sep' });
+  function menuItem(title, sub, right, active, onclick) {
+    return el('button', { type: 'button', role: 'menuitem', class: `tb-pop-item${active ? ' active' : ''}`, onclick },
+      el('span', { class: 'tb-pop-row' }, el('span', { class: 'tb-pop-title', text: title }), right),
+      el('span', { class: 'tb-pop-sub', text: sub }));
+  }
+  function protMenu() {
+    const o = app.options;
+    const pill = (on, warn) => el('span', { class: `tb-pill${on ? (warn ? ' on warn' : ' on') : ''}`, text: on ? 'ON' : 'OFF' });
+    const toggle = (fn) => () => { fn(); app.saveOptions(); app.rerun(); };
+    return tbMenu('prot', ICON_SHIELD, 'Proteção', 'Ligar e desligar seletividade lógica, self-healing e 50BF', () => [
+      menuHead('Proteção e automação (TCC)'),
+      menuItem('Seletividade lógica (GOOSE)', 'Bloqueio do instantâneo entre relés em série (50/51); habilita o 50 da proteção de barramento', pill(o.sl), o.sl,
+        toggle(() => { o.sl = !o.sl; o.busInst50 = o.sl; if (!o.sl) o.slBlocks51 = false; })),
+      menuItem('Self-healing (SRA)', 'Isolamento e recomposição automática pelas chaves NA', pill(o.sra), o.sra, toggle(() => { o.sra = !o.sra; })),
+      menuSep(),
+      menuItem('Falha de disjuntor (50BF)', 'Trava o disjuntor do relé que atua (52A = 1): GOOSE BFT e trip remoto da retaguarda em BFD = 200 ms', pill(!!o.bfSim, true), !!o.bfSim,
+        toggle(() => { o.bfSim = !o.bfSim; if (o.bfSim) o.bf = true; })),
+    ], 'prot');
+  }
+  const ORD = ['', '1º', '2º', '3º'];
+  function regimeMenu(cfg, seg, after) {
+    const caps = seg ? app.faultCaps(seg) : null;
+    const max = caps ? caps.recloses : 3;
+    const cur = cfg.temporary > max ? 0 : cfg.temporary || 0;
+    const short = cur ? `Temp. (${ORD[cur]} relig.)` : 'Permanente';
+    const pick = (n) => () => { cfg.temporary = n; app.openMenu = null; after(); app.renderAll(); };
+    const chk = (on) => el('span', { class: 'tb-check', 'aria-hidden': 'true', text: on ? '✓' : '' });
+    const d = (n) => (caps && caps.dead[n - 1] != null ? fmt.num(caps.dead[n - 1], 1) : null);
+    return tbMenu('regime', ICON_CLOCK, short, 'Falta permanente ou temporária (extinta no ciclo de religamento)', () => {
+      const items = [];
+      items.push(menuHead(caps && caps.sw ? `${caps.seg} · ${caps.label} (${caps.cycle})` : 'Regime da falta'));
+      items.push(max > 0
+        ? menuItem('Permanente (até o bloqueio e o SRA)', `Persiste em todas as ${max} tentativas de religamento`, chk(!cur), !cur, pick(0))
+        : menuItem('Permanente (disparo único)', 'Abertura direta, sem religamento automático', chk(!cur), !cur, pick(0)));
+      for (let n = 1; n <= max; n++) {
+        if (n === 2) { items.push(menuSep(), menuHead(caps && caps.sw ? `Religamentos seguintes (${caps.cycle})` : 'Religamentos seguintes')); }
+        items.push(menuItem(`Temporária (${ORD[n]} religamento)`, d(n) ? `Extingue no ${ORD[n]} tempo morto (${d(n)} s)` : `Extingue no ${ORD[n]} tempo morto`, chk(cur === n), cur === n, pick(n)));
+      }
+      if (caps && caps.sw && max === 0) items.push(el('p', { class: 'tb-pop-note', text: `${caps.label} (${caps.cycle}) não tem religamento automático.` }));
+      if (!seg) items.push(el('p', { class: 'tb-pop-note', text: 'Vale para a próxima falta inserida; as opções seguem o ciclo do relé que atuar.' }));
+      return items;
+    }, cur ? 'is-temp' : '');
+  }
+  document.addEventListener('click', () => {
+    document.querySelectorAll('.tb-pop').forEach((p) => { p.hidden = true; });
+    document.querySelectorAll('.tb-menu-btn').forEach((b) => { b.classList.remove('open'); b.setAttribute('aria-expanded', 'false'); });
+    app.openMenu = null;
+  });
+
   function rerunActive() {
     const ex = app.activeCase && SH.labs.examples.find((e) => e.id === app.activeCase);
     if (ex && ex.std) app.runExample(ex);
@@ -462,9 +609,9 @@
       const typeSel = el('select', { id: 'baseType', 'aria-label': 'Tipo das faltas base', title: 'Tipo das faltas nos trechos' },
         Object.entries(SC.FAULT_TYPES).map(([k, v]) => el('option', { value: k, selected: bc.type === k ? true : null, text: v.label })));
       typeSel.addEventListener('change', () => { bc.type = typeSel.value; rerunActive(); });
-      const temp = el('input', { type: 'checkbox', id: 'baseTemp', checked: bc.temporary ? true : null });
-      temp.addEventListener('change', () => { bc.temporary = temp.checked; rerunActive(); });
-      tb.append(sep(), typeSel, el('label', { class: 'switch', for: 'baseTemp' }, temp, 'Temporária'));
+      const ex = app.activeCase && SH.labs.examples.find((e) => e.id === app.activeCase);
+      const seg = ex && ex.std && ex.fault && ex.fault.kind === 'segment' ? ex.fault.seg : null;
+      tb.append(sep(), typeSel, sep(), protMenu(), sep(), regimeMenu(bc, seg, () => rerunActive()));
       return;
     }
     // Inserção manual
@@ -478,11 +625,10 @@
       typeSel.addEventListener('change', () => { cfg.type = typeSel.value; });
       const rf = el('input', { type: 'number', id: 'faultRf', min: 0, step: 1, value: cfg.rf, title: 'Resistência de falta (Ω)', 'aria-label': 'Resistência de falta em ohms', style: { width: '5.5em' } });
       rf.addEventListener('change', () => { cfg.rf = Math.max(0, Number(rf.value) || 0); });
-      const temp = el('input', { type: 'checkbox', id: 'faultTemp', checked: cfg.temporary ? true : null });
-      temp.addEventListener('change', () => { cfg.temporary = temp.checked; });
-      tb.append(typeSel, el('label', { class: 'field-inline', for: 'faultRf' }, 'Rf (Ω)', rf),
-        el('label', { class: 'switch', for: 'faultTemp' }, temp, 'Temporária'));
-    }
+      const lf = app.result && !app.result.idle && !app.result.test ? app.result.snaps.find((sn) => sn.fault) : null;
+      const seg = lf && lf.fault.spec.kind === 'segment' ? lf.fault.spec.seg : (app.sel && app.sel.type === 'seg' ? app.sel.id : null);
+      tb.append(typeSel, el('label', { class: 'field-inline', for: 'faultRf' }, 'Rf (Ω)', rf), sep(), protMenu(), sep(), regimeMenu(cfg, seg, () => { if (lf) app.rerun(); }));
+    } else tb.append(protMenu());
     const hint = { fault: 'Clique no ponto do trecho onde quer a falta.', switch: 'Clique em um religador para abrir ou fechar, ou no barramento de uma SE para tirá-la de serviço.', stuck: 'Clique em um religador para travar o disjuntor e depois insira uma falta.' }[app.tool];
     tb.append(el('span', { class: 'small muted tb-hint', text: hint }));
   }

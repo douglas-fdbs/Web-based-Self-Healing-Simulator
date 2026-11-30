@@ -27,6 +27,15 @@ const { chromium } = require('playwright');
     await ev(() => { AQZ.logOpen = true; AQZ.logMinor = true; AQZ.setInfoTab('passos'); AQZ.logMinor = false; AQZ.logHidePick = true; AQZ.renderPanel(); AQZ.logHidePick = false; });
     await ev(() => { AQZ.curveMode = 'path'; AQZ.chartKind = 'ground'; AQZ.setInfoTab('falta'); AQZ.curveMode = 'relay'; AQZ.chartKind = null; });
   }
+  // menus da barra (Proteção e regime), falha de disjuntor pelo menu e faltas temporárias
+  const openMenus = async () => { for (let k = 0; k < 2; k++) { await p.click(`.tb-menu-btn >> nth=${k}`).catch(() => {}); await pause(40); await p.mouse.click(2, 2); } };
+  for (const id of cases) { await ev((cid) => { AQZ.setMode('base'); AQZ.runExample(SH.labs.examples.find((e) => e.id === cid)); }, id); await openMenus(); }
+  for (const tmp of [1, 2, 3]) { await ev((n) => { AQZ.baseCfg.temporary = n; AQZ.setMode('base'); AQZ.runExample(SH.labs.examples[0]); AQZ.seek(1e6); AQZ.setInfoTab('passos'); }, tmp); await openMenus(); }
+  await ev(() => { AQZ.baseCfg.temporary = 0; AQZ.options.bfSim = true; AQZ.runExample(SH.labs.examples[0]); AQZ.seek(1e6); ['passos', 'falta', 'trecho'].forEach((t) => AQZ.setInfoTab(t)); });
+  await openMenus();
+  await ev(() => { AQZ.options.bfSim = false; AQZ.runExample(SH.labs.examples[0]); AQZ.seek(1e6); AQZ.coordKind = 'ground'; AQZ.setInfoTab('trecho'); AQZ.coordKind = null; AQZ.openWin('curva'); });
+  await ev(() => { AQZ.setMode('manual'); AQZ.reset(); AQZ.setTool('fault'); }); await openMenus();
+  await ev((cid) => { AQZ.setMode('base'); AQZ.runExample(SH.labs.examples.find((e) => e.id === cid)); AQZ.seek(1e6); }, cases[cases.length - 1]);
   // seleção de elementos (trecho, religador, barramento)
   const els = await ev(() => ({ segs: Object.keys(AQZ.model.segments), sws: Object.keys(AQZ.model.switches), nodes: Object.keys(AQZ.model.nodes) }));
   for (const id of els.segs) await ev((i) => { AQZ.select({ type: 'seg', id: i, x: 0.5 }); AQZ.setInfoTab('trecho'); }, id);

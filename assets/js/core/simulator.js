@@ -156,13 +156,22 @@
       let pathDevs = [];
       if (fault && fault.active) {
         fr = SC.analyzeFault(model, topo, fault.spec);
-        if (fr.energized) {
+        if (fault.temporary && fault.wasOn && !fr.energized) {
+          // a falta temporária se extingue no n-ésimo tempo morto (1 por padrão)
+          fault.wasOn = false;
+          fault.offCount += 1;
+          if (fault.offCount >= fault.clearAfter) {
+            fault.active = false;
+            addLog('falta', fault.clearAfter > 1
+              ? `Falta temporária extinta no ${fault.clearAfter}º tempo morto: o trecho ficou desenergizado.`
+              : 'Falta temporária extinta: o trecho ficou desenergizado durante o tempo morto.');
+            fr = null;
+          }
+        }
+        if (fr && fr.energized) {
           fault.everEnergized = true;
+          fault.wasOn = true;
           pathDevs = N.protectiveDevicesUpstream(model, topo, fr.upNode);
-        } else if (fault.temporary && fault.everEnergized) {
-          fault.active = false;
-          addLog('falta', 'Falta temporária extinta: o trecho ficou desenergizado durante o tempo morto.');
-          fr = null;
         }
       }
       if (fault && fault.active && fr && fr.energized) {
@@ -385,7 +394,8 @@
 
       if (ev.type === 'script') {
         if (d.type === 'fault') {
-          fault = { spec: d.spec, active: true, temporary: !!d.temporary, everEnergized: false };
+          // temporary: false (permanente), true ou 1 (extingue no 1º tempo morto), 2 ou 3 (no 2º ou 3º)
+          fault = { spec: d.spec, active: true, temporary: !!d.temporary, clearAfter: d.temporary === true ? 1 : Math.max(1, Number(d.temporary) || 1), offCount: 0, wasOn: false, everEnergized: false };
           Object.values(relays).forEach((rt) => { rt.everPicked = false; rt.maxI = 0; });
           indicatorPath = null;
           metrics.faultAt = now;

@@ -645,7 +645,34 @@
     const blocks = log.filter((e) => e.cat === 'goose' && / bloqueia /.test(e.text));
     const alerts = log.filter((e) => e.cat === 'alerta');
     const bf = log.filter((e) => e.cat === '50bf');
-    if (first) {
+    // falha de disjuntor com 50BF: o trip não abre e a retaguarda recebe o trip remoto (como no simulador da Equipe 2)
+    const stuckFirst = first && log.some((x) => x.cat === 'alerta' && x.dev === first.dev && Math.abs(x.t - first.t) < 1e-6 && /não abriu/.test(x.text));
+    const bfOwn = first && bf.find((e) => e.dev === first.dev);
+    const remote0 = trips.find((e) => e.el === 'REMTRIP');
+    if (first && stuckFirst && bfOwn && remote0) {
+      const gBf = log.find((e) => e.cat === 'goose' && e.dev === first.dev && /50BF/.test(e.text));
+      const lockR = log.find((e) => e.cat === 'bloqueio' && e.dev === remote0.dev);
+      const bfdMs = (app.options.bfd || 0.2) * 1000;
+      const rName = devName(app, first.dev);
+      const bName = devName(app, remote0.dev);
+      steps.push({
+        title: 'Detecção e trip (50/51)', t: first.t, st: [`falha 52 (${tSince(app, first.t)})`, 'crit'],
+        body: el('div', { class: 'stack', style: { gap: '4px' } },
+          el('p', { class: 'small' }, el('b', { text: rName }), ` deu trip pelo ${EL_SHORT[first.el] || first.el} em ${tSince(app, first.t)}, mas o disjuntor não abriu (52A = 1): falha de disjuntor simulada.`),
+          blocks.length ? el('p', { class: 'small' }, el('b', { text: 'Seletividade lógica: ' }), [...new Set(blocks.map((e) => e.text.replace(/^.*: /, '').replace(' (seletividade lógica).', '')))].join('; ')) : null),
+      });
+      const nodes = [
+        { kind: 'lock', title: `Trip ${rName}`, sub: tSince(app, first.t), t: first.t },
+        { kind: 'trip', title: 'Temporiz. 50BF', sub: `BFD ${fmt.num(bfdMs, 0)} ms`, t: bfOwn.t },
+        { kind: 'trip', title: 'GOOSE BFT', sub: 'REMTRIP', t: gBf ? gBf.t : bfOwn.t },
+        { kind: 'lock', title: `Abre ${bName}`, sub: tSince(app, remote0.t), t: lockR ? lockR.t : remote0.t },
+      ];
+      steps.push({
+        title: 'Falha de disjuntor (50BF)', t: bfOwn.t, st: [`BFD ${fmt.num(bfdMs, 0)} ms`, 'crit'],
+        body: el('div', { class: 'stack', style: { gap: '6px' } }, cycleSnake(app, nodes),
+          el('p', { class: 'small', text: `Com o disjuntor de ${rName} travado (52A = 1), o 50BF espera BFD e o GOOSE BFT manda o trip remoto para ${bName}, que abre e fica bloqueado: o religamento (79) não acontece.` })),
+      });
+    } else if (first) {
       const firstWave = trips.filter((e) => e.t <= first.t + 0.4 && e.el !== 'REMTRIP');
       const remote = trips.filter((e) => e.el === 'REMTRIP');
       steps.push({

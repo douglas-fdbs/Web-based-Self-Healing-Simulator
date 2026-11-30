@@ -52,8 +52,8 @@ O site abre em **Inserção manual**, só com o diagrama e as ferramentas. Ao es
 
 | Modo | O que faz |
 |---|---|
-| **Faltas base** | Faltas prontas na barra, como no simulador da Equipe 2: T1 (exemplo de recomposição do estudo), T2, T5, T8, T12 (recomposição parcial) e T16, todas na barra do fim do trecho (os pontos da tabela de curtos do TCC), com o tipo e o regime (permanente ou temporária) escolhidos ao lado. Também fase-terra mínima em T5, perda da SE ESB e falta na barra AQZ. Passe o mouse sobre o botão para ver o que acontece. |
-| **Inserção manual** | Três ferramentas. **Inserir falta**: escolha tipo, resistência e se é temporária, e clique no ponto do trecho (ou no barramento da SE Aquiraz); a simulação começa na hora. **Manobrar chaves**: clique em um religador para abrir ou fechar, ou no barramento de uma SE para tirá-la ou devolvê-la ao serviço. **Falha de disjuntor**: clique em um religador para travar o disjuntor (o relé dá trip, mas ele não abre) e depois insira uma falta. |
+| **Faltas base** | Faltas prontas na barra, como no simulador da Equipe 2: T1 (exemplo de recomposição do estudo), T2, T5, T8, T12 (recomposição parcial) e T16, todas na barra do fim do trecho (os pontos da tabela de curtos do TCC), com o tipo escolhido ao lado. Também fase-terra mínima em T5, perda da SE ESB e falta na barra AQZ. Passe o mouse sobre o botão para ver o que acontece. Depois do tipo vêm dois menus, como no simulador da Equipe 2. **Proteção** liga e desliga a seletividade lógica (GOOSE, que também habilita o 50 da proteção de barramento), o self-healing (SRA) e a falha de disjuntor (50BF), que trava o disjuntor do relé que atua e mostra o trip remoto da retaguarda no lugar do ciclo de religamento. O menu do regime (**Permanente**) oferece a falta permanente ou temporária extinta no 1º, 2º ou 3º tempo morto, conforme o ciclo do relé que atua. Mudar uma opção refaz a simulação. |
+| **Inserção manual** | Três ferramentas. **Inserir falta**: escolha tipo e resistência, os menus **Proteção** e de regime (os mesmos das faltas base) e clique no ponto do trecho (ou no barramento da SE Aquiraz); a simulação começa na hora. **Manobrar chaves**: clique em um religador para abrir ou fechar, ou no barramento de uma SE para tirá-la ou devolvê-la ao serviço. **Falha de disjuntor**: clique em um religador para travar o disjuntor (o relé dá trip, mas ele não abre) e depois insira uma falta. |
 | **Configurações** | Esquema de proteção (Convencional ou IEC 61850), self-healing, camadas visuais, idioma, unidades de comprimento (automático, metros, quilômetros ou inglesas), fonte da interface e dos diagramas, ritmo da animação (didático ou tempo real), conjunto de ajustes (do estudo ou de campo), funções IEC 61850 (seletividade lógica, 50BF, instantâneo da barra, bloqueio estendido ao 51, qualidade da mensagem, latência, BFD, somador, perda de mensagens) e parâmetros da simulação. |
 | **Tutoriais** | Só informação de ajuda, em nove tópicos com Anterior e Próximo: visão geral da rede, como usar, proteção de sobrecorrente, religamento, IEC 61850, self-healing, ensaios de laboratório, dados da rede e validação (estruturas, cabos, curtos, TCs) e fontes. O que é configurável fica em Configurações. |
 
@@ -74,7 +74,7 @@ O site abre em **Inserção manual**, só com o diagrama e as ferramentas. Ao es
 ### Roteiro 2. Falta em qualquer ponto
 
 1. Abra **Inserção manual** e mantenha **Inserir falta**.
-2. Escolha o tipo (trifásica, bifásica, fase-terra ou fase-terra mínima com Rc = 100 Ω), a resistência e, se quiser, **Temporária**.
+2. Escolha o tipo (trifásica, bifásica, fase-terra ou fase-terra mínima com Rc = 100 Ω), a resistência e, se quiser, a falta temporária no menu do regime.
 3. Clique no ponto do trecho. **Informações da falta** mostra as correntes de curto no ponto e a curva do relé; **Trecho da rede**, o coordenograma do alimentador.
 
 ### Roteiro 3. Convencional x IEC 61850
@@ -84,6 +84,8 @@ O site abre em **Inserção manual**, só com o diagrama e as ferramentas. Ao es
 3. **⟲**, troque o esquema para **IEC 61850** e repita: RS4 bloqueia 21I5 por GOOSE e só RS4 abre. O botão **GOOSE** lista as mensagens.
 
 ### Roteiro 4. Falha de disjuntor (50BF)
+
+Pelo menu: em **Faltas base**, **Proteção**, ligue **Falha de disjuntor (50BF)** e escolha **Falta em T1**. O disjuntor de 21I7 trava, o 50BF manda o trip remoto à proteção de barramento 01Z1/01Z2 e o Passo a passo mostra a etapa Falha de disjuntor (50BF) no lugar do religamento. Para escolher o religador que falha:
 
 1. Em **Configurações**, esquema **IEC 61850**.
 2. **Inserção manual**, **Falha de disjuntor**: clique em RS4.

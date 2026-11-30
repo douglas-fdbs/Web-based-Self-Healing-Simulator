@@ -92,7 +92,7 @@
   }
 
   // frases: separa parágrafos para traduzir uma frase por vez (sem quebrar em "Tab. 4.7" ou "Fig. A1")
-  const SENT_RE = /(?<!\b(?:Tab|Tabs|Fig|Figs|Eq|Cap|cap|seç|p|pp|nº|ex|aprox|et al|Sr|Dr|vol))([.!?])\s+(?=["“(]?[A-ZÀ-Ú¹])/g;
+  const SENT_RE = /(?<!\b(?:Tab|Tabs|Fig|Figs|Eq|Cap|cap|seç|p|pp|nº|ex|aprox|et al|Sr|Dr|vol|Ref))([.!?])\s+(?=["“(]?[A-ZÀ-Ú¹])/g;
   function sentences(text) {
     return text.replace(SENT_RE, '$1\u0000').split('\u0000').map((x) => x.trim()).filter(Boolean);
   }
