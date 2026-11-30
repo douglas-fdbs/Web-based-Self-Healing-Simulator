@@ -60,8 +60,8 @@ O site abre em **Inserção manual**, só com o diagrama e as ferramentas. Ao es
 | Aba do painel | Conteúdo |
 |---|---|
 | **Passo a passo** | Três cartões de resumo (corrente de falta, relé e ciclo, primeira abertura e tempo morto), a frase da falta aplicada e quatro cartões numerados, como no simulador da Equipe 2, com o estado à direita: detecção (elemento e tempo, seletividade lógica, 50BF), ciclo de religamento em serpentina, isolamento e recomposição. O cartão da etapa atual fica destacado. Embaixo: GOOSE, **Baixar CSV**, **Resultados (.zip)** e o registro completo de eventos. |
-| **Informações da falta** | **Resumo e impedâncias de Thévenin**: tipo e regime, ponto da falta, Z1 e Z0 e as correntes 3F, 2F, FT e FTm, com a coluna do TCC quando a falta está na barra do fim do trecho. **Proteção e curva tempo × corrente**: relé que atuou (curva, dial, pickup e múltiplo, instantâneo, ciclo, tempo total com a abertura do disjuntor) e a curva com o ponto de operação, leitura ao passar o mouse e ⤢ para ampliar. Depois, os relés entre a fonte e a falta. |
-| **Trecho da rede** | **Dados elétricos e topologia** (trecho e alimentador, suprimento e socorro, extensão e cabo, carregamento, Z1 e Z0, chaves que isolam e de socorro, manobras da simulação) e **Geometria dos condutores** (prancha técnica, espaçamentos, DMG e a figura original do TCC). Para um religador: estado e ajustes, com Editar ajustes. Para o barramento de uma SE: equivalente e curto na barra. |
+| **Informações da falta** | **Resumo e impedâncias de Thévenin**: falta e regime, ponto da falta, Z1 e Z0 e as correntes 3F, 2F, FT e FTm ao lado dos valores da Tab. 4.7 do TCC (n/d quando o ponto não está na tabela). **Proteção e curva TCC**: IED e curva, pickup com o múltiplo, ciclo de religamento, o tipo de proteção (fase ou neutro) e a curva tempo × corrente do relé que abriu primeiro, com as linhas do pickup e do instantâneo, o ponto de operação e o tempo total (relé mais abertura do disjuntor); ⤢ amplia. |
+| **Trecho da rede** | **Dados elétricos e topologia** (trecho e alimentador, suprimento e socorro, extensão e cabo, carregamento, z1 e z0), **Geometria dos condutores** (prancha técnica, espaçamentos, DMG e a figura original do TCC), **Coordenograma do alimentador** e **Automação (SRA)** (religador da SE, chaves de isolamento, interligação normalmente aberta e manobras da simulação). O coordenograma mostra os relés entre a fonte e o trecho, em **Fase (50/51)** ou **Neutro (50N/51N)**, com a linha de referência: a corrente da falta simulada no trecho em falta, ou **Ref. 3F** e **Ref. FT** (curto na barra do fim do trecho) nos demais casos e na outra grandeza. O relé atuante aparece destacado; a tabela traz curva, pickup, dial, instantâneo e tempo na referência, e a frase de baixo dá a margem Δt da retaguarda. Para um religador: estado e ajustes, com Editar ajustes. Para o barramento de uma SE: equivalente e curto na barra. |
 
 ## 4. Roteiros passo a passo
 
@@ -75,7 +75,7 @@ O site abre em **Inserção manual**, só com o diagrama e as ferramentas. Ao es
 
 1. Abra **Inserção manual** e mantenha **Inserir falta**.
 2. Escolha o tipo (trifásica, bifásica, fase-terra ou fase-terra mínima com Rc = 100 Ω), a resistência e, se quiser, **Temporária**.
-3. Clique no ponto do trecho. **Informações da falta** mostra as correntes de curto no ponto e o coordenograma.
+3. Clique no ponto do trecho. **Informações da falta** mostra as correntes de curto no ponto e a curva do relé; **Trecho da rede**, o coordenograma do alimentador.
 
 ### Roteiro 3. Convencional x IEC 61850
 
@@ -91,7 +91,7 @@ O site abre em **Inserção manual**, só com o diagrama e as ferramentas. Ao es
 
 ### Roteiro 5. Coordenogramas e critérios
 
-Depois de uma falta, **Informações da falta** mostra o coordenograma do caminho. **Por alimentador** mostra 21I7, 21I6, 21I5, 21I4 ou a proteção de barra inteiros, como no estudo do TCC. **Critérios** lista os pares descoordenados ou abaixo da margem (0,4 s entre barra e alimentador; 0,3 s ao longo do alimentador); com a janela aberta, troque as opções em Configurações e veja a contagem mudar.
+Depois de uma falta, **Trecho da rede** mostra o coordenograma do alimentador até o trecho, em fase e neutro. **Coordenogramas do TCC** mostra 21I7, 21I6, 21I5, 21I4 ou a proteção de barra inteiros, como no estudo do TCC. **Critérios** lista os pares descoordenados ou abaixo da margem (0,4 s entre barra e alimentador; 0,3 s ao longo do alimentador); com a janela aberta, troque as opções em Configurações e veja a contagem mudar.
 
 ### Roteiro 6. Manobras e perda de subestação
 
@@ -117,9 +117,9 @@ Em **Configurações**, troque para **Ajustes de campo (extra)** e repita os rot
 | Tabs. 4.1, 4.2, 4.4 a 4.6 e Fig. 4.5 (cabos, cargas, impedâncias, estruturas) | painel, Trecho da rede (prancha técnica e figura original do TCC); Tutoriais, Dados da rede e validação (também a figura do espaçador da Enel) |
 | Tab. 4.7 e Fig. 4.6 (curtos) | Tutoriais, Dados da rede e validação; painel, Informações da falta, para qualquer ponto |
 | Tab. 4.8 (TCs) | Tutoriais, Dados da rede e validação |
-| Tabs. 4.9 a 4.12 e seção 4.7.3 (critérios e pontos críticos) | Tutoriais, Proteção de sobrecorrente; painel, Informações da falta, Critérios; roteiro 3 |
+| Tabs. 4.9 a 4.12 e seção 4.7.3 (critérios e pontos críticos) | Tutoriais, Proteção de sobrecorrente; painel, Trecho da rede, Critérios; roteiro 3 |
 | Tab. 4.13 (ajustes) | Configurações, Tabela de ajustes (base) |
-| Figs. 4.9 a 4.13 (coordenogramas) | painel, Informações da falta, Por alimentador |
+| Figs. 4.9 a 4.13 (coordenogramas) | painel, Trecho da rede, Coordenograma do alimentador e Coordenogramas do TCC |
 | Fig. 2.3 e Tab. 2.1 (curvas) | Tutoriais, Proteção de sobrecorrente |
 | Cap. 3 (50BF, seletividade lógica, religamento) | Configurações, Funções IEC 61850; roteiros 3 e 4; Passo a passo |
 | Tab. 5.1 (datasets GOOSE) | Tutoriais, IEC 61850 |

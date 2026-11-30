@@ -91,949 +91,923 @@
 103	Elemento
 104	entregada
 105	Ejecutar
-106	Magnitud
-107	Icc (FT)
-108	Icc sim.
-111	M neutro
-112	planilla
-113	Protección
-114	Guías
-116	Simulada
-117	Simulado
-118	Respaldo:
-119	Trip (s)
-121	curva {0}
-123	{0}º trip
-124	barra {0}
-125	barra ESB
-126	bloqueado
-127	Bloqueado
-128	Carga TCC
-129	Categoría
-133	De → para
-134	descoord.
-135	Descripción
-136	desactivado
-137	Dial (TD)
-138	Estructura
-139	Exportar:
-140	Generado el
-141	Icc ({0})
-142	Icc (FTm)
-143	Modelado
-144	Nodo lógico
-145	Reconectador
-146	sin falla
-147	Simulador
-151	Tiempo (s)
-152	trip (ms)
-153	Tutoriales
-154	{0} (fase)
-155	en espera
-156	Ampacidad
-157	Automático
-158	Descargar CSV
-159	Carga sim.
-160	en servicio
-161	cierre
-162	Herramienta
-163	IEC e IEEE
-165	permanente
-166	Reproducción
-167	restablecido
-168	Resultado:
-169	sin tensión
-170	Suministro
-171	Tiempo real
-172	temporal
-173	Temporal
-175	Tramo {0}
-176	Velocidad
-177	Alimentador
-178	Cable (Ω/km)
-179	Criterios ↗
-180	Dispositivo
-181	ensayo: {0}
-182	Equipo
-183	esquema {0}
-184	Fallas base
-185	Fundamentos
-186	Grupo activo
-187	Grupo único
-188	Par y falla
-189	Kilómetros
-190	Referencias
-191	Reproducción:
-192	Resultado ↗
-193	sin actuación
-194	sin maniobra
-196	también actúa
-197	Tiempo muerto
-198	Trip de {0}
-200	Visión general
-201	{0} (neutro)
-202	{0} fase (A)
-203	{0} en la barra
-204	Carga pesada
-206	Convencional
-207	Corriente (A)
-208	Cotas en mm.
-209	Falla en {0}
-210	Fallas base:
-211	Cerrar (Esc)
-212	Ocupación (%)
-214	Pérdida SE ESB
-215	restablecimiento
-216	Relé / ciclo
-218	{0}ª apertura
-219	Alim. / barra
-221	actuó ({0} s)
-222	Configuración
-223	Coordinograma
-225	De {0} a {1}.
-227	falla extinguida
-228	Fase y neutro
-229	Insertar falla
-230	Latencia (ms)
-232	Paso a paso
-233	Primer trip
-234	Tiempos en ms.
-235	Tipo de falla
-236	Tipo de falla
-237	{0} (objetivo {1})
-238	{0} A de {1} A
-239	arranque {0} (A)
-240	Alimentada por
-241	Ampacidad (A)
-242	Análisis del FLISR
-243	Las tres etapas
-244	actuó ({0} ms)
-245	Barra {0}
-246	Configuración:
-247	Conjunto activo
-248	Coordinogramas
-249	Corriente actual
-250	Datasets GOOSE
-251	diagrama final
-252	GOOSE bloqueo
-253	Mensajero (M)
-254	no necesario
-255	Partes de la pantalla
-256	Saltar tutorial
-258	Relé que actuó
-259	Spacer {0} mm²
-260	FLISR concluido.
-261	Tiene tres pestañas.
-262	Tramo de la red
-263	Trip de AQZ_MT
-264	retardo {0} (ms)
-265	{0} equivalente
-267	Aplicar ajustes
-268	barra {0} {1} A
-269	Llaves abiertas:
-270	Corriente: {0} A
-271	Corrientes en A.
-272	cortocircuitos en el punto
-273	Curvas mostradas
-274	Eliminación (ms)
-275	Equipo {0}
-276	Falla barra AQZ
-277	Inserción manual
-278	Maniobrar llaves
-279	mensajes GOOSE
-280	Mensajes GOOSE
-281	Múltiplo (fase)
-282	operación normal
-283	arranque de fase
-284	Arranque fase (A)
-285	Resumen de la falla
-286	solo trip por {0}
-287	Tiempo fase (ms)
-288	Tiempo muerto (s)
-289	Tutorial guiado
-290	{0} abrió (FLISR).
-291	{0}º recierre
-292	Aperturas de {0}
-293	Camino completo
-294	Llave de respaldo
-295	Ciclo (ej.: {0})
-296	Haga clic en el tramo
-297	Cobre desnudo {0} mm²
-298	Cómo leer el ciclo
-299	Editar ajustes ↗
-300	FT mínima en {0}
-301	Icc {0} en la barra
-302	Inserción manual:
-303	Ocultar arranques
-304	Paso {0} de {1}
-305	Tema siguiente →
-306	reles del camino
-307	solo bloqueo (SL)
-308	Suministro actual
-309	tramos al final
-310	Tramos alimentados
-311	Última simulación
-312	{0} abrió (trip).
-313	{0} de respaldo
-314	{0} cerró (FLISR).
-315	{0} ms ({1} resp.)
-316	← Tema anterior
-317	Cubierta del cable
-318	corriente de falla
-319	interruptor cerrado
-320	Ejemplo de límite
-321	Cerrar el tutorial
-322	IEC Inversa Larga
-323	IEC Muy Inversa
-324	Inglesas (ft, mi)
-325	Instantáneo ({0})
-326	arranque de neutro
-327	Arranque neutro (A)
-328	Por alimentador ↗
-329	Contraer el panel
-330	restablece {0} A
-331	Resultados (.zip)
-332	Ritmo de la animación
-333	Tiempo neutro (ms)
-334	Trip sin apertura
-335	{0} (antes del {1})
-336	AQZ_MT (Bloqueado)
-337	Retardo del {0} (ms)
-338	Ciclo completo (s)
-339	coordinograma fase
-340	Cruceta normal {0}
-341	Decisión del FLISR (s)
-342	diagrama de tiempos
-343	Diagrama de tiempos
-344	Documento original
-345	Elemento que actuó
-346	entregada en {0} ms
-347	Estructuras y cables
-348	Falla de interruptor
-349	Fuente de la interfaz
-350	Fuentes y supuestos
-351	Idioma y apariencia
-352	IEEE Muy Inversa
-353	Pérdida de mensajes
-354	Tensión mínima (pu)
-355	todos los mensajes
-356	Trip → recierre
-357	Volver al diagrama
-358	{0} → Eusébio (ESB)
-359	{0} bloquea AQZ_MT
-360	abre {0}, cierra {1}
-361	AQZ_MT abrió (FLISR).
-362	barra {0}, FT {1} A
-363	ACSR {0} AWG (Poppy)
-364	Cómo leer el diagrama
-365	Conjunto de ajustes
-366	Elementos {0} y {1}
-367	Esquema de protección
-368	Estado final de {0}
-369	Iniciar la simulación
-370	Latencia GOOSE (ms)
-371	Relé y barra remota
-372	Selectividad lógica
-373	t desde la falla (s)
-374	Tabla de ajustes ↗
-375	trip del propio IED
-377	AQZ_MT abrió (trip).
-378	coordinograma neutro
-379	Corriente de fase (A)
-381	Eliminación de la falla¹
-382	ESPACIADOR ROMBOIDAL
-383	Espaciador polimérico
-384	Información de la falla
-385	Información técnica
-386	El simulador usa {0}.
-387	poco más de {0} ms
-388	RED COMPACTA {0} kV
-389	Salida de alimentador
-390	Selectividad lógica:
-391	{0} (fallas de {1} s)
-392	{0} → Água Fria (AGF)
-393	{0} A · retardo {1} ms
-394	{0}ª apertura · muerto
-395	Ajustes del relé ({0})
-396	Alimentador {0} ({1})
-397	comando de cierre
-398	Coordinograma de fase
-399	Corriente / ampacidad
-400	Corrientes en los tramos
-401	Estado del recierre
-402	cerrado, alimentando {0}
-403	Cerrar Coordinogramas
-404	Cerrar Datasets GOOSE
-405	Información técnica:
-406	O elija una parte:
-407	poco menos de {0} ms
-408	Calidad del mensaje
-409	Rayo: punto de la falla.
-410	Aperturas de {0} ({1})
-411	Abrir {0} (aislamiento)
-412	Cobre desnudo {0} mm² ({1})
-413	Cómo leer los resultados
-414	Corriente calculada (A)
-415	Elemento que abrió {0}
-416	Ensayos de laboratorio
-417	Exportar los resultados
-418	Cerrar Mensajes GOOSE
-419	Figura original del TCC
-420	Mensajes GOOSE usados
-421	Mostrar todos los pares
-422	Supuestos del simulador
-423	Recierre automático
-424	{0} · tiempo muerto {1} s
-425	{0} (fase, instantáneo)
-426	{0} (fase, temporizado)
-427	{0} (tres recierres)
-428	{0} y {1} abren juntos.
-429	{0}. Fuentes y supuestos
-430	Ampliar el coordinograma
-431	ACSR {0} MCM (Partridge)
-432	Coordinograma de neutro
-433	Didáctico o tiempo real.
-434	Separación entre fases
-435	Funciones IEC {0} (GOOSE)
-436	IEC Normalmente Inversa
-437	Aislador de espiga {0} kV
-438	Parámetros de la simulación
-439	Reconectador de línea (NC)
-440	Tiempos y márgenes en ms.
-441	Unidades de longitud
-442	Velocidad de la simulación
-443	{0} ({1}ª y {2}ª fallas)
-444	{0}. Aislamiento de la falla
-445	{0}. Pérdida de subestación
-446	La flecha contrae el panel.
-447	Ajustes de campo (extra)
-448	Ajustes del estudio (base)
-449	Barra SE AQZ {0} kV
-450	Carga de los tramos
-451	Editar {0} · Grupo único
-452	Ensayos de sobrecorriente
-453	Falla de interruptor ({0})
-454	Herramientas del encabezado
-455	Figuras originales del TCC
-456	fin de la zona de {0} {1} A
-457	IEC Extremadamente Inversa
-458	Maniobras en esta simulación
-459	marcador: falla de {0} A
-460	Múltiplo máximo de la curva
-461	Resistencia de falla (Ω)
-462	Secuencia de recierre
-463	Trip de {0} tras la falla
-464	velocidad de {0} a {1}.
-465	Volver a la operación normal
-466	{0} (fase, tiempo inverso)
-467	{0} (neutro, temporizado)
-468	{0}. Restablecimiento (FLISR)
-469	{0}. Self-healing (FLISR)
-470	Abrir AQZ_MT (aislamiento)
-471	Abrieron juntos: {0} ({1}).
-472	bloqueo recibido (GOOSE)
-473	Configuración y tutoriales
-474	Corriente residual {0} (A)
-475	Elemento de cada apertura
-476	Equivalente de la subestación
-477	ESTRUCTURA {0} · CONDUCTORES DESNUDOS
-478	Hacer el tutorial completo
-479	Cerrar Diagrama de tiempos
-480	Cerrar Fuentes y supuestos
-481	Magnitud del coordinograma
-482	IEEE Extremadamente Inversa
-483	Transformadores de la SE AQZ
-484	Trip de {0} → trip de {1}
-485	· red aérea con conductores desnudos
-486	{0} (solo en la primera falla)
-487	{0}. Cómo usar el simulador
-488	Apertura del interruptor (ms)
-489	Carga alimentada al final (A)
-490	Ciclo de recierre ({0})
-491	Configuración de la simulación
-492	Distancia media geométrica
-493	DMG = ∛(Dab·Dbc·Dac) = {0}
-494	Espaciador de la red compacta
-495	Factor de potencia de la carga
-496	IEEE Moderadamente Inversa
-497	Ir al final de la simulación
-498	Número de aperturas de {0}
-499	Número de aperturas del {0}
-500	Sumador del respaldo (ms)
-501	Tiempo del primer trip (s)
-502	{0}. Convencional x IEC {1}
-503	{0}. Ensayos de laboratorio
-504	Capas visuales del diagrama
-505	ciclo completo hasta el bloqueo
-506	Conjunto: Ajustes de campo.
-507	Coordinación y sensibilidad
-508	Corriente residual ({0}) (A)
-509	Cortocircuitos en las barras
-510	El interruptor permanece abierto.
-511	Editar AQZ_MT · Grupo único
-512	Tabla de ajustes de los relés
-513	Trip de AQZ_MT tras la falla
-514	trip por falla de interruptor
-515	{0} par(es) descoordinado(s)
-516	{0}. Detección de la falla ({1})
-517	abierto (normalmente cerrado)
-518	Gris discontinuo: sin tensión.
-519	cerrado (normalmente abierto)
-520	fin de la zona de {0}, FT {1} A
-521	Intervalo entre maniobras (s)
-522	Ventana del diagrama de tiempos
-523	Protección general de barra
-524	Resistencia de falla en ohmios
-525	SL bloqueando solo el {0} + {1}
-526	Respaldo (normalmente abierto)
-527	Trip {0} de {1} tras la falla
-528	Trip de {0} → trip de AQZ_MT
-529	{0} de respaldo (+ sumador)
-530	{0} de respaldo (Phase TOC)
-531	{0} cerró (recierre {1}).
-532	{0}. Falla de interruptor ({1})
-533	abre {0}, abre {1}, cierra {2}
-534	Abrir {0} para dividir la isla
-535	Bloqueado · tiempo muerto {0} s
-536	ACSR {0} MCM (Partridge) ({1})
-537	cerrado (normalmente cerrado)
-538	Cerrar Ensayos de laboratorio
-539	Relés entre la fuente y la falla
-540	Simulador comparado con el TCC
-541	Trip {0} de {1} → trip de {2}
-542	Trip de {0} → trip {1} de {2}
-543	{0}. Datos de la red y validación
-544	Abrieron juntos: {0} ({1} resp.).
-545	CRUCETA DE HORMIGÓN · TANGENTE
-546	Datos, modelado y referencias
-547	Cerrar Parámetros de la simulación
-548	Herramientas de inserción manual
-549	Fuente de diagramas y gráficos
-550	Panel de información técnica
-551	Reconectador de interconexión (NA)
-552	{0} (GOOSE {1} ms antes del {2})
-553	{0}. Ciclo de recierre ({1})
-554	Compare ambos en la misma falla.
-555	Configuración: esquema IEC {0}.
-556	Corrientes de cortocircuito en el punto (A)
-557	Diagrama de tiempos de la simulación
-558	Falla permanente justo después de {0}.
-559	Cerrar Carga de los tramos
-560	Cerrar Ensayos de sobrecorriente
-561	Grupo único (planilla del autor)
-562	Clic para opciones de la subestación
-563	Mismo esquema sin el trip por {0}
-564	Son cuatro aperturas: {0} y {1}.
-565	Sello BLQ: recierre bloqueado.
-566	FLISR: ninguna maniobra necesaria.
-567	Trip de {0} → trip {1} de AQZ_MT
-568	{0} A · retardo {1} ms (bloqueado)
-569	{0}: arranque ({1}) con I = {2} A.
-570	{0}. Recierre automático ({1})
-571	retardo mayor que en el caso anterior
-572	Carga sin suministro al final (A)
-573	Corriente inyectada (A secundarios)
-574	Curvas de los relés y puntos medidos
-575	Dab = {0} · Dac = {1} · Dbc = {2}
-576	Dab = {0} · Dbc = {1} · Dac = {2}
-577	El FLISR abre {0} y restablece solo {1}.
-578	Recierre de un IED ({0} = {1})
-579	Recierre de un IED (AQZ = {0})
-580	Tiempo desde el inicio de la falla (s)
-581	· red compacta con cable protegido
-582	{0} A · IEC Muy Inversa · TD {1}
-583	{0} bloquea {1}; {2} bloquea {3}
-584	La secuencia está en Paso a paso.
-585	Carga de todos los tramos ↗
-586	Clic para ver ajustes y comandos
-587	Cerrar Cortocircuitos en las barras
-588	Cerrar Tabla de ajustes de los relés
-589	Ningún relé energizado en el camino.
-590	El Paso a paso muestra cada etapa.
-591	REGIONAL AQUIRAZ II (CHESF) {0} kV
-592	Registro completo de eventos ({0})
-593	Tiempo desde el inicio de la falla (ms)
-594	Valen para las próximas simulaciones.
-595	{0}. Visión general de la red de Aquiraz
-596	Conjunto: Ajustes del estudio (base).
-597	Corriente: {0} A ({1} de la ampacidad)
-598	Cotas entre los ejes de los conductores
-599	Divergencias encontradas en las fuentes
-600	Familias de curvas de tiempo inverso
-601	Supervisión de la calidad del mensaje
-602	TC: cortocircuito y carga máximos por relé
-603	{0}: BLOQUEO (trip remoto por {1}).
-604	{0}. Protección de sobrecorriente ({1})
-605	Abrieron juntos: {0} ({1}), {2} ({3}).
-606	AQZ_MT: arranque ({0}) con I = {1} A.
-607	Configuración: esquema Convencional.
-608	Diagrama unifilar de la red de Aquiraz
-609	Ensayo: SL bloqueando solo el {0} + {1}
-610	Exigir tensión mínima en el restablecimiento
-611	Información de la falla y coordinograma
-612	Mostrar solo los pares fuera del criterio
-613	Múltiplo del arranque (M = I / Ipickup)
-614	El self-healing abre {0} y cierra {1}.
-615	El simulador usa la tabla de ajustes.
-616	Recierre de dos IED (AQZ + {0})
-617	Selectividad lógica y {0}: {1} y {2}
-618	Selectividad lógica y {0}: AQZ y {1}
-619	Tramos alimentados en la operación normal.
-620	Vuelva, cambie a IEC {0} y repita.
-621	{0} bloquea AQZ_MT; {1} bloquea {2}
-622	{0}: BLOQUEO (intentos agotados).
-623	La elección queda guardada en este navegador.
-624	Las etapas se encienden a medida que ocurren.
-625	Corrientes en los tramos y flujo animado
-626	fallas listas en la barra de controles.
-627	Número azul: cuenta del tiempo muerto.
-628	No se informan los retardos del {0}.
-629	Procesamiento del relé, {0} y {1} (ms)
-630	Selectividad lógica + {0} (trifásica)
-631	Tiempo de los mensajes en el ensayo: {0} ms.
-632	Aquiraz Self-Healing · t = {0} s · {1}
-633	Carga pesada: {0} A · ampacidad {1} A
-634	Recierre, selectividad lógica y {0}
-635	Reproducir o pausar (barra espaciadora)
-636	Selectividad lógica + {0} (fase-tierra)
-637	Self-healing (restablecimiento automático)
-638	{0} abre cuatro veces ({1}) y se bloquea.
-639	Abrieron juntos: AQZ_MT ({0}), {1} ({2}).
-640	Ampliar el coordinograma (fase y neutro)
-641	AQZ_MT: BLOQUEO (trip remoto por {0}).
-642	Elija una y presione ▶ para iniciar.
-643	Impedancias de los cables calculadas en el TCC
-644	Selectividad lógica y {0}: AQZ_MT y AQZ
-645	{0} A · IEC Normalmente Inversa · TD {1}
-646	{0} pasa a ser alimentado por la SE Eusébio.
-647	Debajo de cada valor, el del TCC y el error.
-648	Criterios de coordinación y sensibilidad
-649	Ensayo: Mismo esquema sin el trip por {0}
-650	Falla de interruptor ({0}) con trip remoto
-651	Grupo {0}, alimentado por {1} (lado {2})
-652	Reconectador de línea (normalmente cerrado)
-653	Restaurar ajustes y parámetros originales
-654	{0}: BLOQUEO (recierre deshabilitado).
-655	Ciclos usados en la red (ajustes del estudio)
-656	Ensayo: Recierre de un IED ({0} = {1})
-657	Ensayo: Recierre de un IED (AQZ = {0})
-658	Contraer el panel de información técnica
-659	Cerrar Familias de curvas de tiempo inverso
-660	Cerrar TC: cortocircuito y carga máximos por relé
-661	Los dos instantáneos de fase actúan juntos.
-662	Los valores valen para la próxima simulación.
-663	{0}. Primer caso: falla permanente en {1}
-664	Dbc igual a Dac por la simetría del espaciador.
-665	Relés fuera de servicio en este ensayo: AQZ_MT.
-666	Reconectador/interruptor de salida de alimentador
-667	Solo selectividad lógica, sin {0} (trifásica)
-668	AQZ_MT: BLOQUEO (recierre deshabilitado).
-669	Camino de la falla (red en el instante de la falla)
-670	Ciclo de recierre según el criterio del autor.
-671	Haga clic en el punto del tramo donde quiere la falla.
-672	Clic para configurar una falla en este punto
-673	Combinación personalizada de las funciones de abajo.
-674	Cortocircuitos en las barras: simulador x TCC
-675	Editar {0} · Grupo único (planilla del autor)
-676	Ensayo: Recierre de dos IED (AQZ + {0})
-677	Espaciador romboidal en el estándar actual de Enel
-678	Los tiempos mostrados son siempre los del estudio.
-679	Solo selectividad lógica, sin {0} (fase-tierra)
-680	Aquiraz Self-Healing: resultados de la simulación
-681	Ensayo: Selectividad lógica + {0} (trifásica)
-682	Línea roja: camino de la corriente de falla.
-683	Sin selectividad lógica y sin {0} (trifásica)
-684	Spacer {0} mm² ({1}) + Cobre desnudo {2} mm² ({3})
-685	{0}: arranque ({1}) con I = {2} A, {3} = {4} A.
-686	{0}. IEC {1}: GOOSE, selectividad lógica y {2}
-687	La curva {0} de {1} actúa antes del trip por {2}.
-688	La última simulación no intercambió mensajes GOOSE.
-689	Haga clic en una fila para editar el grupo activo.
-690	Ensayo: Selectividad lógica + {0} (fase-tierra)
-691	Reconectador de interconexión (normalmente abierto)
-692	Sin selectividad lógica y sin {0} (fase-tierra)
-693	{0}. Self-healing: localizar, aislar y restablecer
-694	Cerrar Criterios de coordinación y sensibilidad
-695	Al final: {0} A alimentados y {1} A sin suministro.
-696	Extender el bloqueo al {0} con {1} de respaldo
-697	Cerrar Ensayo: Recierre de un IED (AQZ = {0})
-698	Instantáneo de la protección de barra habilitado
-699	Cuadrado rojo: llave cerrada. Verde: abierta.
-700	Relés fuera de servicio en este ensayo: {0}, AQZ_MT.
-701	Sello SL: relé bloqueado por selectividad lógica.
-702	{0}: recierre bloqueado (el interruptor no abrió).
-703	Alimentador y protección general de barra ({0} y {1})
-704	AQZ_MT: arranque ({0}) con I = {1} A, {2} = {3} A.
-705	Bienvenido al simulador de self-healing de Aquiraz
-706	Con IEC {0} bloquea {1} por GOOSE y solo {2} abre.
-707	Mensaje perdido (falla de comunicación simulada).
-708	Cerrar {0}: restablece {1} A (holgura mínima {2} A)
-709	Arranque, bloqueo, trip y recierre de cada relé
-710	El cuadrado rojo es una llave cerrada y el verde, abierta.
-711	La comparación con lo medido está en la ventana del ensayo.
-712	Ensayo: Solo selectividad lógica, sin {0} (trifásica)
-713	Ensayos de sobrecorriente: curvas y puntos medidos ↗
-714	Gráfico corriente × tiempo del ensayo de sobrecorriente
-715	Sin trip remoto, {0} elimina la falla por la curva MI.
-716	SL bloqueando {0} y {1} + respaldo ({2} ms) + {3}
-717	{0}: TRIP por {1} (fase, tiempo inverso) (I = {2} A).
-718	Ajustes de campo de la distribuidora, anexos al TCC.
-719	ACSR {0} MCM (Partridge) ({1}) + Spacer {2} mm² ({3})
-720	Ensayo de laboratorio: SL bloqueando solo el {0} + {1}.
-721	Ensayo: Solo selectividad lógica, sin {0} (fase-tierra)
-722	Resumen, corrientes en el punto y eventos en una planilla
-723	FLISR iniciado: localización, aislamiento y restablecimiento.
-724	{0}: TRIP por {1} (fase, tiempo definido) (I = {2} A).
-725	La mayor parte de las fallas en red aérea es transitoria.
-726	actuó por el elemento {0} (fase, temporizado) en {1} s.
-727	Editar {0} · Grupo {1}, alimentado por {2} (lado {3})
-728	Ensayo: Sin selectividad lógica y sin {0} (trifásica)
-729	Inserción manual, "Falla de interruptor": haga clic en {0}.
-730	Vuelva a abrir este tutorial en cualquier momento con el botón ?.
-731	{0}: TRIP por trip remoto por {1} (GOOSE) (I = {2} A).
-732	actuó por el elemento {0} (fase, instantáneo) en {1} ms.
-733	actuó por el elemento {0} (fase, temporizado) en {1} ms.
-734	ACSR {0} MCM (Partridge) ({1}) + Cobre desnudo {2} mm² ({3})
-735	Ensayo: Sin selectividad lógica y sin {0} (fase-tierra)
-736	GOOSE {0} = {1}: {2} libera {3} (selectividad lógica).
-737	El TCC ensayó cuatro relés {0} con la maleta Conprove {1}.
-738	Los diales de neutro de la planilla coinciden con la tabla.
-739	Pase el ratón para leer los tiempos y use ⤢ para ampliar.
-740	"Insertar falla": haga clic en el inicio de {0} y presione ▶.
-741	{0} bloquea AQZ_MT; {1} bloquea {2}; {3} bloquea {4}
-742	{0}: tiempo muerto de {1} s hasta el recierre {2} de {3}.
-743	AQZ_MT: TRIP por {0} (fase, tiempo inverso) (I = {1} A).
-744	Retardo del {0} de {1} igual al del relé ensayado ({2} s).
-745	actuó por el elemento {0} (neutro, temporizado) en {1} s.
-746	En Fallas base, haga clic en "Falla en {0}" y presione ▶.
-747	Ejecute un ensayo en Tutoriales, Ensayos de laboratorio.
-748	Falla trifásica inyectada con el programa Manual de la maleta.
-749	IEC MI, dial {0}, arranque {1} A; {2} en {3} A con {4} ms
-750	IEC NI, dial {0}, arranque {1} A; {2} en {3} A con {4} ms
-751	Isla {0} ({1} A): ninguna llave de interconexión disponible.
-752	Los ensayos entre {0} y {1} usan el valor del laboratorio.
-753	{0}: TRIP por {1} de respaldo (+ sumador) (I = {2} A).
-754	AQZ_MT: TRIP por {0} (fase, tiempo definido) (I = {1} A).
-755	actuó por el elemento {0} (neutro, instantáneo) en {1} ms.
-756	actuó por el elemento {0} (neutro, temporizado) en {1} ms.
-757	Cortocircuito y carga máximos por relé (dimensionamiento de los TC)
-758	Descoordinado: margen menor que la apertura del interruptor.
-759	Ensayo de laboratorio: Mismo esquema sin el trip por {0}.
-760	GOOSE {0} = {1}: {2} bloquea {3} (selectividad lógica).
-761	Los tiempos mostrados en los paneles son siempre los del estudio.
-762	{0}: el interruptor no abrió (falla de interruptor simulada).
-763	La tabla de ajustes del TCC indica "{0}" para ese grupo.
-764	Al ejecutar, el sitio vuelve al diagrama y abre el resultado.
-765	AQZ_MT: TRIP por trip remoto por {0} (GOOSE) (I = {1} A).
-766	ACSR {0} MCM (Partridge) ({1}) + ACSR {2} AWG (Poppy) ({3})
-767	Ensayo de laboratorio: Recierre de un IED ({0} = {1}).
-768	Ensayo de laboratorio: Recierre de un IED (AQZ = {0}).
-769	GOOSE {0} = {1}: {2} libera AQZ_MT (selectividad lógica).
-770	Aislamiento: el FLISR abre las llaves que delimitan esa zona.
-771	Nombres usados en el TCC: AQZ_MT = {0}, AQZ = {1} = {2} = {3}.
-772	Plano de la cruceta normal {0} con las cotas entre fases
-773	{0}: recierre {1}; próxima operación con {2} habilitado.
-774	Grupo único (planilla y criterio de los reconectadores de línea)
-775	Protección general de barra (interruptores secundarios {0})
-776	Ensayo: SL bloqueando {0} y {1} + respaldo ({2} ms) + {3}
-777	Falla justo después de {0} ({1}) con el interruptor de {2} sin abrir.
-778	GOOSE {0} = {1}: {2} bloquea AQZ_MT (selectividad lógica).
-779	Salida de alimentador ({0}) y protección general de barra ({1}).
-780	{0} elimina la falla por la curva MI de fase ({1} kA, M = {2}).
-781	Haga clic en otro elemento del diagrama para ver sus datos.
-782	Cruceta normal {0}: dibujo con las cotas entre los conductores
-783	Ensayo de laboratorio: Recierre de dos IED (AQZ + {0}).
-784	Instante {0} s · carga alimentada {1} A · sin suministro {2} A.
-785	Para este tutorial se colocó una falla trifásica en {0}.
-786	Presione ▶ (o la barra espaciadora) para iniciar la simulación.
-787	Ensayo de laboratorio: Selectividad lógica + {0} (trifásica).
-788	IEC {0} e IEC {1} (GOOSE); IEC {2} (curvas de tiempo inverso).
-789	El valor en cada enlace es el tiempo muerto antes de cada recierre.
-790	Pase el ratón sobre el gráfico para leer el tiempo de cada curva.
-791	Ensayo de laboratorio: Selectividad lógica + {0} (fase-tierra).
-792	ESB, AGF y {0} verificados con la planilla de cálculos del autor.
-793	Esta simulación no tiene falla (pérdida de subestación o maniobra).
-794	Informativa: el criterio de restablecimiento del TCC es la ampacidad.
-795	El self-healing está desactivado en esta simulación (Configuración).
-796	Si la transferencia completa no cabe, divide el área desenergizada.
-797	"Medido" viene de los informes de la maleta {0} (instantes de los GOOSE).
-798	{0}: {1} actuó (corriente de {2} A persiste {3} ms tras el trip).
-799	{0}: recierre exitoso; contador de intentos rearmado.
-800	La SE Aquiraz ({0} kV) tiene cuatro alimentadores con {1} tramos.
-801	AQZ_MT elimina la falla por la curva NI de fase ({0} kA, M = {1}).
-802	Haga clic en una fila para llevar la animación al instante del envío.
-803	Metodología y validación detalladas: carpeta documentacao/ del repositorio.
-804	En el simulador, es el trip más los {0} ms de apertura del interruptor.
-805	Falla localizada en la zona {0} (último indicador de arranque: {1}).
-806	GOOSE {0} = {1}: {2} envía trip por falla de interruptor a {3}.
-807	Instante mostrado: {0} s · {1} A alimentados · {2} A sin suministro.
-808	Los reconectadores de línea con dial {0} ya están en el mínimo del relé.
-809	{0}: TRIP por {1} (fase, tiempo inverso) (I = {2} A, {3} = {4} A).
-810	Se abre al elegir una falla y puede contraerse con la flecha.
-811	Dos relés en serie abriendo juntos indican falta de selectividad.
-812	Para abrir, cerrar o trabar este interruptor, use Inserción manual.
-813	Plano del espaciador de la red compacta con las cotas entre fases
-814	Tensión mínima estimada: {0} pu (FP {1}; barra de las SE en {2} pu).
-815	{0}: TRIP por {1} (fase, tiempo definido) (I = {2} A, {3} = {4} A).
-816	{0}: recierre {1}; próxima operación temporizada ({2} bloqueado).
-817	{0}: TRIP por {1} (neutro, tiempo inverso) (I = {2} A, {3} = {4} A).
-818	Ensayo de laboratorio: Solo selectividad lógica, sin {0} (trifásica).
-819	GOOSE {0} = {1}: {2} envía trip por falla de interruptor a AQZ_MT.
-820	Los dos reconectadores actúan por el instantáneo (falta de selectividad).
-821	(actuó sin selectividad; la falla ya está aislada): restablece {0} A
-822	{0} da trip sin abrir; {1} ms después el {2} abre {3} por trip remoto.
-823	{0}: no hay protección aguas arriba modelada para recibir el trip remoto.
-824	{0}: TRIP por {1} (neutro, tiempo definido) (I = {2} A, {3} = {4} A).
-825	Ensayo de laboratorio: Solo selectividad lógica, sin {0} (fase-tierra).
-826	Espaciador de la red compacta: dibujo con las cotas entre los conductores
-827	Selectividad lógica, {0} e instantáneo de la barra por mensajes GOOSE.
-828	Trip remoto por {0} (respaldo previsto en el esquema): {1} en {2} ms.
-829	Coordinación solo por tiempo; instantáneo de la protección de barra bloqueado.
-830	Ensayo de laboratorio: Sin selectividad lógica y sin {0} (trifásica).
-831	Espaciador romboidal (Enel): dibujo con las cotas entre los conductores
-832	Cerrar {0}: isla {1} ({2} A) viable, menor holgura de ampacidad {3} A.
-833	Alimentadores en la configuración de alcance máximo, esquema convencional.
-834	De la barra salen cuatro alimentadores, cada uno con un reconectador en la salida.
-835	Ensayo de laboratorio: Sin selectividad lógica y sin {0} (fase-tierra).
-836	Los aisladores están a {0} a la izquierda del poste y a {1} y {2} a la derecha.
-837	{0} tiene {1} = {2} (tres operaciones instantáneas) y tiempo muerto de {3} s.
-838	Alimentadores en la configuración de alcance máximo, esquema personalizado.
-839	Cada ensayo puede reproducirse aquí y compararse con lo que se midió.
-840	Es la configuración del relé ensayado, que hizo tres recierres en el ensayo.
-841	Editar {0} · Grupo único (planilla y criterio de los reconectadores de línea)
-842	El FLISR aísla la barra sin fuente y transfiere {0} y {1} a la SE AQZ.
-843	Trip remoto por {0} (respaldo previsto en el esquema): AQZ_MT en {1} ms.
-844	{0}: grupo de ajuste "Grupo {1}, alimentado por {2} (lado {3})" activado.
-845	Conjunto extra activo: la RTC y las corrientes de referencia son las de la base.
-846	Por eso el ensayo se simula con los elementos de neutro fuera de servicio.
-847	La protección actúa en milisegundos y los tiempos muertos duran los {0} s reales.
-848	Base del simulador: la topología y los ajustes del estudio de protección del TCC.
-849	Haga clic en un reconectador para trabar el interruptor y luego inserte una falla.
-850	Ningún resultado del TCC usa "{0}" para ese grupo; el simulador usa "{1}".
-851	Las tablas CSV se abren en planillas; las figuras están en SVG (vectorial) y PNG.
-852	La especificación vale para Enel Ceará, Goiás, Río de Janeiro y São Paulo.
-853	Automático: unidades inglesas en inglés y las del estudio en los demás idiomas.
-854	En el esquema convencional el instantáneo de la protección de barra queda bloqueado.
-855	Tablas, coordinogramas, diagrama de tiempos y diagrama unifilar en un .zip
-856	Tiempo real: la animación corre en el tiempo del estudio ({0} = {1} s por segundo).
-857	Valores de referencia del estudio, comparados con lo que calcula el simulador.
-858	, {0} por debajo del criterio de margen y {1} relé(s) por debajo del múltiplo mínimo.
-859	{0} no abre (falla de interruptor): la zona {1} se suma al área en falla.
-860	Carga máxima: mayor corriente por el relé en las configuraciones de alcance máximo.
-861	Color del tramo: subestación que lo alimenta (azul AQZ, violeta ESB, naranja AGF).
-862	Ensayo de laboratorio: SL bloqueando {0} y {1} + respaldo ({2} ms) + {3}.
-863	Cerrar {0}: isla {1} ({2} A) inviable: {3} con {4} A > ampacidad de {5} A.
-864	Inserción manual: falla trifásica al inicio de {0} (justo después de {1}) y ▶.
-865	El neutro y el recierre de {0} siguen el criterio de los reconectadores de línea.
-866	Sistema de distribución Aquiraz, topología estudiada en el TCC (Rodrigues, {0})
-867	Arcos discontinuos: mensajes GOOSE (celeste para bloqueo, rosa para {0}).
-868	Cómo funcionan la red, la protección y el self-healing, y cómo usar el simulador.
-869	Datos: RODRIGUES ({0}), estudio de protección de la red y ensayos de laboratorio.
-870	Ensayo registrado en los informes de la maleta, pero no detallado en el texto del TCC.
-871	Falla permanente justo después de {0}, con AQZ en {1} (aperturas {2}) y {3} en {4}.
-872	El botón de al lado va directo al final y la flecha circular vuelve a la operación normal.
-873	Para simular la pérdida de esta subestación, use Inserción manual, Maniobrar llaves.
-874	ACSR {0} MCM (Partridge) ({1}) + Spacer {2} mm² ({3}) + Cobre desnudo {4} mm² ({5})
-876	Falla localizada en la zona SE AQZ {0} kV (último indicador de arranque: AQZ_MT).
-877	Falla temporal extinguida: el tramo quedó desenergizado durante el tiempo muerto.
-878	Relé sin ajuste en la tabla del estudio; valores de la planilla de cálculos del autor
-879	Descargar CSV genera una planilla con el resumen, las corrientes en el punto y los eventos.
-880	Con selectividad lógica, el {0} aguas arriba se considera bloqueado por el GOOSE.
-881	Fases en los soportes laterales e inferior; el gancho superior sujeta el mensajero.
-882	En el esquema convencional el {0} de la protección general de barra ({1}) queda bloqueado.
-883	Haga clic en un tramo, reconectador o barra del diagrama para ver sus datos.
-884	Cerrar {0}: isla {1} ({2} A) inviable: tensión mínima de {3} pu por debajo de {4} pu.
-885	El simulador usa los ajustes finales del estudio y la planilla, que concuerdan entre sí.
-886	En campo, con el {0} conectado, el tiempo muerto cuenta desde la apertura del interruptor.
-887	La protección actuó sin dejar desenergizado un tramo sano, o la falla era temporal.
-888	La SE AGF no admite {0} y {1} juntos ({2} llegaría a {3} A, por encima de los {4} A del cable).
-889	La simulación queda detenida en t = {0} hasta que presione play (o la barra espaciadora).
-890	Desactivado, el diagrama muestra solo los colores de las subestaciones, sin números ni animación.
-891	t = TD · (β / (M^α − {0}) + L), con M limitado a {1} como en el resto del simulador.
-892	El self-healing transfiere los tramos a la SE Aquiraz hasta donde lo permite la ampacidad.
-893	Sin trip remoto, AQZ_MT (con el instantáneo bloqueado) elimina la falla por la curva NI.
-894	La zona {0} ({1} A) permanece desenergizada: ninguna alternativa viable sin violar límites.
-895	{0} no abre (falla de interruptor): la zona SE AQZ {1} kV se suma al área en falla.
-896	{0} ({1} del ensayo) alimentado por {2}, falla justo después de {3} con el interruptor sin abrir.
-897	Con pérdida de los mensajes de bloqueo, el relé inhibe su propio {0} y actúa por la curva {1}.
-898	El relé sensibilizado envía GOOSE de arranque y bloquea el instantáneo del relé aguas arriba.
-899	Resultados (.zip) reúne tablas, coordinogramas, diagrama de tiempos y diagrama unifilar.
-900	{0} tiene dos grupos de ajuste según el lado que lo alimenta; la tabla muestra el primero.
-901	Los planos ubican las fases por Dab, Dac y Dbc, que son los valores que entran en la DMG.
-902	Cada ensayo usa su propia configuración, sin alterar lo elegido en Configuración.
-904	Falla con resistencia de contacto de {0} Ω: solo los elementos de neutro ven la corriente.
-905	Falla permanente justo después de {0} (alimentado por {1}), con los demás relés fuera de servicio.
-906	Localización: la falla está entre el último relé que arrancó y el próximo reconectador aguas abajo.
-907	Los planos de arriba redibujan esas figuras con las cotas usadas en el cálculo de las impedancias.
-908	Así cada nivel tiene un recierre menos que el anterior, como pide el criterio del autor.
-909	Fuente: TCC de Rodrigues ({0}), adaptado del estándar de estructuras de Coelce (actual Enel CE).
-910	Instantáneo bloqueado (en el esquema convencional el {0} de la protección de barra queda bloqueado).
-911	Si la corriente persiste durante el BFD tras el trip, el relé envía GOOSE de trip al relé aguas arriba.
-912	abre {0}, abre {1}, abre {2}, abre {3}, cierra {4}, cierra {5}, cierra {6}, abre {7}, cierra {8}
-913	Haga clic en cualquier punto de un tramo (o en la barra de la SE Aquiraz) para aplicar la falla.
-914	Fallas base: "Pérdida SE ESB" (o Inserción manual, Maniobrar llaves, clic en la barra de la SE).
-915	panel que se abre al elegir una falla: Paso a paso, Información de la falla y Tramo de la red.
-916	Alimentadores en la configuración de alcance máximo, esquema IEC {0} (selectividad lógica + {1}).
-917	Así el instantáneo puede quedar habilitado en todos los niveles sin que dos relés abran juntos.
-918	IEEE moderadamente inversa con los coeficientes de la IEEE {0} (el TCC imprime α = {1} y L = {2}).
-919	resumo.json trae los mismos datos en formato para programas, con el texto original de los eventos.
-920	Barra SE AGF sin fuente: sus interruptores se abren para que la red no la reenergice.
-921	Barra SE ESB sin fuente: sus interruptores se abren para que la red no la reenergice.
-922	Ningún relé actuó: la corriente de falla quedó por debajo de los arranques o el tramo estaba sin tensión.
-923	En los ensayos monofásicos la maleta inyectó solo las fases ({0} a {1} en un relé, {2} a {3} en el otro).
-924	En los reconectadores de línea la notación cuenta aperturas: "{0}" son tres aperturas por el instantáneo.
-925	Convencional (solo tiempo) o IEC {0} (selectividad lógica, {1} e instantáneo de la barra por GOOSE).
-926	Haga clic en un reconectador para abrirlo o cerrarlo, o en la barra de una SE para sacarla de servicio.
-927	Corrientes en el punto, ajustes del relé que actuó y la curva tiempo × corriente con el punto de operación.
-928	Cortocircuito máximo: el mayor entre {0} y FT en la barra del relé, entre todas las fuentes que pueden alimentarla.
-929	Falla fase-tierra justo después de {0}: {1} A en AQZ (RTC {2}) y {3} A en {4} (RTC {5}), cerca de {6} kA.
-930	El diagrama unifilar muestra el final de la simulación. Los tiempos son los del estudio (TCC de Rodrigues, {0}).
-931	El reconectador abre, espera el tiempo muerto y cierra de nuevo; si la falla continúa, repite hasta bloquearse.
-932	Origen de los datos, supuestos adoptados donde las fuentes no dan el valor y divergencias encontradas.
-933	{0} recierra tres veces y se bloquea; el FLISR abre {1} y cierra {2}, y {3} pasa a ser alimentado por la SE ESB.
-934	Los mensajes intercambiados aparecen en Información técnica, botón GOOSE; los datasets están en Tutoriales.
-935	Agotados los intentos, el reconectador se bloquea (lockout) y solo cierra por comando o por el self-healing.
-936	Falla permanente justo después de {0}, con los demás relés fuera de servicio, como en el ensayo aislado de la maleta.
-937	{0} y {1}: los mismos elementos aplicados a la corriente residual ({2}), que solo aparece en fallas a tierra.
-938	Barra SE AQZ {0} kV sin fuente: sus interruptores se abren para que la red no la reenergice.
-939	En {0} la animación es lenta en los milisegundos de la protección y rápida en los tiempos muertos del recierre.
-940	Recerrar {0} (actuó sin selectividad; la falla ya está aislada): restablece {1} A (holgura mínima {2} A)
-941	Idioma, unidades de longitud (métricas o inglesas), tamaño de la fuente de la interfaz y de los diagramas.
-942	En los reconectadores de línea la notación cuenta aperturas ("{0}" = tres aperturas, {1} = {2} en el ensayo de {3}).
-943	El color del tramo indica la subestación que lo alimenta: azul (Aquiraz), violeta (Eusébio) y naranja (Água Fria).
-944	La solución propuesta en el TCC extiende el bloqueo al {0} y agrega una {1} de respaldo con {2} ms adicionales.
-945	Instantáneos habilitados en los dos relés sin bloqueo: ambos abren y la falla deja toda la barra desenergizada.
-946	Cada reconectador tiene un relé {0} con elementos instantáneos ({1}) y temporizados ({2}), de fase y de neutro.
-947	Con falla en {0}, la SE Água Fria no admite {1} y {2} juntos: {3} llegaría a {4} A, por encima de los {5} A del cable.
-948	El FLISR decide {0} s después del bloqueo y hace una maniobra por segundo (valores ajustables en Configuración).
-949	Tiempos en ms en la eliminación de la falla y en s en los recierres y el restablecimiento; el cero es el inicio de la falla.
-950	Elija trifásica, bifásica, fase-tierra o fase-tierra mínima, la resistencia de falla y si es temporal.
-951	El texto del TCC cita {0} ms; el informe de este ensayo registra {1} ms ({2} ms es el valor del ensayo anterior).
-952	Solución propuesta en el TCC: el {0} también se bloquea y una {1} de respaldo con sumador cubre la falla del {2}.
-953	esquema de protección, self-healing, corrientes en los tramos, conjunto de ajustes, funciones IEC {0} y parámetros.
-954	GOOSE con latencia fija ({0} ms, clase {1} de la IEC {2}); interruptores con tiempo de interrupción fijo ({3} ms).
-955	Margen = tiempo aguas arriba − tiempo aguas abajo, con la falla en la barra del relé aguas abajo y al final de su zona.
-956	{0} son alimentados por la SE Eusébio ({1}), {2} y {3} también por la SE Eusébio ({4}) y {5} por la SE Água Fria ({6}).
-957	Corrientes en amperios primarios; en los ensayos de sobrecorriente, en amperios secundarios, como en la maleta de pruebas.
-958	Criterio del TCC: {0} s entre la protección general de barra y los alimentadores y {1} s a lo largo de los alimentadores.
-959	Es el ensayo que muestra que el neutro no participó: el {0} de {1} ({2} A, dial {3}) actuaría en cerca de {4} ms.
-960	{0} (instantáneo): actúa en tiempo definido (con un pequeño retardo ajustable) cuando la corriente supera el ajuste.
-961	Fuente: Enel, Especificación Técnica nº {0}, Espaciadores para Red Compacta (PM-Br {1}), versión {2}, figura {3}.
-962	En los reconectadores de la subestación, "{0}" son tres recierres: uno con el instantáneo habilitado y dos temporizados.
-963	El relé que ve la falla envía un mensaje de bloqueo al relé aguas arriba, que retiene su propio instantáneo.
-964	Barra Transformadores de la SE AQZ sin fuente: sus interruptores se abren para que la red no la reenergice.
-965	Corriente inyectada: {0} A en los dos relés (RTC {1}), es decir, {2} A, el cortocircuito trifásico en la barra {3} calculado en el TCC.
-966	{0} alimentado por {1} (grupo {2}): la tabla de ajustes del TCC indica "{3}" (sin recierre), igual que el grupo {4}.
-967	La teoría está aquí: red, protección {0}, recierre, IEC {1}, self-healing, ensayos de laboratorio, datos y fuentes.
-968	Cada nivel tiene un recierre menos que el anterior, y el tiempo muerto crece {0} s por nivel ({1} s en la subestación).
-969	Didáctico: cámara lenta en los milisegundos de la protección, avance rápido en los tiempos muertos y pausa corta en cada evento.
-970	El {0} del laboratorio ({1} en campo, grupo {2}) fue ensayado con {3} = {4} s, frente a {5} s en la tabla de ajustes del TCC.
-971	Los relés en serie deben actuar en orden: el más cercano a la falla abre primero y el de aguas arriba solo actúa si aquel falla.
-972	Cerrar {0}: isla {1} ({2} A) inviable: {3} con {4} A > ampacidad de {5} A; tensión mínima de {6} pu por debajo de {7} pu.
-973	Ciclo: en los reconectadores de la SE cuenta recierres ({0} = aperturas {1}); en los de línea, aperturas ({2} = tres aperturas).
-974	Dimensionamiento de los TC: en los alimentadores de la SE AQZ, Icc/FS = {0} A supera el primario del TC elegido ({1} A) en {2}.
-975	Mismo esquema del ensayo (a) con falla fase-tierra: {0} A en AQZ_MT (RTC {1}) y {2} A en AQZ (RTC {3}), cerca de {4} kA.
-976	Ensayos realizados en el laboratorio con cuatro relés {0} y la maleta de pruebas Conprove {1}, con los ajustes del alimentador {2}.
-977	El dibujo oficial de la cruceta {0} (dibujo {1} del estándar PE-C {2} de Enel CE) no está publicado en el sitio de la distribuidora.
-978	La protección general de barra ({0}) elimina la falla; el FLISR abre los cuatro alimentadores y restablece lo que permite la ampacidad.
-980	Después de que la protección se bloquea, el sistema de restablecimiento automático (FLISR) recierra la mayor carga posible sin la parte defectuosa.
-981	El ritmo didáctico deja la protección en cámara lenta y acelera los tiempos muertos; en Configuración también existe el modo tiempo real.
-982	Los relés intercambian mensajes GOOSE por la red Ethernet en pocos milisegundos, lo que permite funciones de protección distribuidas.
-983	Ajustes de campo anexos al TCC: la columna "Ajuste {0} (s)" trae corrientes en amperios (por ejemplo {1} y {2}), no tiempos.
-984	Elija una falla, inicie la simulación y siga la protección y el self-healing en el diagrama y en el panel de información técnica.
-985	Impedancias equivalentes de las SE ESB y AGF tomadas del informe de ANAFAS anexo al TCC, para los cálculos con restablecimiento.
-986	Si los mensajes de bloqueo dejan de llegar, el relé que los recibe inhibe su propio instantáneo y pasa a actuar por la curva {0}.
-987	Curva simulada en azul, arranques del {0} y del {1} en verde discontinuo; puntos medidos en verde (aprobado) o rojo (reprobado).
-988	En la tabla de ajustes, "planilla" marca el relé ajustado con la planilla de cálculos del autor y "editado", el relé modificado por el usuario.
-989	Números bajo el tramo: longitud y, con las corrientes activadas, la corriente; el trazo punteado en movimiento indica el sentido del flujo.
-990	El TCC adoptó la cruceta {0} para calcular las impedancias de todos los cables desnudos, por ser la estructura predominante en esta red rural.
-991	El texto del TCC afirma que todas las actuaciones quedaron dentro del margen; las tablas de resultados del propio TCC no lo confirman.
-992	Cerrar {0}: isla {1} ({2} A) inviable: {3} con {4} A > ampacidad de {5} A; carga de {6} A en {7} por encima del arranque de fase ({8} A).
-994	El criterio del estudio exige {0} s de margen entre relés a lo largo del alimentador y {1} s entre la protección de barra y los alimentadores.
-995	Conductor, carga, respaldo, impedancias y el plano de la estructura (cruceta {0} o espaciador de la red compacta) con las cotas del TCC.
-996	Ninguna maniobra de respaldo: no había tramo sano desenergizado que restablecer, o ninguna transferencia cabía sin violar ampacidad o arranque.
-997	Solución propuesta en el TCC: el bloqueo se extiende al {0} y una {1} de respaldo con sumador de {2} s garantiza la protección si el {3} falla.
-998	Ejemplo de restablecimiento del estudio: {0} recierra tres veces y se bloquea; el FLISR abre {1} y cierra {2}, y {3} pasa a ser alimentado por la SE ESB.
-999	Cortocircuito por componentes simétricas con impedancias serie acumuladas (red radial), base {0} MVA / {1} kV, tensión prefalla {2} pu.
-1000	Lo simulado usa las ecuaciones del motor (curva IEC y tiempo definido con el procesamiento de {0} ms) y los ajustes secundarios del relé ensayado.
-1001	El trip remoto por {0} no llega (pérdida del GOOSE en el simulador; {1} desactivado en el ensayo): {2} abre por la {3} de respaldo, con mayor retardo.
-1002	Restablecimiento: cierra los reconectadores normalmente abiertos que devuelven más carga sin superar la ampacidad de los cables ni el arranque de los relés.
-1003	Recierre por intento: "I" habilita el {0} en la operación; en los reconectadores de la SE el ciclo cuenta recierres, en los de línea cuenta aperturas.
-1004	Si la corriente continúa {0} ms después del trip (interruptor trabado), el relé envía un trip remoto al relé aguas arriba, que abre en su lugar.
-1005	Cada etapa se enciende con la animación: falla, detección, ciclo de recierre (en serpentina, con los tiempos muertos), aislamiento y restablecimiento.
-1006	Exportar el diagrama en PNG, abrir el TCC de Mário Sérgio, cambiar el idioma, alternar el tema claro u oscuro y reabrir este tutorial con el botón ?.
-1007	Falla justo después de {0} con el interruptor de {1} sin abrir. {2} bloquea el instantáneo de AQZ_MT por GOOSE y, {3} ms después del trip, envía trip por {4}.
-1008	Inserción manual (inicio) para crear cualquier falla, Fallas base con casos listos, Configuración y Tutoriales con la teoría y los datos del estudio.
-1009	Protección general de barra ({0}) modelada como un único equivalente que ve toda la corriente de falla de la SE AQZ, como en los cálculos del TCC.
-1010	El diagrama de la red en el TCC indica {0} = {1}, pero la composición de cables del tramo suma {2} ({3} + {4}), valor coherente con la impedancia publicada.
-1011	Según los registros del ensayo, ambos abren en la primera y la segunda falla; en la tercera AQZ ya tiene el {0} bloqueado y solo {1} abre, hasta bloquearse.
-1012	Nodos lógicos: PIOC (sobrecorriente instantánea), PTOC (temporizada), RBRF (falla de interruptor), PTRC (acondicionamiento del trip), GGIO (E/S genérica).
-1013	Carga de {0} y {1}: la tabla de cargas del TCC informa solo el total de los tres tramos ({2} A); el reparto se hizo en proporción a la longitud.
-1014	{0} (temporizado): actúa con tiempo inverso a la corriente, t = TD · (β / (M^α − {1}) + L), donde M = I / Ipickup es el múltiplo del arranque, limitado a {2}.
-1015	Vea dónde hacer clic para insertar fallas, seguir la protección y el recierre, comparar el esquema convencional con IEC {0} y exportar los resultados.
-1016	En el diagrama de alcance máximo del alimentador {0}, el TCC indica {1} = {2} A en la barra {3}; la tabla de cortocircuitos y la relación √{4}·{5} dan {6} A.
-1017	El {0} del ensayo ({1} en campo, grupo {2}) tiene {3} = {4}: dos aperturas y tiempo muerto de {5} s, como pide el criterio del autor para reconectadores de línea.
-1018	La orden de ajuste de campo (OAP {0}) usa la misma notación "{1}" para tres aperturas (tiempos muertos {2} s), y los ajustes de campo se leyeron así.
-1019	Curvas IEC (NI, MI, EI) con múltiplo limitado a {0}; elementos {1} de tiempo definido; {2} integrado en el tiempo (disco de inducción) con reposición instantánea.
-1020	Insertar falla (clic en el punto del tramo), Maniobrar llaves (reconectadores y pérdida de subestación) y Falla de interruptor (traba un reconectador antes de la falla).
-1021	Los ajustes de {0} y la mayoría de las tablas del TCC se refieren a las configuraciones de alcance máximo, en las que los reconectadores de línea son alimentados por la SE AQZ.
-1022	{0}: arranque (A) / dial y curva; {1}: arranque (A) / retardo (ms). "planilla": relé sin ajuste en la tabla del estudio, ajustado con la planilla de cálculos del autor.
-1023	La figura del espaciador en el TCC es esquemática: las cotas de {0} y {1} hasta el mensajero no cierran con {2} y {3} entre fases (darían cerca de {4} de A a C).
-1025	Las impedancias de los cables se calcularon con la disposición de las estructuras estándar de Coelce: cruceta normal {0} para cables desnudos y espaciador para la red compacta.
-1026	En el diagrama de alcance máximo del alimentador {0}, el TCC indica IccFTm = {1} A en la barra {2}; la tabla de cortocircuitos da {3} A, valor que el simulador reproduce.
-1027	Mensajes de selectividad lógica no disponibles: por la supervisión de la calidad del mensaje, los relés que los reciben quedan con el {0} bloqueado y actúan por la curva {1}.
-1028	Para la sensibilidad, el arranque de fase debe verse con múltiplo de al menos {0} en el cortocircuito bifásico de la barra remota, y el de neutro con {1} en el cortocircuito fase-tierra.
-1029	Subestación Aquiraz (AQZ, {0} kV), cuatro alimentadores radiales con {1} tramos e interconexiones normalmente abiertas con las subestaciones Eusébio (ESB) y Água Fria (AGF).
-1030	Los ensayos usan los ajustes del relé ensayado cuando difieren de los del estudio y un tiempo de procesamiento de {0} ms en los elementos {1} y en el {2}, calibrado en esos informes.
-1031	Cerrar {0}: isla {1} ({2} A) inviable: {3} con {4} A > ampacidad de {5} A; {6} con {7} A > ampacidad de {8} A; carga de {9} A en {10} por encima del arranque de fase ({11} A).
-1032	Cortocircuitos en las barras de cada alimentador en la configuración de alcance máximo (cada alimentador extendido hasta el punto más lejano que puede alimentar), calculados por el simulador.
-1033	El trip de {0} medido ({1} ms) es cerca de {2} ms más lento que en el trifásico porque la corriente queda solo {3} por encima del arranque del {4}; el simulador no modela esa dependencia.
-1034	La SE AQZ recibe {0} kV de la Regional Aquiraz II (CHESF) y tiene dos transformadores de {1} MVA que alimentan la barra de {2} kV, protegida por el relé general de barra ({3}).
-1035	Insertar falla, Maniobrar llaves (abrir y cerrar reconectadores o sacar una subestación de servicio) y Falla de interruptor (traba un reconectador antes de la falla, para probar el {0}).
-1036	FLISR: localización por el relé más aguas abajo que arrancó, aislamiento de la zona y restablecimiento por la alternativa que recupera más carga sin violar la ampacidad ni el arranque de fase.
-1037	Deja las distancias entre los soportes a cargo del fabricante, respetando las distancias de fuga, y por eso no sustituye las cotas del TCC en el cálculo de las impedancias.
-1038	Los archivos de ProteCAD de la carpeta del TCC ({0}) contienen una iteración anterior del estudio, con ajustes de línea diferentes de los finales (por ejemplo {1} con {2} A y {3} con {4} A).
-1039	¹ En el informe, la eliminación es el inicio del estado posfalla de la maleta, que avanza {0} ms (retardo programado) después de recibir el GOOSE de trip; la recepción agrega de {1} a {2} ms.
-1040	En el {0} los elementos {1} miden el canal IN, que no recibió corriente: los tiempos medidos solo son coherentes con los elementos de fase (con neutro, {2} abriría por el {3} en cerca de {4} ms).
-1041	A lo largo de las líneas, reconectadores normalmente cerrados (RS) dividen el alimentador en tramos, y reconectadores normalmente abiertos (RL) conectan el alimentador a otra subestación como respaldo.
-1042	Planilla de cálculos: los arranques de neutro de los reconectadores de línea ({0} A, {1} A, {2} A) siguen un criterio anterior; la tabla de ajustes del TCC y los relés ensayados usan {3} a {4} A.
-1043	Relés del alimentador hasta el punto más lejano que puede alimentar (configuración de alcance máximo), con los ajustes del conjunto activo y el grupo correspondiente al sentido de alimentación.
-1044	En el laboratorio el contacto {0} no estaba conectado ({1} = {2}) y el tiempo muerto solo empezó a contar al final del pulso de trip (TDURD = {3} s); por eso el recierre salió cerca de {4} s después del ajuste.
-1045	Retardos del {0}: {1} s en los alimentadores de la SE AQZ (orden de ajuste OAP {2}) y los del estudio en los reconectadores de línea, porque los ajustes de campo no los informan. {3} y {4} mantienen los ajustes de la base.
-1046	Planilla de cálculos, hoja "SE AQZ": {0} de la protección general de barra en {1} A y {2} A y dial del {3} en {4}; la tabla de ajustes del TCC y el relé ensayado usan {5} A ({6} del cortocircuito bifásico) y dial {7}.
-1047	En los reconectadores de la SE el TCC cuenta recierres: "{0}" es "un recierre instantáneo y dos temporizados", con el {1} bloqueado a partir del segundo recierre, es decir, aperturas {2} y {3} ({4} = {5}).
-1048	El arranque del {0} medido con rampa quedó {1} a {2} por encima del ajuste en todos los relés, y "Reprob." en {3} y {4}: con corriente creciente, la rampa registra el instante del trip temporizado, no el del arranque.
-1049	El texto del TCC dice que AQZ "no volvió a actuar durante las fallas siguientes", pero la tabla de GOOSE del ensayo registra trip de AQZ también en la segunda falla ({0} en {1} s), coherente con el {2} habilitado en {3} y {4}.
-1050	El criterio del autor para reconectadores de línea (una apertura menos que {0}, que tiene {1}), el relé ensayado ({2} = {3}; dos aperturas y tiempo muerto de {4} s en el ensayo de recierre) y los ajustes de campo dan "{5}".
-1051	Los puntos "Reprob." de tiempo definido ({0} y {1}) quedaron fuera de la ventana de ±{2} configurada en la maleta porque esta no considera el procesamiento del relé ({3} a {4} ms más allá del ajuste, el mismo efecto medido en los ensayos con GOOSE).
-1052	Ciclo {0} del TCC (un recierre instantáneo y dos temporizados, criterio de los reconectadores de subestación), implementado en el {1} con {2} = {3} y torque control "AND ({4} OR {5})": {6} habilitado en las dos primeras aperturas y tres recierres.
-1053	Múltiplo mínimo: {0} en fase (cortocircuito bifásico) y {1} en neutro (cortocircuito fase-tierra) en la primera barra remota. {2} en la barra: tiempo de la curva con falla trifásica en la barra del propio relé, en ms; el objetivo es {3} ms en los reconectadores de la SE y {4} ms a lo largo del alimentador.
-1054	Los relés sin ajuste en ese estudio ({0} y {1} de la SE ESB, {2} de la SE AGF y {3}) usan los cálculos del autor en la planilla del TCC: hojas "SE ESB" y "SE AGF" ({4} y ciclo {5} con tiempo muerto de {6} s, el mismo criterio de los reconectadores de subestación) y "Dimensionamento TC e TP" (RTC).
-1055	Fuente: {0}
-1056	Pérdida de la {0}.
-1057	Pérdida de la {0}: barra desenergizada.
-1058	Elija o inserte una falla para ver este resultado.
-1059	Falla permanente {0} en la barra J: I = {1} A, alimentada por la {2}.
-1060	Falla permanente {0} en la barra {1}: I = {2} A, alimentada por la {3}.
-1061	Falla permanente {0} en la barra SE AGF: I = {1} A, alimentada por la {2}.
-1062	Falla permanente {0} en la barra SE ESB: I = {1} A, alimentada por la {2}.
-1063	Falla permanente {0} en la barra SE AQZ {1} kV: I = {2} A, alimentada por la {3}.
-1064	Falla permanente {0} en el tramo {1} ({2} de la longitud): I = {3} A, alimentada por la {4}.
-1065	Falla temporal {0} en el tramo {1} ({2} de la longitud): I = {3} A, alimentada por la {4}.
-1066	Falla {0} en el tramo {1} ({2} de la longitud): tramo desenergizado, sin corriente de falla.
-1067	Falla permanente {0} en la barra Transformadores de la SE AQZ: I = {1} A, alimentada por la {2}.
-1068	Falla permanente {0} en el tramo {1} ({2} de la longitud): I = {3} A ({4} = {5} A), alimentada por la {6}.
-1069	Modo
-1070	Tema oscuro
-1071	Exportar PNG
-1072	Diagrama unifilar
-1073	Controles de la simulación
-1074	Descargar el diagrama en PNG
-1075	Abrir el TCC de Mário Sérgio (PDF)
-1076	Tema claro (clic para el oscuro)
-1077	Diagrama unifilar de la red de distribución de Aquiraz
-1078	Protección IEC {0} y restablecimiento automático · SE AQZ {1} kV
-1079	Tema oscuro (clic para el claro)
+106	Icc (FT)
+107	Icc sim.
+109	M neutro
+110	planilla
+111	Protección
+112	Guías
+114	Simulada
+115	Simulado
+116	Respaldo:
+117	Trip (s)
+119	curva {0}
+121	barra {0}
+122	barra ESB
+123	bloqueado
+124	Bloqueado
+125	Carga TCC
+126	Categoría
+130	De → para
+131	descoord.
+132	Descripción
+133	desactivado
+134	Dial (TD)
+135	Estructura
+136	Exportar:
+137	Generado el
+138	Icc ({0})
+139	Icc (FTm)
+140	Modelado
+141	Nodo lógico
+142	Reconectador
+143	sin falla
+144	Simulador
+148	Tiempo (s)
+149	trip (ms)
+150	Tutoriales
+151	{0} (fase)
+152	en espera
+153	Ampacidad
+154	Automático
+155	Descargar CSV
+156	Carga sim.
+157	en servicio
+158	cierre
+159	Herramienta
+160	IEC e IEEE
+161	permanente
+162	Reproducción
+163	restablecido
+164	Resultado:
+165	sin tensión
+166	Suministro
+167	Tiempo real
+168	temporal
+169	Temporal
+171	Tramo {0}
+172	Velocidad
+173	Alimentador
+174	Cable (Ω/km)
+175	Criterios ↗
+176	Dispositivo
+177	ensayo: {0}
+178	Equipo
+179	esquema {0}
+180	Fallas base
+181	Fundamentos
+182	Grupo activo
+183	Grupo único
+184	Par y falla
+185	Kilómetros
+186	Referencias
+187	Reproducción:
+188	Resultado ↗
+189	sin actuación
+190	sin maniobra
+192	también actúa
+193	Tiempo muerto
+194	Trip de {0}
+196	Visión general
+197	{0} (neutro)
+198	{0} fase (A)
+199	{0} en la barra
+201	Convencional
+202	Corriente (A)
+203	Cotas en mm.
+204	Falla en {0}
+205	Fallas base:
+206	Cerrar (Esc)
+207	Ocupación (%)
+209	Pérdida SE ESB
+210	restablecimiento
+211	Relé / ciclo
+213	{0}ª apertura
+214	Alim. / barra
+216	actuó ({0} s)
+217	Configuración
+218	Coordinograma
+220	De {0} a {1}.
+222	falla extinguida
+223	Fase y neutro
+224	Insertar falla
+225	Latencia (ms)
+227	Paso a paso
+228	Primer trip
+229	Tiempos en ms.
+230	Tipo de falla
+231	Tipo de falla
+232	{0} (objetivo {1})
+233	{0} A de {1} A
+234	arranque {0} (A)
+235	Alimentada por
+236	Ampacidad (A)
+237	Análisis del FLISR
+238	Las tres etapas
+239	actuó ({0} ms)
+240	Barra {0}
+241	Configuración:
+242	Conjunto activo
+243	Coordinogramas
+244	Corriente actual
+245	Datasets GOOSE
+246	diagrama final
+247	GOOSE bloqueo
+248	Mensajero (M)
+249	no necesario
+250	Partes de la pantalla
+251	Saltar tutorial
+253	Spacer {0} mm²
+254	FLISR concluido.
+255	Tiene tres pestañas.
+256	Tramo de la red
+257	Trip de AQZ_MT
+258	retardo {0} (ms)
+259	{0} equivalente
+261	Aplicar ajustes
+262	barra {0} {1} A
+263	Llaves abiertas:
+264	Corriente: {0} A
+265	Corrientes en A.
+266	cortocircuitos en el punto
+267	Eliminación (ms)
+268	Equipo {0}
+269	Falla barra AQZ
+270	Inserción manual
+271	Maniobrar llaves
+272	mensajes GOOSE
+273	Mensajes GOOSE
+274	Múltiplo (fase)
+275	operación normal
+276	arranque de fase
+277	Arranque fase (A)
+278	Resumen de la falla
+279	solo trip por {0}
+280	Tiempo fase (ms)
+281	Tiempo muerto (s)
+282	Tutorial guiado
+283	{0} abrió (FLISR).
+284	{0}º recierre
+285	Aperturas de {0}
+286	Ciclo (ej.: {0})
+287	Haga clic en el tramo
+288	Cobre desnudo {0} mm²
+289	Cómo leer el ciclo
+290	Editar ajustes ↗
+291	FT mínima en {0}
+292	Icc {0} en la barra
+293	Inserción manual:
+294	Ocultar arranques
+295	Paso {0} de {1}
+296	Tema siguiente →
+297	reles del camino
+298	solo bloqueo (SL)
+299	tramos al final
+300	Tramos alimentados
+301	Última simulación
+302	{0} abrió (trip).
+303	{0} de respaldo
+304	{0} cerró (FLISR).
+305	{0} ms ({1} resp.)
+306	← Tema anterior
+307	Cubierta del cable
+308	corriente de falla
+309	interruptor cerrado
+310	Ejemplo de límite
+311	Cerrar el tutorial
+312	IEC Inversa Larga
+313	IEC Muy Inversa
+314	Inglesas (ft, mi)
+315	arranque de neutro
+316	Arranque neutro (A)
+317	Contraer el panel
+318	restablece {0} A
+319	Resultados (.zip)
+320	Ritmo de la animación
+321	Tiempo neutro (ms)
+322	Trip sin apertura
+323	{0} (antes del {1})
+324	AQZ_MT (Bloqueado)
+325	Retardo del {0} (ms)
+326	Ciclo completo (s)
+327	coordinograma fase
+328	Cruceta normal {0}
+329	Decisión del FLISR (s)
+330	diagrama de tiempos
+331	Diagrama de tiempos
+332	Documento original
+333	entregada en {0} ms
+334	Estructuras y cables
+335	Falla de interruptor
+336	Fuente de la interfaz
+337	Fuentes y supuestos
+338	Idioma y apariencia
+339	IEEE Muy Inversa
+340	Pérdida de mensajes
+341	Tensión mínima (pu)
+342	todos los mensajes
+343	Trip → recierre
+344	Volver al diagrama
+345	{0} → Eusébio (ESB)
+346	{0} bloquea AQZ_MT
+347	abre {0}, cierra {1}
+348	AQZ_MT abrió (FLISR).
+349	barra {0}, FT {1} A
+350	ACSR {0} AWG (Poppy)
+351	Cómo leer el diagrama
+352	Conjunto de ajustes
+353	Elementos {0} y {1}
+354	Esquema de protección
+355	Estado final de {0}
+356	Iniciar la simulación
+357	Latencia GOOSE (ms)
+358	Relé y barra remota
+359	Selectividad lógica
+360	t desde la falla (s)
+361	Tabla de ajustes ↗
+362	trip del propio IED
+364	AQZ_MT abrió (trip).
+365	coordinograma neutro
+366	Corriente de fase (A)
+368	Eliminación de la falla¹
+369	ESPACIADOR ROMBOIDAL
+370	Espaciador polimérico
+371	Información de la falla
+372	Información técnica
+373	El simulador usa {0}.
+374	poco más de {0} ms
+375	RED COMPACTA {0} kV
+376	Salida de alimentador
+377	Selectividad lógica:
+378	{0} (fallas de {1} s)
+379	{0} → Água Fria (AGF)
+380	{0}ª apertura · muerto
+381	Ajustes del relé ({0})
+382	Alimentador {0} ({1})
+383	comando de cierre
+384	Coordinograma de fase
+385	Corriente / ampacidad
+386	Corrientes en los tramos
+387	Estado del recierre
+388	cerrado, alimentando {0}
+389	Cerrar Coordinogramas
+390	Cerrar Datasets GOOSE
+391	Información técnica:
+392	O elija una parte:
+393	poco menos de {0} ms
+394	Calidad del mensaje
+395	Rayo: punto de la falla.
+396	Aperturas de {0} ({1})
+397	Abrir {0} (aislamiento)
+398	Cobre desnudo {0} mm² ({1})
+399	Cómo leer los resultados
+400	Corriente calculada (A)
+401	Elemento que abrió {0}
+402	Ensayos de laboratorio
+403	Exportar los resultados
+404	Cerrar Mensajes GOOSE
+405	Figura original del TCC
+406	Mensajes GOOSE usados
+407	Mostrar todos los pares
+408	Supuestos del simulador
+409	Recierre automático
+410	{0} · tiempo muerto {1} s
+411	{0} (tres recierres)
+412	{0} y {1} abren juntos.
+413	{0}. Fuentes y supuestos
+414	Ampliar el coordinograma
+415	ACSR {0} MCM (Partridge)
+416	Coordinograma de neutro
+417	Didáctico o tiempo real.
+418	Separación entre fases
+419	Funciones IEC {0} (GOOSE)
+420	IEC Normalmente Inversa
+421	Aislador de espiga {0} kV
+422	Parámetros de la simulación
+423	Reconectador de línea (NC)
+424	Tiempos y márgenes en ms.
+425	Unidades de longitud
+426	Velocidad de la simulación
+427	{0} ({1}ª y {2}ª fallas)
+428	{0}. Aislamiento de la falla
+429	{0}. Pérdida de subestación
+430	La flecha contrae el panel.
+431	Ajustes de campo (extra)
+432	Ajustes del estudio (base)
+433	Barra SE AQZ {0} kV
+434	Carga de los tramos
+435	Editar {0} · Grupo único
+436	Ensayos de sobrecorriente
+437	Falla de interruptor ({0})
+438	Herramientas del encabezado
+439	Figuras originales del TCC
+440	fin de la zona de {0} {1} A
+441	IEC Extremadamente Inversa
+442	Maniobras en esta simulación
+443	Múltiplo máximo de la curva
+444	Resistencia de falla (Ω)
+445	Secuencia de recierre
+446	Trip de {0} tras la falla
+447	velocidad de {0} a {1}.
+448	Volver a la operación normal
+449	{0} (fase, tiempo inverso)
+450	{0}. Restablecimiento (FLISR)
+451	{0}. Self-healing (FLISR)
+452	Abrir AQZ_MT (aislamiento)
+453	Abrieron juntos: {0} ({1}).
+454	bloqueo recibido (GOOSE)
+455	Configuración y tutoriales
+456	Corriente residual {0} (A)
+457	Elemento de cada apertura
+458	Equivalente de la subestación
+459	ESTRUCTURA {0} · CONDUCTORES DESNUDOS
+460	Hacer el tutorial completo
+461	Cerrar Diagrama de tiempos
+462	Cerrar Fuentes y supuestos
+463	Magnitud del coordinograma
+464	IEEE Extremadamente Inversa
+465	Transformadores de la SE AQZ
+466	Trip de {0} → trip de {1}
+467	· red aérea con conductores desnudos
+468	{0} (solo en la primera falla)
+469	{0}. Cómo usar el simulador
+470	Apertura del interruptor (ms)
+471	Carga alimentada al final (A)
+472	Ciclo de recierre ({0})
+473	Configuración de la simulación
+474	Distancia media geométrica
+475	DMG = ∛(Dab·Dbc·Dac) = {0}
+476	Espaciador de la red compacta
+477	Factor de potencia de la carga
+478	IEEE Moderadamente Inversa
+479	Ir al final de la simulación
+480	Número de aperturas de {0}
+481	Número de aperturas del {0}
+482	Sumador del respaldo (ms)
+483	Tiempo del primer trip (s)
+484	{0}. Convencional x IEC {1}
+485	{0}. Ensayos de laboratorio
+486	Capas visuales del diagrama
+487	ciclo completo hasta el bloqueo
+488	Conjunto: Ajustes de campo.
+489	Coordinación y sensibilidad
+490	Corriente residual ({0}) (A)
+491	Cortocircuitos en las barras
+492	El interruptor permanece abierto.
+493	Editar AQZ_MT · Grupo único
+494	Tabla de ajustes de los relés
+495	Trip de AQZ_MT tras la falla
+496	trip por falla de interruptor
+497	{0} par(es) descoordinado(s)
+498	{0}. Detección de la falla ({1})
+499	abierto (normalmente cerrado)
+500	Gris discontinuo: sin tensión.
+501	cerrado (normalmente abierto)
+502	fin de la zona de {0}, FT {1} A
+503	Intervalo entre maniobras (s)
+504	Ventana del diagrama de tiempos
+505	Protección general de barra
+506	Resistencia de falla en ohmios
+507	SL bloqueando solo el {0} + {1}
+508	Respaldo (normalmente abierto)
+509	Trip {0} de {1} tras la falla
+510	Trip de {0} → trip de AQZ_MT
+511	{0} de respaldo (+ sumador)
+512	{0} de respaldo (Phase TOC)
+513	{0} cerró (recierre {1}).
+514	{0}. Falla de interruptor ({1})
+515	abre {0}, abre {1}, cierra {2}
+516	Abrir {0} para dividir la isla
+517	Bloqueado · tiempo muerto {0} s
+518	ACSR {0} MCM (Partridge) ({1})
+519	cerrado (normalmente cerrado)
+520	Cerrar Ensayos de laboratorio
+521	Simulador comparado con el TCC
+522	Trip {0} de {1} → trip de {2}
+523	Trip de {0} → trip {1} de {2}
+524	{0}. Datos de la red y validación
+525	Abrieron juntos: {0} ({1} resp.).
+526	CRUCETA DE HORMIGÓN · TANGENTE
+527	Datos, modelado y referencias
+528	Cerrar Parámetros de la simulación
+529	Herramientas de inserción manual
+530	Fuente de diagramas y gráficos
+531	Panel de información técnica
+532	Reconectador de interconexión (NA)
+533	{0} (GOOSE {1} ms antes del {2})
+534	{0}. Ciclo de recierre ({1})
+535	Compare ambos en la misma falla.
+536	Configuración: esquema IEC {0}.
+537	Corrientes de cortocircuito en el punto (A)
+538	Diagrama de tiempos de la simulación
+539	Falla permanente justo después de {0}.
+540	Cerrar Carga de los tramos
+541	Cerrar Ensayos de sobrecorriente
+542	Grupo único (planilla del autor)
+543	Clic para opciones de la subestación
+544	Mismo esquema sin el trip por {0}
+545	Son cuatro aperturas: {0} y {1}.
+546	Sello BLQ: recierre bloqueado.
+547	FLISR: ninguna maniobra necesaria.
+548	Trip de {0} → trip {1} de AQZ_MT
+549	{0}: arranque ({1}) con I = {2} A.
+550	{0}. Recierre automático ({1})
+551	retardo mayor que en el caso anterior
+552	Carga sin suministro al final (A)
+553	Corriente inyectada (A secundarios)
+554	Curvas de los relés y puntos medidos
+555	Dab = {0} · Dac = {1} · Dbc = {2}
+556	Dab = {0} · Dbc = {1} · Dac = {2}
+557	El FLISR abre {0} y restablece solo {1}.
+558	Recierre de un IED ({0} = {1})
+559	Recierre de un IED (AQZ = {0})
+560	Tiempo desde el inicio de la falla (s)
+561	· red compacta con cable protegido
+562	{0} A · IEC Muy Inversa · TD {1}
+563	{0} bloquea {1}; {2} bloquea {3}
+564	La secuencia está en Paso a paso.
+565	Carga de todos los tramos ↗
+566	Clic para ver ajustes y comandos
+567	Cerrar Cortocircuitos en las barras
+568	Cerrar Tabla de ajustes de los relés
+569	El Paso a paso muestra cada etapa.
+570	REGIONAL AQUIRAZ II (CHESF) {0} kV
+571	Registro completo de eventos ({0})
+572	Tiempo desde el inicio de la falla (ms)
+573	Valen para las próximas simulaciones.
+574	{0}. Visión general de la red de Aquiraz
+575	Conjunto: Ajustes del estudio (base).
+576	Corriente: {0} A ({1} de la ampacidad)
+577	Cotas entre los ejes de los conductores
+578	Divergencias encontradas en las fuentes
+579	Familias de curvas de tiempo inverso
+580	Supervisión de la calidad del mensaje
+581	TC: cortocircuito y carga máximos por relé
+582	{0}: BLOQUEO (trip remoto por {1}).
+583	{0}. Protección de sobrecorriente ({1})
+584	Abrieron juntos: {0} ({1}), {2} ({3}).
+585	AQZ_MT: arranque ({0}) con I = {1} A.
+586	Configuración: esquema Convencional.
+587	Diagrama unifilar de la red de Aquiraz
+588	Ensayo: SL bloqueando solo el {0} + {1}
+589	Exigir tensión mínima en el restablecimiento
+590	Mostrar solo los pares fuera del criterio
+591	Múltiplo del arranque (M = I / Ipickup)
+592	El self-healing abre {0} y cierra {1}.
+593	El simulador usa la tabla de ajustes.
+594	Recierre de dos IED (AQZ + {0})
+595	Selectividad lógica y {0}: {1} y {2}
+596	Selectividad lógica y {0}: AQZ y {1}
+597	Tramos alimentados en la operación normal.
+598	Vuelva, cambie a IEC {0} y repita.
+599	{0} bloquea AQZ_MT; {1} bloquea {2}
+600	{0}: BLOQUEO (intentos agotados).
+601	La elección queda guardada en este navegador.
+602	Las etapas se encienden a medida que ocurren.
+603	Corrientes en los tramos y flujo animado
+604	fallas listas en la barra de controles.
+605	Número azul: cuenta del tiempo muerto.
+606	No se informan los retardos del {0}.
+607	Procesamiento del relé, {0} y {1} (ms)
+608	Selectividad lógica + {0} (trifásica)
+609	Tiempo de los mensajes en el ensayo: {0} ms.
+610	Aquiraz Self-Healing · t = {0} s · {1}
+611	Carga pesada: {0} A · ampacidad {1} A
+612	Recierre, selectividad lógica y {0}
+613	Reproducir o pausar (barra espaciadora)
+614	Selectividad lógica + {0} (fase-tierra)
+615	Self-healing (restablecimiento automático)
+616	{0} abre cuatro veces ({1}) y se bloquea.
+617	Abrieron juntos: AQZ_MT ({0}), {1} ({2}).
+618	AQZ_MT: BLOQUEO (trip remoto por {0}).
+619	Elija una y presione ▶ para iniciar.
+620	Impedancias de los cables calculadas en el TCC
+621	Selectividad lógica y {0}: AQZ_MT y AQZ
+622	{0} A · IEC Normalmente Inversa · TD {1}
+623	{0} pasa a ser alimentado por la SE Eusébio.
+624	Debajo de cada valor, el del TCC y el error.
+625	Criterios de coordinación y sensibilidad
+626	Ensayo: Mismo esquema sin el trip por {0}
+627	Falla de interruptor ({0}) con trip remoto
+628	Grupo {0}, alimentado por {1} (lado {2})
+629	Reconectador de línea (normalmente cerrado)
+630	Restaurar ajustes y parámetros originales
+631	{0}: BLOQUEO (recierre deshabilitado).
+632	Ciclos usados en la red (ajustes del estudio)
+633	Ensayo: Recierre de un IED ({0} = {1})
+634	Ensayo: Recierre de un IED (AQZ = {0})
+635	Contraer el panel de información técnica
+636	Cerrar Familias de curvas de tiempo inverso
+637	Cerrar TC: cortocircuito y carga máximos por relé
+638	Los dos instantáneos de fase actúan juntos.
+639	Los valores valen para la próxima simulación.
+640	{0}. Primer caso: falla permanente en {1}
+641	Dbc igual a Dac por la simetría del espaciador.
+642	Relés fuera de servicio en este ensayo: AQZ_MT.
+643	Reconectador/interruptor de salida de alimentador
+644	Solo selectividad lógica, sin {0} (trifásica)
+645	AQZ_MT: BLOQUEO (recierre deshabilitado).
+646	Ciclo de recierre según el criterio del autor.
+647	Haga clic en el punto del tramo donde quiere la falla.
+648	Clic para configurar una falla en este punto
+649	Combinación personalizada de las funciones de abajo.
+650	Cortocircuitos en las barras: simulador x TCC
+651	Editar {0} · Grupo único (planilla del autor)
+652	Ensayo: Recierre de dos IED (AQZ + {0})
+653	Espaciador romboidal en el estándar actual de Enel
+654	Los tiempos mostrados son siempre los del estudio.
+655	Solo selectividad lógica, sin {0} (fase-tierra)
+656	Aquiraz Self-Healing: resultados de la simulación
+657	Ensayo: Selectividad lógica + {0} (trifásica)
+658	Línea roja: camino de la corriente de falla.
+659	Sin selectividad lógica y sin {0} (trifásica)
+660	Spacer {0} mm² ({1}) + Cobre desnudo {2} mm² ({3})
+661	{0}: arranque ({1}) con I = {2} A, {3} = {4} A.
+662	{0}. IEC {1}: GOOSE, selectividad lógica y {2}
+663	La curva {0} de {1} actúa antes del trip por {2}.
+664	La última simulación no intercambió mensajes GOOSE.
+665	Haga clic en una fila para editar el grupo activo.
+666	Ensayo: Selectividad lógica + {0} (fase-tierra)
+667	Reconectador de interconexión (normalmente abierto)
+668	Sin selectividad lógica y sin {0} (fase-tierra)
+669	{0}. Self-healing: localizar, aislar y restablecer
+670	Cerrar Criterios de coordinación y sensibilidad
+671	Al final: {0} A alimentados y {1} A sin suministro.
+672	Extender el bloqueo al {0} con {1} de respaldo
+673	Cerrar Ensayo: Recierre de un IED (AQZ = {0})
+674	Instantáneo de la protección de barra habilitado
+675	Cuadrado rojo: llave cerrada. Verde: abierta.
+676	Relés fuera de servicio en este ensayo: {0}, AQZ_MT.
+677	Sello SL: relé bloqueado por selectividad lógica.
+678	{0}: recierre bloqueado (el interruptor no abrió).
+679	Alimentador y protección general de barra ({0} y {1})
+680	AQZ_MT: arranque ({0}) con I = {1} A, {2} = {3} A.
+681	Bienvenido al simulador de self-healing de Aquiraz
+682	Con IEC {0} bloquea {1} por GOOSE y solo {2} abre.
+683	Mensaje perdido (falla de comunicación simulada).
+684	Cerrar {0}: restablece {1} A (holgura mínima {2} A)
+685	Arranque, bloqueo, trip y recierre de cada relé
+686	El cuadrado rojo es una llave cerrada y el verde, abierta.
+687	La comparación con lo medido está en la ventana del ensayo.
+688	Ensayo: Solo selectividad lógica, sin {0} (trifásica)
+689	Ensayos de sobrecorriente: curvas y puntos medidos ↗
+690	Gráfico corriente × tiempo del ensayo de sobrecorriente
+691	Sin trip remoto, {0} elimina la falla por la curva MI.
+692	SL bloqueando {0} y {1} + respaldo ({2} ms) + {3}
+693	{0}: TRIP por {1} (fase, tiempo inverso) (I = {2} A).
+694	Ajustes de campo de la distribuidora, anexos al TCC.
+695	ACSR {0} MCM (Partridge) ({1}) + Spacer {2} mm² ({3})
+696	Ensayo de laboratorio: SL bloqueando solo el {0} + {1}.
+697	Ensayo: Solo selectividad lógica, sin {0} (fase-tierra)
+698	Resumen, corrientes en el punto y eventos en una planilla
+699	FLISR iniciado: localización, aislamiento y restablecimiento.
+700	{0}: TRIP por {1} (fase, tiempo definido) (I = {2} A).
+701	La mayor parte de las fallas en red aérea es transitoria.
+702	actuó por el elemento {0} (fase, temporizado) en {1} s.
+703	Editar {0} · Grupo {1}, alimentado por {2} (lado {3})
+704	Ensayo: Sin selectividad lógica y sin {0} (trifásica)
+705	Inserción manual, "Falla de interruptor": haga clic en {0}.
+706	Vuelva a abrir este tutorial en cualquier momento con el botón ?.
+707	{0}: TRIP por trip remoto por {1} (GOOSE) (I = {2} A).
+708	actuó por el elemento {0} (fase, instantáneo) en {1} ms.
+709	actuó por el elemento {0} (fase, temporizado) en {1} ms.
+710	ACSR {0} MCM (Partridge) ({1}) + Cobre desnudo {2} mm² ({3})
+711	Ensayo: Sin selectividad lógica y sin {0} (fase-tierra)
+712	GOOSE {0} = {1}: {2} libera {3} (selectividad lógica).
+713	El TCC ensayó cuatro relés {0} con la maleta Conprove {1}.
+714	Los diales de neutro de la planilla coinciden con la tabla.
+715	Pase el ratón para leer los tiempos y use ⤢ para ampliar.
+716	"Insertar falla": haga clic en el inicio de {0} y presione ▶.
+717	{0} bloquea AQZ_MT; {1} bloquea {2}; {3} bloquea {4}
+718	{0}: tiempo muerto de {1} s hasta el recierre {2} de {3}.
+719	AQZ_MT: TRIP por {0} (fase, tiempo inverso) (I = {1} A).
+720	Retardo del {0} de {1} igual al del relé ensayado ({2} s).
+721	actuó por el elemento {0} (neutro, temporizado) en {1} s.
+722	En Fallas base, haga clic en "Falla en {0}" y presione ▶.
+723	Ejecute un ensayo en Tutoriales, Ensayos de laboratorio.
+724	Falla trifásica inyectada con el programa Manual de la maleta.
+725	IEC MI, dial {0}, arranque {1} A; {2} en {3} A con {4} ms
+726	IEC NI, dial {0}, arranque {1} A; {2} en {3} A con {4} ms
+727	Isla {0} ({1} A): ninguna llave de interconexión disponible.
+728	Los ensayos entre {0} y {1} usan el valor del laboratorio.
+729	{0}: TRIP por {1} de respaldo (+ sumador) (I = {2} A).
+730	AQZ_MT: TRIP por {0} (fase, tiempo definido) (I = {1} A).
+731	actuó por el elemento {0} (neutro, instantáneo) en {1} ms.
+732	actuó por el elemento {0} (neutro, temporizado) en {1} ms.
+733	Cortocircuito y carga máximos por relé (dimensionamiento de los TC)
+734	Descoordinado: margen menor que la apertura del interruptor.
+735	Ensayo de laboratorio: Mismo esquema sin el trip por {0}.
+736	GOOSE {0} = {1}: {2} bloquea {3} (selectividad lógica).
+737	Los tiempos mostrados en los paneles son siempre los del estudio.
+738	{0}: el interruptor no abrió (falla de interruptor simulada).
+739	La tabla de ajustes del TCC indica "{0}" para ese grupo.
+740	Al ejecutar, el sitio vuelve al diagrama y abre el resultado.
+741	AQZ_MT: TRIP por trip remoto por {0} (GOOSE) (I = {1} A).
+742	ACSR {0} MCM (Partridge) ({1}) + ACSR {2} AWG (Poppy) ({3})
+743	Ensayo de laboratorio: Recierre de un IED ({0} = {1}).
+744	Ensayo de laboratorio: Recierre de un IED (AQZ = {0}).
+745	GOOSE {0} = {1}: {2} libera AQZ_MT (selectividad lógica).
+746	Aislamiento: el FLISR abre las llaves que delimitan esa zona.
+747	Nombres usados en el TCC: AQZ_MT = {0}, AQZ = {1} = {2} = {3}.
+748	Plano de la cruceta normal {0} con las cotas entre fases
+749	{0}: recierre {1}; próxima operación con {2} habilitado.
+750	Grupo único (planilla y criterio de los reconectadores de línea)
+751	Protección general de barra (interruptores secundarios {0})
+752	Ensayo: SL bloqueando {0} y {1} + respaldo ({2} ms) + {3}
+753	Falla justo después de {0} ({1}) con el interruptor de {2} sin abrir.
+754	GOOSE {0} = {1}: {2} bloquea AQZ_MT (selectividad lógica).
+755	Salida de alimentador ({0}) y protección general de barra ({1}).
+756	{0} elimina la falla por la curva MI de fase ({1} kA, M = {2}).
+757	Haga clic en otro elemento del diagrama para ver sus datos.
+758	Cruceta normal {0}: dibujo con las cotas entre los conductores
+759	Ensayo de laboratorio: Recierre de dos IED (AQZ + {0}).
+760	Instante {0} s · carga alimentada {1} A · sin suministro {2} A.
+761	Para este tutorial se colocó una falla trifásica en {0}.
+762	Presione ▶ (o la barra espaciadora) para iniciar la simulación.
+763	Ensayo de laboratorio: Selectividad lógica + {0} (trifásica).
+764	IEC {0} e IEC {1} (GOOSE); IEC {2} (curvas de tiempo inverso).
+765	El valor en cada enlace es el tiempo muerto antes de cada recierre.
+766	Ensayo de laboratorio: Selectividad lógica + {0} (fase-tierra).
+767	ESB, AGF y {0} verificados con la planilla de cálculos del autor.
+768	Esta simulación no tiene falla (pérdida de subestación o maniobra).
+769	Informativa: el criterio de restablecimiento del TCC es la ampacidad.
+770	El self-healing está desactivado en esta simulación (Configuración).
+771	Si la transferencia completa no cabe, divide el área desenergizada.
+772	"Medido" viene de los informes de la maleta {0} (instantes de los GOOSE).
+773	{0}: {1} actuó (corriente de {2} A persiste {3} ms tras el trip).
+774	{0}: recierre exitoso; contador de intentos rearmado.
+775	La SE Aquiraz ({0} kV) tiene cuatro alimentadores con {1} tramos.
+776	AQZ_MT elimina la falla por la curva NI de fase ({0} kA, M = {1}).
+777	Haga clic en una fila para llevar la animación al instante del envío.
+778	Metodología y validación detalladas: carpeta documentacao/ del repositorio.
+779	En el simulador, es el trip más los {0} ms de apertura del interruptor.
+780	Falla localizada en la zona {0} (último indicador de arranque: {1}).
+781	GOOSE {0} = {1}: {2} envía trip por falla de interruptor a {3}.
+782	Instante mostrado: {0} s · {1} A alimentados · {2} A sin suministro.
+783	Los reconectadores de línea con dial {0} ya están en el mínimo del relé.
+784	{0}: TRIP por {1} (fase, tiempo inverso) (I = {2} A, {3} = {4} A).
+785	Se abre al elegir una falla y puede contraerse con la flecha.
+786	Dos relés en serie abriendo juntos indican falta de selectividad.
+787	Para abrir, cerrar o trabar este interruptor, use Inserción manual.
+788	Plano del espaciador de la red compacta con las cotas entre fases
+789	Tensión mínima estimada: {0} pu (FP {1}; barra de las SE en {2} pu).
+790	{0}: TRIP por {1} (fase, tiempo definido) (I = {2} A, {3} = {4} A).
+791	{0}: recierre {1}; próxima operación temporizada ({2} bloqueado).
+792	{0}: TRIP por {1} (neutro, tiempo inverso) (I = {2} A, {3} = {4} A).
+793	Ensayo de laboratorio: Solo selectividad lógica, sin {0} (trifásica).
+794	GOOSE {0} = {1}: {2} envía trip por falla de interruptor a AQZ_MT.
+795	Los dos reconectadores actúan por el instantáneo (falta de selectividad).
+796	(actuó sin selectividad; la falla ya está aislada): restablece {0} A
+797	{0} da trip sin abrir; {1} ms después el {2} abre {3} por trip remoto.
+798	{0}: no hay protección aguas arriba modelada para recibir el trip remoto.
+799	{0}: TRIP por {1} (neutro, tiempo definido) (I = {2} A, {3} = {4} A).
+800	Ensayo de laboratorio: Solo selectividad lógica, sin {0} (fase-tierra).
+801	Espaciador de la red compacta: dibujo con las cotas entre los conductores
+802	Selectividad lógica, {0} e instantáneo de la barra por mensajes GOOSE.
+803	Trip remoto por {0} (respaldo previsto en el esquema): {1} en {2} ms.
+804	Coordinación solo por tiempo; instantáneo de la protección de barra bloqueado.
+805	Ensayo de laboratorio: Sin selectividad lógica y sin {0} (trifásica).
+806	Espaciador romboidal (Enel): dibujo con las cotas entre los conductores
+807	Cerrar {0}: isla {1} ({2} A) viable, menor holgura de ampacidad {3} A.
+808	Alimentadores en la configuración de alcance máximo, esquema convencional.
+809	De la barra salen cuatro alimentadores, cada uno con un reconectador en la salida.
+810	Ensayo de laboratorio: Sin selectividad lógica y sin {0} (fase-tierra).
+811	Los aisladores están a {0} a la izquierda del poste y a {1} y {2} a la derecha.
+812	{0} tiene {1} = {2} (tres operaciones instantáneas) y tiempo muerto de {3} s.
+813	Alimentadores en la configuración de alcance máximo, esquema personalizado.
+814	Cada ensayo puede reproducirse aquí y compararse con lo que se midió.
+815	Es la configuración del relé ensayado, que hizo tres recierres en el ensayo.
+816	Editar {0} · Grupo único (planilla y criterio de los reconectadores de línea)
+817	El FLISR aísla la barra sin fuente y transfiere {0} y {1} a la SE AQZ.
+818	Trip remoto por {0} (respaldo previsto en el esquema): AQZ_MT en {1} ms.
+819	{0}: grupo de ajuste "Grupo {1}, alimentado por {2} (lado {3})" activado.
+820	Conjunto extra activo: la RTC y las corrientes de referencia son las de la base.
+821	Por eso el ensayo se simula con los elementos de neutro fuera de servicio.
+822	La protección actúa en milisegundos y los tiempos muertos duran los {0} s reales.
+823	Base del simulador: la topología y los ajustes del estudio de protección del TCC.
+824	Haga clic en un reconectador para trabar el interruptor y luego inserte una falla.
+825	Ningún resultado del TCC usa "{0}" para ese grupo; el simulador usa "{1}".
+826	Las tablas CSV se abren en planillas; las figuras están en SVG (vectorial) y PNG.
+827	La especificación vale para Enel Ceará, Goiás, Río de Janeiro y São Paulo.
+828	Automático: unidades inglesas en inglés y las del estudio en los demás idiomas.
+829	En el esquema convencional el instantáneo de la protección de barra queda bloqueado.
+830	Tablas, coordinogramas, diagrama de tiempos y diagrama unifilar en un .zip
+831	Tiempo real: la animación corre en el tiempo del estudio ({0} = {1} s por segundo).
+832	Valores de referencia del estudio, comparados con lo que calcula el simulador.
+833	, {0} por debajo del criterio de margen y {1} relé(s) por debajo del múltiplo mínimo.
+834	{0} no abre (falla de interruptor): la zona {1} se suma al área en falla.
+835	Carga máxima: mayor corriente por el relé en las configuraciones de alcance máximo.
+836	Color del tramo: subestación que lo alimenta (azul AQZ, violeta ESB, naranja AGF).
+837	Ensayo de laboratorio: SL bloqueando {0} y {1} + respaldo ({2} ms) + {3}.
+838	Cerrar {0}: isla {1} ({2} A) inviable: {3} con {4} A > ampacidad de {5} A.
+839	Inserción manual: falla trifásica al inicio de {0} (justo después de {1}) y ▶.
+840	El neutro y el recierre de {0} siguen el criterio de los reconectadores de línea.
+841	Sistema de distribución Aquiraz, topología estudiada en el TCC (Rodrigues, {0})
+842	Arcos discontinuos: mensajes GOOSE (celeste para bloqueo, rosa para {0}).
+843	Cómo funcionan la red, la protección y el self-healing, y cómo usar el simulador.
+844	Datos: RODRIGUES ({0}), estudio de protección de la red y ensayos de laboratorio.
+845	Ensayo registrado en los informes de la maleta, pero no detallado en el texto del TCC.
+846	Falla permanente justo después de {0}, con AQZ en {1} (aperturas {2}) y {3} en {4}.
+847	El botón de al lado va directo al final y la flecha circular vuelve a la operación normal.
+848	Para simular la pérdida de esta subestación, use Inserción manual, Maniobrar llaves.
+849	ACSR {0} MCM (Partridge) ({1}) + Spacer {2} mm² ({3}) + Cobre desnudo {4} mm² ({5})
+851	Falla localizada en la zona SE AQZ {0} kV (último indicador de arranque: AQZ_MT).
+852	Falla temporal extinguida: el tramo quedó desenergizado durante el tiempo muerto.
+853	Relé sin ajuste en la tabla del estudio; valores de la planilla de cálculos del autor
+854	Descargar CSV genera una planilla con el resumen, las corrientes en el punto y los eventos.
+855	Con selectividad lógica, el {0} aguas arriba se considera bloqueado por el GOOSE.
+856	Fases en los soportes laterales e inferior; el gancho superior sujeta el mensajero.
+857	En el esquema convencional el {0} de la protección general de barra ({1}) queda bloqueado.
+858	Haga clic en un tramo, reconectador o barra del diagrama para ver sus datos.
+859	Cerrar {0}: isla {1} ({2} A) inviable: tensión mínima de {3} pu por debajo de {4} pu.
+860	El simulador usa los ajustes finales del estudio y la planilla, que concuerdan entre sí.
+861	En campo, con el {0} conectado, el tiempo muerto cuenta desde la apertura del interruptor.
+862	La protección actuó sin dejar desenergizado un tramo sano, o la falla era temporal.
+863	La SE AGF no admite {0} y {1} juntos ({2} llegaría a {3} A, por encima de los {4} A del cable).
+864	La simulación queda detenida en t = {0} hasta que presione play (o la barra espaciadora).
+865	Desactivado, el diagrama muestra solo los colores de las subestaciones, sin números ni animación.
+866	t = TD · (β / (M^α − {0}) + L), con M limitado a {1} como en el resto del simulador.
+867	El self-healing transfiere los tramos a la SE Aquiraz hasta donde lo permite la ampacidad.
+868	Sin trip remoto, AQZ_MT (con el instantáneo bloqueado) elimina la falla por la curva NI.
+869	La zona {0} ({1} A) permanece desenergizada: ninguna alternativa viable sin violar límites.
+870	{0} no abre (falla de interruptor): la zona SE AQZ {1} kV se suma al área en falla.
+871	{0} ({1} del ensayo) alimentado por {2}, falla justo después de {3} con el interruptor sin abrir.
+872	Con pérdida de los mensajes de bloqueo, el relé inhibe su propio {0} y actúa por la curva {1}.
+873	El relé sensibilizado envía GOOSE de arranque y bloquea el instantáneo del relé aguas arriba.
+874	Resultados (.zip) reúne tablas, coordinogramas, diagrama de tiempos y diagrama unifilar.
+875	{0} tiene dos grupos de ajuste según el lado que lo alimenta; la tabla muestra el primero.
+876	Los planos ubican las fases por Dab, Dac y Dbc, que son los valores que entran en la DMG.
+877	Cada ensayo usa su propia configuración, sin alterar lo elegido en Configuración.
+879	Falla con resistencia de contacto de {0} Ω: solo los elementos de neutro ven la corriente.
+880	Falla permanente justo después de {0} (alimentado por {1}), con los demás relés fuera de servicio.
+881	Localización: la falla está entre el último relé que arrancó y el próximo reconectador aguas abajo.
+882	Los planos de arriba redibujan esas figuras con las cotas usadas en el cálculo de las impedancias.
+883	Así cada nivel tiene un recierre menos que el anterior, como pide el criterio del autor.
+884	Fuente: TCC de Rodrigues ({0}), adaptado del estándar de estructuras de Coelce (actual Enel CE).
+885	Instantáneo bloqueado (en el esquema convencional el {0} de la protección de barra queda bloqueado).
+886	Si la corriente persiste durante el BFD tras el trip, el relé envía GOOSE de trip al relé aguas arriba.
+887	abre {0}, abre {1}, abre {2}, abre {3}, cierra {4}, cierra {5}, cierra {6}, abre {7}, cierra {8}
+888	Haga clic en cualquier punto de un tramo (o en la barra de la SE Aquiraz) para aplicar la falla.
+889	Fallas base: "Pérdida SE ESB" (o Inserción manual, Maniobrar llaves, clic en la barra de la SE).
+890	panel que se abre al elegir una falla: Paso a paso, Información de la falla y Tramo de la red.
+891	Alimentadores en la configuración de alcance máximo, esquema IEC {0} (selectividad lógica + {1}).
+892	Así el instantáneo puede quedar habilitado en todos los niveles sin que dos relés abran juntos.
+893	IEEE moderadamente inversa con los coeficientes de la IEEE {0} (el TCC imprime α = {1} y L = {2}).
+894	resumo.json trae los mismos datos en formato para programas, con el texto original de los eventos.
+895	Barra SE AGF sin fuente: sus interruptores se abren para que la red no la reenergice.
+896	Barra SE ESB sin fuente: sus interruptores se abren para que la red no la reenergice.
+897	Ningún relé actuó: la corriente de falla quedó por debajo de los arranques o el tramo estaba sin tensión.
+898	En los ensayos monofásicos la maleta inyectó solo las fases ({0} a {1} en un relé, {2} a {3} en el otro).
+899	En los reconectadores de línea la notación cuenta aperturas: "{0}" son tres aperturas por el instantáneo.
+900	Convencional (solo tiempo) o IEC {0} (selectividad lógica, {1} e instantáneo de la barra por GOOSE).
+901	Haga clic en un reconectador para abrirlo o cerrarlo, o en la barra de una SE para sacarla de servicio.
+902	Cortocircuito máximo: el mayor entre {0} y FT en la barra del relé, entre todas las fuentes que pueden alimentarla.
+903	Falla fase-tierra justo después de {0}: {1} A en AQZ (RTC {2}) y {3} A en {4} (RTC {5}), cerca de {6} kA.
+904	El diagrama unifilar muestra el final de la simulación. Los tiempos son los del estudio (TCC de Rodrigues, {0}).
+905	El reconectador abre, espera el tiempo muerto y cierra de nuevo; si la falla continúa, repite hasta bloquearse.
+906	Origen de los datos, supuestos adoptados donde las fuentes no dan el valor y divergencias encontradas.
+907	{0} recierra tres veces y se bloquea; el FLISR abre {1} y cierra {2}, y {3} pasa a ser alimentado por la SE ESB.
+908	Los mensajes intercambiados aparecen en Información técnica, botón GOOSE; los datasets están en Tutoriales.
+909	Agotados los intentos, el reconectador se bloquea (lockout) y solo cierra por comando o por el self-healing.
+910	Falla permanente justo después de {0}, con los demás relés fuera de servicio, como en el ensayo aislado de la maleta.
+911	{0} y {1}: los mismos elementos aplicados a la corriente residual ({2}), que solo aparece en fallas a tierra.
+912	Barra SE AQZ {0} kV sin fuente: sus interruptores se abren para que la red no la reenergice.
+913	En {0} la animación es lenta en los milisegundos de la protección y rápida en los tiempos muertos del recierre.
+914	Recerrar {0} (actuó sin selectividad; la falla ya está aislada): restablece {1} A (holgura mínima {2} A)
+915	Idioma, unidades de longitud (métricas o inglesas), tamaño de la fuente de la interfaz y de los diagramas.
+916	En los reconectadores de línea la notación cuenta aperturas ("{0}" = tres aperturas, {1} = {2} en el ensayo de {3}).
+917	El color del tramo indica la subestación que lo alimenta: azul (Aquiraz), violeta (Eusébio) y naranja (Água Fria).
+918	La solución propuesta en el TCC extiende el bloqueo al {0} y agrega una {1} de respaldo con {2} ms adicionales.
+919	Instantáneos habilitados en los dos relés sin bloqueo: ambos abren y la falla deja toda la barra desenergizada.
+920	Cada reconectador tiene un relé {0} con elementos instantáneos ({1}) y temporizados ({2}), de fase y de neutro.
+921	Con falla en {0}, la SE Água Fria no admite {1} y {2} juntos: {3} llegaría a {4} A, por encima de los {5} A del cable.
+922	El FLISR decide {0} s después del bloqueo y hace una maniobra por segundo (valores ajustables en Configuración).
+923	Tiempos en ms en la eliminación de la falla y en s en los recierres y el restablecimiento; el cero es el inicio de la falla.
+924	Elija trifásica, bifásica, fase-tierra o fase-tierra mínima, la resistencia de falla y si es temporal.
+925	El texto del TCC cita {0} ms; el informe de este ensayo registra {1} ms ({2} ms es el valor del ensayo anterior).
+926	Solución propuesta en el TCC: el {0} también se bloquea y una {1} de respaldo con sumador cubre la falla del {2}.
+927	esquema de protección, self-healing, corrientes en los tramos, conjunto de ajustes, funciones IEC {0} y parámetros.
+928	GOOSE con latencia fija ({0} ms, clase {1} de la IEC {2}); interruptores con tiempo de interrupción fijo ({3} ms).
+929	Margen = tiempo aguas arriba − tiempo aguas abajo, con la falla en la barra del relé aguas abajo y al final de su zona.
+930	{0} son alimentados por la SE Eusébio ({1}), {2} y {3} también por la SE Eusébio ({4}) y {5} por la SE Água Fria ({6}).
+931	Corrientes en amperios primarios; en los ensayos de sobrecorriente, en amperios secundarios, como en la maleta de pruebas.
+932	Criterio del TCC: {0} s entre la protección general de barra y los alimentadores y {1} s a lo largo de los alimentadores.
+933	Es el ensayo que muestra que el neutro no participó: el {0} de {1} ({2} A, dial {3}) actuaría en cerca de {4} ms.
+934	{0} (instantáneo): actúa en tiempo definido (con un pequeño retardo ajustable) cuando la corriente supera el ajuste.
+935	Fuente: Enel, Especificación Técnica nº {0}, Espaciadores para Red Compacta (PM-Br {1}), versión {2}, figura {3}.
+936	En los reconectadores de la subestación, "{0}" son tres recierres: uno con el instantáneo habilitado y dos temporizados.
+937	El relé que ve la falla envía un mensaje de bloqueo al relé aguas arriba, que retiene su propio instantáneo.
+938	Barra Transformadores de la SE AQZ sin fuente: sus interruptores se abren para que la red no la reenergice.
+939	Corriente inyectada: {0} A en los dos relés (RTC {1}), es decir, {2} A, el cortocircuito trifásico en la barra {3} calculado en el TCC.
+940	{0} alimentado por {1} (grupo {2}): la tabla de ajustes del TCC indica "{3}" (sin recierre), igual que el grupo {4}.
+941	La teoría está aquí: red, protección {0}, recierre, IEC {1}, self-healing, ensayos de laboratorio, datos y fuentes.
+942	Cada nivel tiene un recierre menos que el anterior, y el tiempo muerto crece {0} s por nivel ({1} s en la subestación).
+943	Didáctico: cámara lenta en los milisegundos de la protección, avance rápido en los tiempos muertos y pausa corta en cada evento.
+944	El {0} del laboratorio ({1} en campo, grupo {2}) fue ensayado con {3} = {4} s, frente a {5} s en la tabla de ajustes del TCC.
+945	Los relés en serie deben actuar en orden: el más cercano a la falla abre primero y el de aguas arriba solo actúa si aquel falla.
+946	Cerrar {0}: isla {1} ({2} A) inviable: {3} con {4} A > ampacidad de {5} A; tensión mínima de {6} pu por debajo de {7} pu.
+947	Ciclo: en los reconectadores de la SE cuenta recierres ({0} = aperturas {1}); en los de línea, aperturas ({2} = tres aperturas).
+948	Dimensionamiento de los TC: en los alimentadores de la SE AQZ, Icc/FS = {0} A supera el primario del TC elegido ({1} A) en {2}.
+949	Mismo esquema del ensayo (a) con falla fase-tierra: {0} A en AQZ_MT (RTC {1}) y {2} A en AQZ (RTC {3}), cerca de {4} kA.
+950	Ensayos realizados en el laboratorio con cuatro relés {0} y la maleta de pruebas Conprove {1}, con los ajustes del alimentador {2}.
+951	El dibujo oficial de la cruceta {0} (dibujo {1} del estándar PE-C {2} de Enel CE) no está publicado en el sitio de la distribuidora.
+952	La protección general de barra ({0}) elimina la falla; el FLISR abre los cuatro alimentadores y restablece lo que permite la ampacidad.
+954	Después de que la protección se bloquea, el sistema de restablecimiento automático (FLISR) recierra la mayor carga posible sin la parte defectuosa.
+955	El ritmo didáctico deja la protección en cámara lenta y acelera los tiempos muertos; en Configuración también existe el modo tiempo real.
+956	Los relés intercambian mensajes GOOSE por la red Ethernet en pocos milisegundos, lo que permite funciones de protección distribuidas.
+957	Ajustes de campo anexos al TCC: la columna "Ajuste {0} (s)" trae corrientes en amperios (por ejemplo {1} y {2}), no tiempos.
+958	Elija una falla, inicie la simulación y siga la protección y el self-healing en el diagrama y en el panel de información técnica.
+959	Impedancias equivalentes de las SE ESB y AGF tomadas del informe de ANAFAS anexo al TCC, para los cálculos con restablecimiento.
+960	Si los mensajes de bloqueo dejan de llegar, el relé que los recibe inhibe su propio instantáneo y pasa a actuar por la curva {0}.
+961	Curva simulada en azul, arranques del {0} y del {1} en verde discontinuo; puntos medidos en verde (aprobado) o rojo (reprobado).
+962	En la tabla de ajustes, "planilla" marca el relé ajustado con la planilla de cálculos del autor y "editado", el relé modificado por el usuario.
+963	Números bajo el tramo: longitud y, con las corrientes activadas, la corriente; el trazo punteado en movimiento indica el sentido del flujo.
+964	El TCC adoptó la cruceta {0} para calcular las impedancias de todos los cables desnudos, por ser la estructura predominante en esta red rural.
+965	El texto del TCC afirma que todas las actuaciones quedaron dentro del margen; las tablas de resultados del propio TCC no lo confirman.
+966	Cerrar {0}: isla {1} ({2} A) inviable: {3} con {4} A > ampacidad de {5} A; carga de {6} A en {7} por encima del arranque de fase ({8} A).
+968	El criterio del estudio exige {0} s de margen entre relés a lo largo del alimentador y {1} s entre la protección de barra y los alimentadores.
+969	Ninguna maniobra de respaldo: no había tramo sano desenergizado que restablecer, o ninguna transferencia cabía sin violar ampacidad o arranque.
+970	Solución propuesta en el TCC: el bloqueo se extiende al {0} y una {1} de respaldo con sumador de {2} s garantiza la protección si el {3} falla.
+971	Ejemplo de restablecimiento del estudio: {0} recierra tres veces y se bloquea; el FLISR abre {1} y cierra {2}, y {3} pasa a ser alimentado por la SE ESB.
+972	Cortocircuito por componentes simétricas con impedancias serie acumuladas (red radial), base {0} MVA / {1} kV, tensión prefalla {2} pu.
+973	Lo simulado usa las ecuaciones del motor (curva IEC y tiempo definido con el procesamiento de {0} ms) y los ajustes secundarios del relé ensayado.
+974	El trip remoto por {0} no llega (pérdida del GOOSE en el simulador; {1} desactivado en el ensayo): {2} abre por la {3} de respaldo, con mayor retardo.
+975	Restablecimiento: cierra los reconectadores normalmente abiertos que devuelven más carga sin superar la ampacidad de los cables ni el arranque de los relés.
+976	Recierre por intento: "I" habilita el {0} en la operación; en los reconectadores de la SE el ciclo cuenta recierres, en los de línea cuenta aperturas.
+977	Si la corriente continúa {0} ms después del trip (interruptor trabado), el relé envía un trip remoto al relé aguas arriba, que abre en su lugar.
+978	Exportar el diagrama en PNG, abrir el TCC de Mário Sérgio, cambiar el idioma, alternar el tema claro u oscuro y reabrir este tutorial con el botón ?.
+979	Falla justo después de {0} con el interruptor de {1} sin abrir. {2} bloquea el instantáneo de AQZ_MT por GOOSE y, {3} ms después del trip, envía trip por {4}.
+980	Inserción manual (inicio) para crear cualquier falla, Fallas base con casos listos, Configuración y Tutoriales con la teoría y los datos del estudio.
+981	Protección general de barra ({0}) modelada como un único equivalente que ve toda la corriente de falla de la SE AQZ, como en los cálculos del TCC.
+982	El diagrama de la red en el TCC indica {0} = {1}, pero la composición de cables del tramo suma {2} ({3} + {4}), valor coherente con la impedancia publicada.
+983	Según los registros del ensayo, ambos abren en la primera y la segunda falla; en la tercera AQZ ya tiene el {0} bloqueado y solo {1} abre, hasta bloquearse.
+984	Nodos lógicos: PIOC (sobrecorriente instantánea), PTOC (temporizada), RBRF (falla de interruptor), PTRC (acondicionamiento del trip), GGIO (E/S genérica).
+985	Carga de {0} y {1}: la tabla de cargas del TCC informa solo el total de los tres tramos ({2} A); el reparto se hizo en proporción a la longitud.
+986	{0} (temporizado): actúa con tiempo inverso a la corriente, t = TD · (β / (M^α − {1}) + L), donde M = I / Ipickup es el múltiplo del arranque, limitado a {2}.
+987	Vea dónde hacer clic para insertar fallas, seguir la protección y el recierre, comparar el esquema convencional con IEC {0} y exportar los resultados.
+988	En el diagrama de alcance máximo del alimentador {0}, el TCC indica {1} = {2} A en la barra {3}; la tabla de cortocircuitos y la relación √{4}·{5} dan {6} A.
+989	El {0} del ensayo ({1} en campo, grupo {2}) tiene {3} = {4}: dos aperturas y tiempo muerto de {5} s, como pide el criterio del autor para reconectadores de línea.
+990	La orden de ajuste de campo (OAP {0}) usa la misma notación "{1}" para tres aperturas (tiempos muertos {2} s), y los ajustes de campo se leyeron así.
+991	Curvas IEC (NI, MI, EI) con múltiplo limitado a {0}; elementos {1} de tiempo definido; {2} integrado en el tiempo (disco de inducción) con reposición instantánea.
+992	Insertar falla (clic en el punto del tramo), Maniobrar llaves (reconectadores y pérdida de subestación) y Falla de interruptor (traba un reconectador antes de la falla).
+993	Los ajustes de {0} y la mayoría de las tablas del TCC se refieren a las configuraciones de alcance máximo, en las que los reconectadores de línea son alimentados por la SE AQZ.
+994	{0}: arranque (A) / dial y curva; {1}: arranque (A) / retardo (ms). "planilla": relé sin ajuste en la tabla del estudio, ajustado con la planilla de cálculos del autor.
+995	La figura del espaciador en el TCC es esquemática: las cotas de {0} y {1} hasta el mensajero no cierran con {2} y {3} entre fases (darían cerca de {4} de A a C).
+997	Las impedancias de los cables se calcularon con la disposición de las estructuras estándar de Coelce: cruceta normal {0} para cables desnudos y espaciador para la red compacta.
+998	En el diagrama de alcance máximo del alimentador {0}, el TCC indica IccFTm = {1} A en la barra {2}; la tabla de cortocircuitos da {3} A, valor que el simulador reproduce.
+999	Mensajes de selectividad lógica no disponibles: por la supervisión de la calidad del mensaje, los relés que los reciben quedan con el {0} bloqueado y actúan por la curva {1}.
+1000	Para la sensibilidad, el arranque de fase debe verse con múltiplo de al menos {0} en el cortocircuito bifásico de la barra remota, y el de neutro con {1} en el cortocircuito fase-tierra.
+1001	Subestación Aquiraz (AQZ, {0} kV), cuatro alimentadores radiales con {1} tramos e interconexiones normalmente abiertas con las subestaciones Eusébio (ESB) y Água Fria (AGF).
+1002	Los ensayos usan los ajustes del relé ensayado cuando difieren de los del estudio y un tiempo de procesamiento de {0} ms en los elementos {1} y en el {2}, calibrado en esos informes.
+1003	Cerrar {0}: isla {1} ({2} A) inviable: {3} con {4} A > ampacidad de {5} A; {6} con {7} A > ampacidad de {8} A; carga de {9} A en {10} por encima del arranque de fase ({11} A).
+1004	Cortocircuitos en las barras de cada alimentador en la configuración de alcance máximo (cada alimentador extendido hasta el punto más lejano que puede alimentar), calculados por el simulador.
+1005	El trip de {0} medido ({1} ms) es cerca de {2} ms más lento que en el trifásico porque la corriente queda solo {3} por encima del arranque del {4}; el simulador no modela esa dependencia.
+1006	La SE AQZ recibe {0} kV de la Regional Aquiraz II (CHESF) y tiene dos transformadores de {1} MVA que alimentan la barra de {2} kV, protegida por el relé general de barra ({3}).
+1007	Insertar falla, Maniobrar llaves (abrir y cerrar reconectadores o sacar una subestación de servicio) y Falla de interruptor (traba un reconectador antes de la falla, para probar el {0}).
+1008	FLISR: localización por el relé más aguas abajo que arrancó, aislamiento de la zona y restablecimiento por la alternativa que recupera más carga sin violar la ampacidad ni el arranque de fase.
+1009	Deja las distancias entre los soportes a cargo del fabricante, respetando las distancias de fuga, y por eso no sustituye las cotas del TCC en el cálculo de las impedancias.
+1010	Los archivos de ProteCAD de la carpeta del TCC ({0}) contienen una iteración anterior del estudio, con ajustes de línea diferentes de los finales (por ejemplo {1} con {2} A y {3} con {4} A).
+1011	¹ En el informe, la eliminación es el inicio del estado posfalla de la maleta, que avanza {0} ms (retardo programado) después de recibir el GOOSE de trip; la recepción agrega de {1} a {2} ms.
+1012	En el {0} los elementos {1} miden el canal IN, que no recibió corriente: los tiempos medidos solo son coherentes con los elementos de fase (con neutro, {2} abriría por el {3} en cerca de {4} ms).
+1013	A lo largo de las líneas, reconectadores normalmente cerrados (RS) dividen el alimentador en tramos, y reconectadores normalmente abiertos (RL) conectan el alimentador a otra subestación como respaldo.
+1014	Planilla de cálculos: los arranques de neutro de los reconectadores de línea ({0} A, {1} A, {2} A) siguen un criterio anterior; la tabla de ajustes del TCC y los relés ensayados usan {3} a {4} A.
+1015	Relés del alimentador hasta el punto más lejano que puede alimentar (configuración de alcance máximo), con los ajustes del conjunto activo y el grupo correspondiente al sentido de alimentación.
+1016	En el laboratorio el contacto {0} no estaba conectado ({1} = {2}) y el tiempo muerto solo empezó a contar al final del pulso de trip (TDURD = {3} s); por eso el recierre salió cerca de {4} s después del ajuste.
+1017	Retardos del {0}: {1} s en los alimentadores de la SE AQZ (orden de ajuste OAP {2}) y los del estudio en los reconectadores de línea, porque los ajustes de campo no los informan. {3} y {4} mantienen los ajustes de la base.
+1018	Planilla de cálculos, hoja "SE AQZ": {0} de la protección general de barra en {1} A y {2} A y dial del {3} en {4}; la tabla de ajustes del TCC y el relé ensayado usan {5} A ({6} del cortocircuito bifásico) y dial {7}.
+1019	En los reconectadores de la SE el TCC cuenta recierres: "{0}" es "un recierre instantáneo y dos temporizados", con el {1} bloqueado a partir del segundo recierre, es decir, aperturas {2} y {3} ({4} = {5}).
+1020	El arranque del {0} medido con rampa quedó {1} a {2} por encima del ajuste en todos los relés, y "Reprob." en {3} y {4}: con corriente creciente, la rampa registra el instante del trip temporizado, no el del arranque.
+1021	El texto del TCC dice que AQZ "no volvió a actuar durante las fallas siguientes", pero la tabla de GOOSE del ensayo registra trip de AQZ también en la segunda falla ({0} en {1} s), coherente con el {2} habilitado en {3} y {4}.
+1022	El criterio del autor para reconectadores de línea (una apertura menos que {0}, que tiene {1}), el relé ensayado ({2} = {3}; dos aperturas y tiempo muerto de {4} s en el ensayo de recierre) y los ajustes de campo dan "{5}".
+1023	Los puntos "Reprob." de tiempo definido ({0} y {1}) quedaron fuera de la ventana de ±{2} configurada en la maleta porque esta no considera el procesamiento del relé ({3} a {4} ms más allá del ajuste, el mismo efecto medido en los ensayos con GOOSE).
+1024	Ciclo {0} del TCC (un recierre instantáneo y dos temporizados, criterio de los reconectadores de subestación), implementado en el {1} con {2} = {3} y torque control "AND ({4} OR {5})": {6} habilitado en las dos primeras aperturas y tres recierres.
+1025	Múltiplo mínimo: {0} en fase (cortocircuito bifásico) y {1} en neutro (cortocircuito fase-tierra) en la primera barra remota. {2} en la barra: tiempo de la curva con falla trifásica en la barra del propio relé, en ms; el objetivo es {3} ms en los reconectadores de la SE y {4} ms a lo largo del alimentador.
+1026	Los relés sin ajuste en ese estudio ({0} y {1} de la SE ESB, {2} de la SE AGF y {3}) usan los cálculos del autor en la planilla del TCC: hojas "SE ESB" y "SE AGF" ({4} y ciclo {5} con tiempo muerto de {6} s, el mismo criterio de los reconectadores de subestación) y "Dimensionamento TC e TP" (RTC).
+1027	Fuente: {0}
+1028	Pérdida de la {0}.
+1029	Pérdida de la {0}: barra desenergizada.
+1030	Elija o inserte una falla para ver este resultado.
+1031	Falla permanente {0} en la barra J: I = {1} A, alimentada por la {2}.
+1032	Falla permanente {0} en la barra {1}: I = {2} A, alimentada por la {3}.
+1033	Falla permanente {0} en la barra SE AGF: I = {1} A, alimentada por la {2}.
+1034	Falla permanente {0} en la barra SE ESB: I = {1} A, alimentada por la {2}.
+1035	Falla permanente {0} en la barra SE AQZ {1} kV: I = {2} A, alimentada por la {3}.
+1036	Falla permanente {0} en el tramo {1} ({2} de la longitud): I = {3} A, alimentada por la {4}.
+1037	Falla temporal {0} en el tramo {1} ({2} de la longitud): I = {3} A, alimentada por la {4}.
+1038	Falla {0} en el tramo {1} ({2} de la longitud): tramo desenergizado, sin corriente de falla.
+1039	Falla permanente {0} en la barra Transformadores de la SE AQZ: I = {1} A, alimentada por la {2}.
+1040	Falla permanente {0} en el tramo {1} ({2} de la longitud): I = {3} A ({4} = {5} A), alimentada por la {6}.
+1041	Modo
+1042	Tema oscuro
+1043	Exportar PNG
+1044	Diagrama unifilar
+1045	Controles de la simulación
+1046	Descargar el diagrama en PNG
+1047	Abrir el TCC de Mário Sérgio (PDF)
+1048	Tema claro (clic para el oscuro)
+1049	Diagrama unifilar de la red de distribución de Aquiraz
+1050	Protección IEC {0} y restablecimiento automático · SE AQZ {1} kV
+1051	Tema oscuro (clic para el claro)
 E	SE Aquiraz (AQZ)	SE Aquiraz (AQZ)
 E	SE Eusébio (ESB)	SE Eusébio (ESB)
 E	SE Água Fria (AGF)	SE Água Fria (AGF)
@@ -1042,28 +1016,100 @@ E	Bifásica (2F)	Bifásica (2F)
 E	Fase-terra franca (FT)	Fase-tierra franca (FT)
 E	Fase-terra mínima (FTm, Rc = 100 Ω)	Fase-tierra mínima (FTm, Rc = 100 Ω)
 
-1101	Geometría de los conductores
-1102	Datos eléctricos y topología
-1103	Tipo de las fallas en los tramos
-1104	{0} · ACSR {1} MCM (Partridge)
-1105	Bloqueado (tiempo muerto {0} s)
-1106	Resumen e impedancias de Thévenin
-1107	Protección y curva tiempo × corriente
-1108	{0} A / {1} A ({2} · {3} A libres)
-1109	{0} ms ({1} ms relé + {2} ms interr.)
-1110	{0} ({1}) · IEC Muy Inversa (TD = {2})
-1111	Cruceta normal {0} · red aérea con conductores desnudos
-1112	AQZ_MT ({0}) · IEC Normalmente Inversa (TD = {1})
-1113	Tramo {0} ({1} de la longitud) · alimentador {2}
-1114	Pase el ratón para ver qué ocurre en cada una.
-1115	{0} · Spacer {1} mm² ({2}) + Cobre desnudo {3} mm² ({4})
-1116	{0} · ACSR {1} MCM (Partridge) ({2}) + Spacer {3} mm² ({4})
-1117	{0} · ACSR {1} MCM (Partridge) ({2}) + Cobre desnudo {3} mm² ({4})
-1118	Espaciador de la red compacta · red compacta con cable protegido
-1119	Con la opción Temporal, el primer recierre es exitoso.
-1120	{0} · ACSR {1} MCM (Partridge) ({2}) + ACSR {3} AWG (Poppy) ({4})
-1121	{0} · ACSR {1} MCM (Partridge) ({2}) + Spacer {3} mm² ({4}) + Cobre desnudo {5} mm² ({6})
-1122	La columna del TCC aparece cuando la falla está en la barra del final del tramo, como en las fallas base.
-1123	{0} abre tres veces por la curva {1} y se bloquea; el tramo queda entre {2} y {3}, que ya está abierto, y no hay carga aguas abajo que restablecer.
-1124	{0}, en la SE AGF, abre dos veces por el instantáneo y dos por la curva {1} y se bloquea; el FLISR abre {2} y cierra {3}, y {4} pasa a ser alimentado por la SE AQZ.
-1125	Fallas al final de los tramos {0} y {1}, con el tipo y el régimen (permanente o temporal) elegidos al lado, además de fase-tierra mínima en {2}, pérdida de la SE Eusébio y falla en la barra.
+1070	Geometría de los conductores
+1071	Datos eléctricos y topología
+1072	Tipo de las fallas en los tramos
+1073	{0} · ACSR {1} MCM (Partridge)
+1074	Resumen e impedancias de Thévenin
+1075	{0} A / {1} A ({2} · {3} A libres)
+1076	{0} ms ({1} ms relé + {2} ms interr.)
+1077	Cruceta normal {0} · red aérea con conductores desnudos
+1078	Pase el ratón para ver qué ocurre en cada una.
+1079	{0} · Spacer {1} mm² ({2}) + Cobre desnudo {3} mm² ({4})
+1080	{0} · ACSR {1} MCM (Partridge) ({2}) + Spacer {3} mm² ({4})
+1081	{0} · ACSR {1} MCM (Partridge) ({2}) + Cobre desnudo {3} mm² ({4})
+1082	Espaciador de la red compacta · red compacta con cable protegido
+1083	Con la opción Temporal, el primer recierre es exitoso.
+1084	{0} · ACSR {1} MCM (Partridge) ({2}) + ACSR {3} AWG (Poppy) ({4})
+1085	{0} · ACSR {1} MCM (Partridge) ({2}) + Spacer {3} mm² ({4}) + Cobre desnudo {5} mm² ({6})
+1086	{0} abre tres veces por la curva {1} y se bloquea; el tramo queda entre {2} y {3}, que ya está abierto, y no hay carga aguas abajo que restablecer.
+1087	{0}, en la SE AGF, abre dos veces por el instantáneo y dos por la curva {1} y se bloquea; el FLISR abre {2} y cierra {3}, y {4} pasa a ser alimentado por la SE AQZ.
+1088	Fallas al final de los tramos {0} y {1}, con el tipo y el régimen (permanente o temporal) elegidos al lado, además de fase-tierra mínima en {2}, pérdida de la SE Eusébio y falla en la barra.
+1052	Calculado
+1053	Ciclo ({0})
+1054	IED / curva
+1055	Arranque (Ip)
+1056	Carga
+1057	Thévenin {0}
+1058	Falla / régimen
+1059	Impedancia {0}
+1060	Punto de falla
+1061	Longitud / cable
+1062	{0} · permanente
+1063	{0} · temporal
+1064	{0} · respaldo: {1}
+1065	{0} A (M = {1} × Ip)
+1066	Tipo de las fallas base
+1067	Tramo / alimentador
+1068	{0} · Cobre desnudo {1} mm²
+1069	{0} · respaldo: {1}, {2}
+1090	n/d
+1091	Bloq.
+1092	Ref. {0}
+1093	Fase ({0})
+1094	Aislamiento
+1095	Sin arranque
+1096	Neutro ({0})
+1097	Reconectador de la SE
+1098	t (Icc (FT))
+1099	t (Ref. {0})
+1100	TCC Tabla {0}
+1101	{0} (Actuante)
+1102	t (Icc ({0}))
+1103	t (Icc (FTm))
+1104	Automatización (SRA)
+1105	Icc (FT) = {0} A
+1106	Icc ({0}) = {1} A
+1107	Icc (FTm) = {0} A
+1108	Interconexión (NA)
+1109	{0} (muerto: {1} s)
+1110	Protección de fase ({0})
+1111	Actuación: {0} ({1} s)
+1112	Protección y curva TCC
+1113	Actuación: {0} ({1} ms)
+1114	Protección de neutro ({0})
+1115	Ampliar la curva del relé
+1116	Coordinogramas del TCC ↗
+1117	Bloqueado (muerto: {0} s)
+1118	Coordinograma del alimentador
+1119	Tramo {0} · alimentador {1}
+1120	Alimentador del tramo seleccionado
+1121	{0} (fase, instantáneo) · Tiempo total
+1122	{0} (fase, temporizado) · Tiempo total
+1123	Referencia trazada: Icc (FT) = {0} A.
+1124	Referencia trazada: Ref. {0} = {1} A.
+1125	Referencia trazada: Icc ({0}) = {1} A.
+1126	Referencia trazada: Icc (FTm) = {0} A.
+1127	{0} (neutro, instantáneo) · Tiempo total
+1128	{0} (neutro, temporizado) · Tiempo total
+1129	Tramo {0} a {1} de la longitud · alimentador {2}
+1130	Tramo sin tensión: ningún relé alimenta este punto.
+1131	En Ref. {0} = {1} A: el respaldo {2} presenta Δt = {3} ms por las curvas.
+1132	En Icc ({0}) = {1} A: el respaldo {2} presenta Δt = {3} ms por las curvas.
+1133	En Icc (FT) = {0} A: el respaldo {1} presenta Δt = {2} ms (margen estrecho sin GOOSE SL).
+1134	En Icc ({0}) = {1} A: el respaldo {2} presenta Δt = {3} ms (margen estrecho sin GOOSE SL).
+1135	Corrientes en el punto comparadas con la Tabla {0} del TCC, ajustes del relé y la curva tiempo × corriente con el punto de operación.
+1136	Cada etapa se enciende con la animación: detección, ciclo de reconexión (en serpentina, con los tiempos muertos), aislamiento y recomposición.
+1137	La Tabla {0} del TCC trae las corrientes en las barras del final de los tramos alimentados por la SE Aquiraz; para otros puntos la columna queda sin valor.
+1138	Datos eléctricos, la lámina de la estructura con las cotas del TCC, el coordinograma del alimentador en fase y neutro, con la corriente de referencia y el margen del respaldo, y los equipos del SRA.
+1139	Ref. FT
+1140	t (Ref. FT)
+1141	Referencia trazada: Ref. FT = {0} A.
+1142	En Ref. FT = {0} A: el respaldo {1} presenta Δt = {2} ms por las curvas.
+1143	En Icc (FT) = {0} A: el respaldo {1} presenta Δt = {2} ms por las curvas.
+1144	En Icc (FTm) = {0} A: el respaldo {1} presenta Δt = {2} ms por las curvas.
+1145	En Ref. FT = {0} A: el respaldo {1} presenta Δt = {2} ms (margen estrecho sin GOOSE SL).
+1146	En Ref. {0} = {1} A: el respaldo {2} presenta Δt = {3} ms (margen estrecho sin GOOSE SL).
+1147	En Icc (FTm) = {0} A: el respaldo {1} presenta Δt = {2} ms (margen estrecho sin GOOSE SL).
+1148	{0} (NA)
+1149	{0} (NA), {1} (NA)

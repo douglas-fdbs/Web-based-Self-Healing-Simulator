@@ -651,3 +651,17 @@ a.btn { text-decoration: none; color: var(--ink); }
 .pv-st.ok { color: var(--ok); } .pv-st.crit { color: var(--crit); } .pv-st.warn { color: var(--warn); } .pv-st.info { color: var(--src-aqz); }
 .pv-step p { margin: 0; }
 #baseType { flex: none; width: auto; max-width: 170px; }
+
+/* Proteção e curva TCC / coordenograma do alimentador (como no simulador da Equipe 2) */
+.curve.primary { stroke-width: 3.4; }
+.tcc-head { justify-content: space-between; flex-wrap: nowrap; }
+.tcc-head > .seg-toggle { flex: 1; }
+.tcc-head > .tcc-expand { flex: none; margin-left: auto; }
+.prot-badge { font-size: var(--fs-xs, 11px); }
+.coord-legend { display: flex; flex-wrap: wrap; gap: 6px; }
+.coord-chip { display: inline-flex; align-items: center; gap: 6px; padding: 2px 8px; border: 1px solid var(--line); border-radius: 4px; font-size: 12px; }
+.coord-chip.primary { font-weight: 700; }
+.coord-sw { display: inline-block; width: 16px; border-top: 3px solid; }
+.coord-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 5px; vertical-align: middle; }
+.coord-table td, .coord-table th { white-space: nowrap; }
+.coord-note { margin: 0; }

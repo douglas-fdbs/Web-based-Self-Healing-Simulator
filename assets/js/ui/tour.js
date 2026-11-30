@@ -43,10 +43,10 @@
       id: 'painel', name: 'Informações técnicas',
       steps: [
         { sel: () => $('#side'), before: (app) => { if (app.mode !== 'base' && app.mode !== 'manual') app.setMode('manual'); ensureSim(app); if (app.panelCollapsed) app.togglePanel(); }, title: 'Painel de informações técnicas', text: 'Abre quando uma falta é escolhida e pode ser recolhido pela seta. Tem três abas.' },
-        { sel: () => $('#infoPanel .stepper') || $('#infoPanel'), before: (app) => app.setInfoTab('passos'), title: 'Passo a passo', text: 'Cada etapa acende conforme a animação: falta, detecção, ciclo de religamento (em serpentina, com os tempos mortos), isolamento e recomposição.' },
+        { sel: () => $('#infoPanel .pv-steps') || $('#infoPanel'), before: (app) => app.setInfoTab('passos'), title: 'Passo a passo', text: 'Cada etapa acende conforme a animação: detecção, ciclo de religamento (em serpentina, com os tempos mortos), isolamento e recomposição.' },
         { sel: () => $('#exportRow'), before: (app) => app.setInfoTab('passos'), title: 'Exportar os resultados', text: 'Baixar CSV gera uma planilha com o resumo, as correntes no ponto e os eventos. Resultados (.zip) junta tabelas, coordenogramas, diagrama de tempos e diagrama unifilar.' },
-        { sel: () => $('#infoPanel .chart'), before: (app) => app.setInfoTab('falta'), title: 'Informações da falta e coordenograma', text: 'Correntes no ponto, ajustes do relé que atuou e a curva tempo × corrente com o ponto de operação. Passe o mouse para ler os tempos e use ⤢ para ampliar.' },
-        { sel: () => $('#infoPanel .cad-fig') || $('#infoPanel'), before: (app) => app.setInfoTab('trecho'), title: 'Trecho da rede', text: 'Condutor, carregamento, socorro, impedâncias e a prancha da estrutura (cruzeta N1 ou espaçador da rede compacta) com as cotas do TCC.' },
+        { sel: () => $('#infoPanel .chart'), before: (app) => app.setInfoTab('falta'), title: 'Informações da falta', text: 'Correntes no ponto comparadas com a Tab. 4.7 do TCC, ajustes do relé e a curva tempo × corrente com o ponto de operação. Passe o mouse para ler os tempos e use ⤢ para ampliar.' },
+        { sel: () => $('#infoPanel .cad-fig') || $('#infoPanel'), before: (app) => app.setInfoTab('trecho'), title: 'Trecho da rede', text: 'Dados elétricos, a prancha da estrutura com as cotas do TCC, o coordenograma do alimentador em fase e neutro, com a corrente de referência e a margem da retaguarda, e as chaves do SRA.' },
       ],
     },
     {

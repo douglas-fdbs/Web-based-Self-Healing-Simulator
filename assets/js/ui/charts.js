@@ -13,7 +13,11 @@
 
   /**
    * devices: [{ label, group, inst50 }] de montante para jusante.
-   * opts: { kind: 'phase'|'ground', faultI, Mmax }
+   * opts: { kind: 'phase'|'ground', faultI, Mmax, refLabel, primary, tAdd, callout }
+   *   refLabel: rótulo da linha de referência (ex.: 'Icc (3F)', 'Ref. FT')
+   *   primary: índice do relé atuante (curva destacada e anel no ponto)
+   *   tAdd: tempo somado a todas as curvas (abertura do disjuntor), em s
+   *   pickupLines: linhas de Ip e do 50 (padrão: só com um relé)
    */
   function coordinogram(container, devices, opts) {
     container.innerHTML = '';
@@ -21,6 +25,8 @@
     const H = 300;
     const m = { l: 44, r: 10, t: 12, b: 34 };
     const kind = opts.kind || 'phase';
+    const tAdd = opts.tAdd || 0;
+    const tOf = (d, I) => { const r = PR.staticTime(d.group, I, kind, { Mmax: opts.Mmax, inst: d.inst50 !== false }); return { t: r.t + tAdd, el: r.el }; };
     const settings = devices.map((d) => (kind === 'phase' ? d.group.phase : d.group.ground)).filter(Boolean);
     const minPk = Math.min(...settings.map((s) => s.pickup || 1e9));
     const maxInst = Math.max(...settings.map((s) => s.inst || 0));
@@ -66,14 +72,14 @@
       for (let k = 0; k <= 220; k++) samples.push(Math.pow(10, lo + ((hi - lo) * k) / 220));
       if (d.inst50 !== false && s.inst > 0) samples.push(s.inst * 0.9999, s.inst * 1.0001);
       samples.sort((a, b) => a - b).forEach((I) => {
-        const r = PR.staticTime(d.group, I, kind, { Mmax: opts.Mmax, inst: d.inst50 !== false });
+        const r = tOf(d, I);
         if (!isFinite(r.t)) return;
         const t = Math.min(ymax, Math.max(ymin, r.t));
         pts.push(`${X(I).toFixed(1)},${Y(t).toFixed(1)}`);
       });
-      root.append(svg('polyline', { class: 'curve', points: pts.join(' '), stroke: color }));
+      root.append(svg('polyline', { class: opts.primary === i ? 'curve primary' : 'curve', points: pts.join(' '), stroke: color }));
       if (opts.faultI > 0) {
-        const r = PR.staticTime(d.group, opts.faultI, kind, { Mmax: opts.Mmax, inst: d.inst50 !== false });
+        const r = tOf(d, opts.faultI);
         if (isFinite(r.t)) ops.push({ i, t: r.t, el: r.el, color, label: d.label });
       }
     });
@@ -84,8 +90,9 @@
       root.append(svg('rect', { class: 'op-chip', x: x0, y: y - 8, width: w, height: 13, rx: 3, fill: color }),
         svg('text', { class: 'op-chip-tx', x: x0 + w / 2, y: y + 1.5, 'text-anchor': 'middle', text }));
     };
-    // um relé só: linhas do pickup do 51 e do instantâneo, como nos coordenogramas de campo
-    if (devices.length === 1) {
+    // curva de um relé: linhas do pickup do 51 e do instantâneo, como nos coordenogramas de campo
+    const single = opts.pickupLines != null ? opts.pickupLines : devices.length === 1;
+    if (single && devices.length === 1) {
       const s = kind === 'phase' ? devices[0].group.phase : devices[0].group.ground;
       if (s && s.pickup > 0 && s.pickup > xmin && s.pickup < xmax) {
         root.append(svg('line', { class: 'pk-line', x1: X(s.pickup), y1: m.t + 14, x2: X(s.pickup), y2: H - m.b }));
@@ -98,9 +105,12 @@
     }
     if (opts.faultI > 0 && opts.faultI < xmax) {
       const xf = X(opts.faultI);
-      root.append(svg('line', { class: 'fault-line', x1: xf, y1: m.t, x2: xf, y2: H - m.b }));
-      chip(xf, H - m.b + 6, `If ${fmt.num(opts.faultI, 0)} A`, 'var(--fault)');
-      const sorted = ops.sort((a, b) => a.t - b.t);
+      root.append(svg('line', { class: 'fault-line', x1: xf, y1: opts.refLabel && !single ? m.t + 14 : m.t, x2: xf, y2: H - m.b }));
+      // com um relé só, o topo fica com os rótulos de Ip e do 50 (a corrente vai embaixo)
+      if (opts.refLabel && !single) chip(xf, m.t + 6, opts.refLabel, 'var(--fault)');
+      chip(xf, H - m.b + 6, opts.refLabel ? fmt.amp(opts.faultI, opts.faultI < 100 ? 1 : 0) : `If ${fmt.num(opts.faultI, 0)} A`, 'var(--fault)');
+      // o relé atuante (ou, sem ele, o mais rápido) vem primeiro
+      const sorted = ops.sort((a, b) => (a.i === opts.primary ? -1 : b.i === opts.primary ? 1 : a.t - b.t));
       const tTx = (t) => (t < 1 ? `${fmt.num(t * 1000, 0)} ms` : `${fmt.num(t, 2)} s`);
       sorted.forEach((o, k) => {
         const y = Y(clampT(o.t));
@@ -117,7 +127,14 @@
         const y = Y(clampT(o.t));
         const ring = svg('circle', { class: 'op-ring', cx: xf, cy: y, r: 7 });
         root.append(ring);
-        const lines = [`${o.label}: ${o.el ? `${o.el} · ` : ''}${tTx(o.t)}`, `If = ${fmt.amp(opts.faultI)}`];
+      }
+      if (sorted.length && opts.callout !== false) {
+        const o = sorted[0];
+        const y = Y(clampT(o.t));
+        const EL = { P50: '50', P51: '51', N50: '50N', N51: '51N' };
+        const lines = opts.refLabel
+          ? [`Atuação: ${EL[o.el] || o.el || o.label} (${tTx(o.t)})`, `${opts.refLabel} = ${fmt.amp(opts.faultI)}`]
+          : [`${o.label}: ${o.el ? `${o.el} · ` : ''}${tTx(o.t)}`, `If = ${fmt.amp(opts.faultI)}`];
         const bw = Math.max(...lines.map((l) => l.length)) * 5.4 + 12;
         const left = xf - bw - 12 > m.l + 4;
         const bx = left ? xf - bw - 12 : Math.min(W - m.r - bw, xf + 12);
@@ -143,7 +160,7 @@
         const p = pt.matrixTransform(root.getScreenCTM().inverse());
         const I = Math.pow(10, Math.log10(xmin) + ((p.x - m.l) / (W - m.l - m.r)) * (Math.log10(xmax) - Math.log10(xmin)));
         const rows = [`I = ${fmt.amp(I)}`, ...curves.map((c) => {
-          const r = PR.staticTime(c.d.group, I, kind, { Mmax: opts.Mmax, inst: c.d.inst50 !== false });
+          const r = tOf(c.d, I);
           return `${c.d.label}: ${isFinite(r.t) ? (r.t < 1 ? `${fmt.num(r.t * 1000, 0)} ms` : `${fmt.num(r.t, 2)} s`) : '-'}`;
         })];
         vline.setAttribute('x1', p.x); vline.setAttribute('x2', p.x);
