@@ -37,6 +37,7 @@ Web-based-Self-Healing-Simulator/
 │       └── app.js              # Controle da interface e da reprodução
 │
 ├── documentacao/
+│   ├── COMPARATIVO_CLAUDE_GEMINI.md # Comparação técnica com o simulador desenvolvido com Gemini (Equipe 2)
 │   ├── DESCRICAO_DO_SIMULADOR.md   # O que o simulador faz, validação, base, publicação, traduções e referências
 │   ├── GUIA_DE_USO.md              # Guia passo a passo da interface
 │   ├── METODOLOGIA.md              # Modelos, equações, premissas e o que do TCC fica fora
@@ -70,5 +71,6 @@ Web-based-Self-Healing-Simulator/
 - [Metodologia](documentacao/METODOLOGIA.md)
 - [Validação](documentacao/VALIDACAO.md)
 - [Registro do desenvolvimento](documentacao/REGISTRO_DESENVOLVIMENTO.md)
+- [Comparativo Claude × Gemini](documentacao/COMPARATIVO_CLAUDE_GEMINI.md)
 
 Código sob a licença MIT. Os documentos de `fontes/` e as figuras de `assets/img/` pertencem aos seus autores e aparecem como citação, com a fonte indicada.
