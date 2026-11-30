@@ -18,6 +18,8 @@
    *   primary: índice do relé atuante (curva destacada e anel no ponto)
    *   tAdd: tempo somado a todas as curvas (abertura do disjuntor), em s
    *   pickupLines: linhas de Ip e do 50 (padrão: só com um relé)
+   *   dashed51: prolonga o 51 tracejado depois do instantâneo
+   *   xmin, xmax, ymin, ymax: faixa dos eixos
    */
   function coordinogram(container, devices, opts) {
     container.innerHTML = '';
@@ -32,35 +34,44 @@
     const maxInst = Math.max(...settings.map((s) => s.inst || 0));
     const xmin = opts.xmin || Math.pow(10, Math.floor(Math.log10(Math.max(1, minPk * 0.6))));
     const xmax = opts.xmax || Math.pow(10, Math.ceil(Math.log10(Math.max(opts.faultI || 0, maxInst, minPk * 20) * 1.6)));
-    const ymin = 0.01;
-    const ymax = 100;
+    const ymin = opts.ymin || 0.01;
+    const ymax = opts.ymax || 100;
+    // rótulos 1-2-5 quando a faixa é curta, como nos coordenogramas de campo
+    const lab = (k, decades) => k === 1 || (decades <= 3 && (k === 2 || k === 5));
+    const fmtT = (t) => `${+t.toPrecision(2)}`.replace('.', ',');
     const X = (I) => m.l + ((Math.log10(I) - Math.log10(xmin)) / (Math.log10(xmax) - Math.log10(xmin))) * (W - m.l - m.r);
     const Y = (t) => m.t + (1 - (Math.log10(t) - Math.log10(ymin)) / (Math.log10(ymax) - Math.log10(ymin))) * (H - m.t - m.b);
 
     const root = svg('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': `Coordenograma de ${kind === 'phase' ? 'fase' : 'neutro'}` });
     // grade
-    for (let e = Math.log10(xmin); e <= Math.log10(xmax) + 1e-9; e++) {
+    const xDec = Math.log10(xmax) - Math.log10(xmin);
+    for (let e = Math.floor(Math.log10(xmin)); e <= Math.log10(xmax) + 1e-9; e++) {
       for (let k = 1; k < 10; k++) {
         const I = k * Math.pow(10, e);
         if (I > xmax * 1.0001) break;
+        if (I < xmin * 0.9999) continue;
         root.append(svg('line', { class: k === 1 ? 'ax' : 'ax-minor', x1: X(I), y1: m.t, x2: X(I), y2: H - m.b }));
+        if (lab(k, xDec)) root.append(svg('text', { class: 'ax-tx', x: X(I), y: H - m.b + 12, 'text-anchor': 'middle', text: I >= 1000 ? `${I / 1000}k` : `${I}`.replace('.', ',') }));
       }
-      const I = Math.pow(10, e);
-      root.append(svg('text', { class: 'ax-tx', x: X(I), y: H - m.b + 12, 'text-anchor': 'middle', text: I >= 1000 ? `${I / 1000}k` : `${I}`.replace('.', ',') }));
     }
-    for (let e = -2; e <= 2; e++) {
+    const yDec = Math.log10(ymax) - Math.log10(ymin);
+    for (let e = Math.floor(Math.log10(ymin)); e <= Math.log10(ymax) + 1e-9; e++) {
       for (let k = 1; k < 10; k++) {
         const t = k * Math.pow(10, e);
         if (t > ymax * 1.0001) break;
+        if (t < ymin * 0.9999) continue;
         root.append(svg('line', { class: k === 1 ? 'ax' : 'ax-minor', x1: m.l, y1: Y(t), x2: W - m.r, y2: Y(t) }));
+        if (lab(k, yDec)) root.append(svg('text', { class: 'ax-tx', x: m.l - 5, y: Y(t) + 3, 'text-anchor': 'end', text: fmtT(t) }));
       }
-      const t = Math.pow(10, e);
-      root.append(svg('text', { class: 'ax-tx', x: m.l - 5, y: Y(t) + 3, 'text-anchor': 'end', text: `${t}`.replace('.', ',') }));
     }
     root.append(svg('text', { class: 'ax-title', x: (W + m.l) / 2, y: H - 6, 'text-anchor': 'middle', text: opts.xLabel || `Corrente ${kind === 'phase' ? 'de fase' : 'residual (3I0)'} (A)` }));
     root.append(svg('text', { class: 'ax-title', x: 11, y: (H - m.b) / 2, 'text-anchor': 'middle', transform: `rotate(-90 11 ${(H - m.b) / 2})`, text: 'Tempo (s)' }));
 
     const ops = [];
+    // as curvas são cortadas na área do gráfico (sem trecho achatado na borda)
+    const clipId = `cc${Math.random().toString(36).slice(2, 9)}`;
+    root.append(svg('defs', {}, svg('clipPath', { id: clipId }, svg('rect', { x: m.l, y: m.t, width: W - m.l - m.r, height: H - m.t - m.b }))));
+    const tPlot = (t) => Math.min(ymax * 10, Math.max(ymin / 10, t));
     devices.forEach((d, i) => {
       const s = kind === 'phase' ? d.group.phase : d.group.ground;
       if (!s || !(s.pickup > 0)) return;
@@ -74,10 +85,21 @@
       samples.sort((a, b) => a - b).forEach((I) => {
         const r = tOf(d, I);
         if (!isFinite(r.t)) return;
-        const t = Math.min(ymax, Math.max(ymin, r.t));
+        const t = tPlot(r.t);
         pts.push(`${X(I).toFixed(1)},${Y(t).toFixed(1)}`);
       });
-      root.append(svg('polyline', { class: opts.primary === i ? 'curve primary' : 'curve', points: pts.join(' '), stroke: color }));
+      root.append(svg('polyline', { class: opts.primary === i ? 'curve primary' : 'curve', points: pts.join(' '), stroke: color, 'clip-path': `url(#${clipId})` }));
+      // prolongamento tracejado do 51 depois do instantâneo (o que o 51 faria sem o 50)
+      if (opts.dashed51 && d.inst50 !== false && s.inst > 0 && s.inst < xmax) {
+        const dp = [];
+        const lo2 = Math.log10(s.inst);
+        for (let k = 0; k <= 60; k++) {
+          const I = Math.pow(10, lo2 + ((hi - lo2) * k) / 60);
+          const r = PR.staticTime(d.group, I, kind, { Mmax: opts.Mmax, inst: false });
+          if (isFinite(r.t)) dp.push(`${X(I).toFixed(1)},${Y(tPlot(r.t + tAdd)).toFixed(1)}`);
+        }
+        root.append(svg('polyline', { class: 'curve dash', points: dp.join(' '), stroke: color, 'clip-path': `url(#${clipId})` }));
+      }
       if (opts.faultI > 0) {
         const r = tOf(d, opts.faultI);
         if (isFinite(r.t)) ops.push({ i, t: r.t, el: r.el, color, label: d.label });

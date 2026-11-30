@@ -928,6 +928,14 @@
     const r = PR.staticTime(d.group, I, kind, { Mmax: app.options.Mmax, inst: d.inst50 });
     return { t: r.t + brkS(app), relay: r.t, el: r.el };
   };
+  // faixa dos eixos como no simulador da Equipe 2: tempo de 0,05 a 20 s e corrente até a década acima da referência e dos instantâneos
+  function axesFor(devs, kind, I) {
+    const ss = devs.map((d) => (kind === 'phase' ? d.group.phase : d.group.ground)).filter((x) => x && x.pickup > 0);
+    const inst = Math.max(0, ...ss.map((x) => x.inst || 0));
+    const pk = Math.min(...ss.map((x) => x.pickup));
+    const hi = Math.max(I || 0, inst, pk * 4) * 1.15;
+    return { xmin: Math.pow(10, Math.floor(Math.log10(pk * 0.6))), xmax: Math.pow(10, Math.ceil(Math.log10(hi))), ymin: 0.05, ymax: 20, dashed51: true };
+  }
   const expandBtn = (title, onclick) => el('button', { type: 'button', class: 'btn icon tcc-expand', title, 'aria-label': title, 'aria-haspopup': 'dialog', onclick }, '⤢');
 
   // Proteção e curva TCC: o relé que abriu primeiro, com o ponto de operação
@@ -957,7 +965,7 @@
         big ? null : expandBtn('Ampliar a curva do relé', () => app.openWin('curva'))),
       chart,
       icRows([[`${EL_NAME[first.el] || first.el} · Tempo total`, isFinite(tt.relay) ? `${fmt.ms(tt.t * 1000, 1)} (${fmt.ms(tt.relay * 1000, 1)} relé + ${fmt.ms(brk, 0)} disj.)` : tSince(app, first.t), 'val strong']]));
-    SH.ui.charts.coordinogram(chart, [d], { kind, faultI: Iflt, refLabel: `Icc (${lf.spec.type})`, primary: 0, tAdd: brkS(app), Mmax: app.options.Mmax });
+    SH.ui.charts.coordinogram(chart, [d], Object.assign(axesFor([d], kind, Iflt), { kind, faultI: Iflt, refLabel: `Icc (${lf.spec.type})`, primary: 0, tAdd: brkS(app), Mmax: app.options.Mmax }));
     return card;
   }
 
@@ -994,7 +1002,7 @@
       chart.append(el('p', { class: 'muted small', text: 'Trecho sem tensão: nenhum relé alimenta este ponto.' }));
       return el('div', { class: 'stack' }, head, chart);
     }
-    SH.ui.charts.coordinogram(chart, devs, { kind, faultI: ref.I, refLabel: ref.label, primary: pi >= 0 ? pi : undefined, tAdd: brkS(app), callout: false, pickupLines: false, Mmax: app.options.Mmax });
+    SH.ui.charts.coordinogram(chart, devs, Object.assign(axesFor(devs, kind, ref.I), { kind, faultI: ref.I, refLabel: ref.label, primary: pi >= 0 ? pi : undefined, tAdd: brkS(app), callout: false, pickupLines: false, Mmax: app.options.Mmax }));
     const legend = el('div', { class: 'coord-legend' }, devs.map((d, i) => el('span', { class: i === pi ? 'coord-chip primary' : 'coord-chip' },
       el('span', { class: 'coord-sw', style: { borderTopColor: colors[i % colors.length] } }), el('span', { text: i === pi ? `${d.label} (Atuante)` : d.label }))));
     const gs = (d) => (kind === 'phase' ? d.group.phase : d.group.ground);
