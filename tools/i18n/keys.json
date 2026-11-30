@@ -852,7 +852,7 @@
 "A SE Aquiraz ({0} kV) tem quatro alimentadores com {1} trechos.",
 "AQZ_MT elimina a falta pela curva NI de fase ({0} kA, M = {1}).",
 "Clique em uma linha para levar a animação ao instante do envio.",
-"Metodologia e validação detalhadas: pasta docs/ do repositório.",
+"Metodologia e validação detalhadas: pasta documentacao/ do repositório.",
 "No simulador, é o trip mais os {0} ms de abertura do disjuntor.",
 "Falta localizada na zona {0} (último indicador de partida: {1}).",
 "GOOSE {0} = {1}: {2} envia trip por falha de disjuntor para {3}.",

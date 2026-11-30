@@ -567,3 +567,32 @@ E	Fase-terra mínima (FTm, Rc = 100 Ω)	Minimaler Erdschluss (FTm, Rc = 100 Ω)
 764	Überstromprüfungen: Kennlinien und Messpunkte ↗
 596	{0}. Wiedereinschaltzyklus ({1})
 840	Der Wert an jeder Verbindung ist die Pausenzeit vor der Wiedereinschaltung.
+597	Vergleichen Sie beide beim selben Fehler.
+660	Fehlerinformationen und Staffelplan
+758	Mit der Maus darüberfahren, um zu sehen, was jeweils passiert.
+761	Ein rotes Quadrat ist ein geschlossener Schalter, ein grünes ein offener.
+781	Diese Tour lässt sich jederzeit über die Schaltfläche ? erneut öffnen.
+790	Mit der Maus die Zeiten ablesen und mit ⤢ vergrößern.
+812	Die in den Bereichen gezeigten Zeiten sind immer die der Studie.
+836	Für diese Tour wurde ein dreipoliger Fehler in {0} gesetzt.
+851	Das Umspannwerk Aquiraz ({0} kV) hat vier Abzweige mit {1} Abschnitten.
+861	Er öffnet sich, wenn ein Fehler gewählt wird, und lässt sich mit dem Pfeil einklappen.
+923	Die Schaltfläche daneben springt zum Ende, der Kreispfeil kehrt zum Normalbetrieb zurück.
+930	CSV herunterladen erstellt eine Tabelle mit Übersicht, Strömen am Fehlerort und Ereignissen.
+940	Die Simulation bleibt bei t = {0} stehen, bis Sie Play drücken (oder die Leertaste).
+950	Ergebnisse (.zip) bündelt Tabellen, Staffelpläne, Zeitdiagramm und einpoliges Schema.
+964	Klicken Sie auf einen beliebigen Punkt eines Abschnitts (oder auf die Sammelschiene des UW Aquiraz), um den Fehler zu setzen.
+977	Konventionell (nur Zeitstaffelung) oder IEC {0} (logische Selektivität, {1} und unverzögerte Sammelschienenstufe über GOOSE).
+979	Ströme am Fehlerort, Einstellungen des ausgelösten Relais und die Zeit-Strom-Kennlinie mit dem Arbeitspunkt.
+993	Sprache, Längeneinheiten (metrisch oder imperial), Schriftgröße der Oberfläche und der Schemata.
+995	Die Farbe des Abschnitts zeigt das speisende Umspannwerk: blau (Aquiraz), lila (Eusébio) und orange (Água Fria).
+1002	Wählen Sie dreipolig, zweipolig, Erdschluss oder minimalen Erdschluss, den Fehlerwiderstand und ob er vorübergehend ist.
+1019	Hier steht die Theorie: Netz, Schutz {0}, Wiedereinschaltung, IEC {1}, Self-healing, Laborprüfungen, Daten und Quellen.
+1033	Das didaktische Tempo zeigt den Schutz in Zeitlupe und beschleunigt die Pausenzeiten; in den Einstellungen gibt es auch den Echtzeitmodus.
+1048	Leiter, Belastung, Reserve, Impedanzen und die Zeichnung der Struktur (Querträger {0} oder Abstandhalter der Kompaktleitung) mit den Maßen der Arbeit.
+1058	Jeder Schritt leuchtet mit der Animation auf: Fehler, Erkennung, Wiedereinschaltzyklus (als Schlange, mit Pausenzeiten), Freischaltung und Wiederherstellung.
+1059	Schema als PNG exportieren, die Arbeit von Mário Sérgio öffnen, die Sprache wechseln, helles oder dunkles Design wählen und diese Tour über ? erneut öffnen.
+1061	Manuelle Eingabe (Start) für beliebige Fehler, Basisfehler mit fertigen Fällen, Einstellungen sowie Tutorials mit der Theorie und den Daten der Studie.
+1068	Sehen Sie, wo Sie klicken, um Fehler einzufügen, Schutz und Wiedereinschaltung zu verfolgen, das konventionelle Schema mit IEC {0} zu vergleichen und die Ergebnisse zu exportieren.
+1077	Fertige Fälle der Studie: Dauerfehler in {0} mit Wiederherstellung, vorübergehender Fehler, Teilwiederherstellung in {1}, Ausfall des UW Eusébio, Sammelschienenfehler und weitere.
+1089	Fehler einfügen, Schalter betätigen (Wiedereinschalter öffnen und schließen oder ein Umspannwerk außer Betrieb nehmen) und Schalterversagen (sperrt einen Wiedereinschalter vor dem Fehler, um {0} zu prüfen).

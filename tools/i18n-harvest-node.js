@@ -5,7 +5,7 @@
  */
 'use strict';
 const path = require('node:path');
-const root = path.join(__dirname, '..', 'js');
+const root = path.join(__dirname, '..', 'assets', 'js');
 ['core/complex', 'core/network', 'core/shortcircuit', 'core/protection', 'core/selfhealing', 'core/simulator', 'core/coordination',
   'data/aquiraz_tcc2015', 'data/lab_tests', 'data/guide', 'ui/i18n'].forEach((f) => require(path.join(root, `${f}.js`)));
 const SH = globalThis.SH;

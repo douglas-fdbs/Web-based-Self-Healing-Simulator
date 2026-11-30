@@ -138,4 +138,4 @@ Em **Configurações**, troque para **Ajustes de campo (extra)** e repita os rot
 
 ## 7. Limitações
 
-Fluxo de carga simplificado, relés não direcionais, sem saturação de TC nem transitórios eletromagnéticos, tempos fixos de abertura do disjuntor (50 ms) e de GOOSE (3 ms), sem modelar a rede Ethernet. A lista completa está em `docs/METODOLOGIA.md` (seções 8 e 9) e no tutorial Fontes e premissas.
+Fluxo de carga simplificado, relés não direcionais, sem saturação de TC nem transitórios eletromagnéticos, tempos fixos de abertura do disjuntor (50 ms) e de GOOSE (3 ms), sem modelar a rede Ethernet. A lista completa está em `documentacao/METODOLOGIA.md` (seções 8 e 9) e no tutorial Fontes e premissas.

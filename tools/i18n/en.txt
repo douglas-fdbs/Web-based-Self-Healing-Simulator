@@ -804,7 +804,7 @@
 851	The Aquiraz substation ({0} kV) has four feeders with {1} sections.
 852	AQZ_MT clears the fault by the phase NI curve ({0} kA, M = {1}).
 853	Click a row to take the animation to the sending instant.
-854	Detailed methodology and validation: docs/ folder of the repository.
+854	Detailed methodology and validation: documentacao/ folder of the repository.
 855	In the simulator, it is the trip plus the {0} ms breaker opening time.
 856	Fault located in zone {0} (last pickup indicator: {1}).
 857	GOOSE {0} = {1}: {2} sends a breaker failure trip to {3}.

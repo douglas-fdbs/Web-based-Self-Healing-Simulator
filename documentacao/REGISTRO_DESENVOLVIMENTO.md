@@ -30,7 +30,7 @@ Como cada fonte chegou ao agente: na primeira rodada só os PDFs dos TCCs estava
 | 2 | 30/10 | revisar a pasta ARTIGO_REI e corrigir o que faltasse | ajustes de 21S7, 21S1, 21I2 e RS7 pela planilha; 42 curtos da planilha; valores medidos nos 13 relatórios; tempo de processamento do relé calibrado em 13 ms; cinco ensaios fase-terra | 0926a56 |
 | 3 | 30/10 | verificar se o simulador reproduz tudo o que o TCC defende | ensaios de sobrecorrente (Apêndice A) e de religamento (Apêndice B), qualidade da mensagem GOOSE, verificação automática dos critérios de coordenação, curvas IEEE; varredura de 384 faltas | 73e7224 |
 | 4 | 30/10 | usar como base o que o TCC documenta como final e conferir tudo com o TCC e a planilha | base = Fig. 4.2 e Tab. 4.13; Anexo B como conjunto extra; RTCs e alcance de 21I4 corrigidos; Tab. 4.8 conferida | 9f77129 |
-| 5 | 30/10 | verificar o critério de religamento do autor; o que o TCC faz e o site não; guia de uso | ciclo corrigido para o critério do autor; coordenogramas por alimentador, gráficos I × t, diagrama de tempos, famílias de curvas; `docs/GUIA_DE_USO.md` | 2d9d3c8 |
+| 5 | 30/10 | verificar o critério de religamento do autor; o que o TCC faz e o site não; guia de uso | ciclo corrigido para o critério do autor; coordenogramas por alimentador, gráficos I × t, diagrama de tempos, famílias de curvas; `documentacao/GUIA_DE_USO.md` | 2d9d3c8 |
 | 6 | 09/11 | tema claro e escuro; tabelas em janelas; comparar com a Equipe 2; remover a Fig. 4.1; link pelo GitHub | janelas flutuantes, tema, remoção da primeira topologia, GitHub Pages | d041048, d474304 |
 | 7 | 28/11 | simplificar a interface comparando com a Equipe 2 (oito itens: menos poluição, sem "Fig./Tab." no site, PNG, sem sequência de eventos, correntes ligadas, velocidade 1x a 5x, manual em tópicos, casos e painel lateral) | versão com casos na barra e manual em tópicos | a9373a0 |
 | 8 | 28/11 | versão anterior recusada; interface por modos como a da Equipe 2 ("Faltas base", painel só depois de iniciar a falta) | abas de modo, lobby só com o diagrama, painel *Informações técnicas* | aa70452 |
@@ -49,7 +49,7 @@ Pedidos sem alteração de código (abertura dos PRs, perguntas sobre o andament
 - **Primeira topologia (Fig. 4.1, Nobre, 2013):** implementada na rodada 1 e removida na rodada 6.
 - **Interface:** adotar a organização do simulador da Equipe 2 (rodadas 8 e 9) depois de recusar a versão da rodada 7. Os textos do site descrevem o conteúdo sem números de figuras e tabelas do TCC, porque o usuário nem sempre tem o TCC em mãos; a correspondência fica no guia de uso.
 - **Estruturas:** mostrar as cotas do TCC em prancha técnica no estilo da Equipe 2, com a figura original do TCC disponível no painel (rodadas 10 e 11).
-- **Repositório:** pasta `fontes/` no formato da Equipe 2; a pasta `docs/` manteve o nome para não quebrar links publicados.
+- **Repositório:** formato do repositório da Equipe 2 (rodadas 10 e 15): `fontes/`, `documentacao/`, `assets/` (css, js e imagens) e README curto com o endereço do site.
 
 ## 5. Erros do agente e como foram detectados
 
@@ -106,16 +106,16 @@ Protocolo sugerido para a comparação, com as mesmas entradas para as duas equi
 |---|---|
 | Código | cerca de 6.500 linhas de JavaScript (sem contar os dicionários de tradução) e 640 de CSS, sem bibliotecas externas; motor independente da interface, executável no Node.js |
 | Testes | 29 verificações automáticas (`npm test`): 25 de validação do motor e 4 do tradutor, todas passando |
-| Validação | `docs/VALIDACAO.md`, gerado do código: curtos da Tab. 4.7 com erro máximo de 0,061%, curtos da planilha com 0,0098%, Tab. 4.8 com 0,01%, ensaios a até 12 ms dos medidos, curvas do Apêndice A a até 1,74% |
+| Validação | `documentacao/VALIDACAO.md`, gerado do código: curtos da Tab. 4.7 com erro máximo de 0,061%, curtos da planilha com 0,0098%, Tab. 4.8 com 0,01%, ensaios a até 12 ms dos medidos, curvas do Apêndice A a até 1,74% |
 | Interface | abre em Inserção manual; modos Faltas base, Inserção manual, Configurações e Tutoriais; painel *Informações técnicas* com Passo a passo, Informações da falta e Trecho da rede; janelas para diagrama de tempos, GOOSE, ajustes, coordenogramas, critérios e ensaios; exportação PNG, CSV e .zip; tutorial guiado; cinco idiomas; unidades métricas ou inglesas; tema claro e escuro |
 | Publicação | <https://douglas-fdbs.github.io/Web-based-Self-Healing-Simulator/> (GitHub Pages, branch `main`) e arquivo único gerado por `npm run build:standalone` |
-| Documentos | `README.md`, `docs/GUIA_DE_USO.md`, `docs/METODOLOGIA.md` (modelos, premissas e o que fica fora), `docs/VALIDACAO.md`, este registro e `fontes/README.md` |
+| Documentos | `README.md` (curto, com o site), `documentacao/DESCRICAO_DO_SIMULADOR.md`, `documentacao/GUIA_DE_USO.md`, `documentacao/METODOLOGIA.md` (modelos, premissas e o que fica fora), `documentacao/VALIDACAO.md`, este registro e `fontes/README.md` |
 
-O que do TCC não foi implementado está em `docs/METODOLOGIA.md`, seção 9.
+O que do TCC não foi implementado está em `documentacao/METODOLOGIA.md`, seção 9.
 
 ## 9. Detalhes por rodada
 
-Registro feito ao fim de cada rodada, mantido para documentar o processo. Os valores e as listas de cada rodada valiam naquele momento; o estado atual está nas seções 1 a 8, em `docs/METODOLOGIA.md` e em `docs/VALIDACAO.md`.
+Registro feito ao fim de cada rodada, mantido para documentar o processo. Os valores, as listas e os caminhos de arquivo de cada rodada valiam naquele momento (até a rodada 14 a documentação ficava em `docs/` e o código em `js/` e `css/`); o estado atual está nas seções 1 a 8, em `documentacao/METODOLOGIA.md` e em `documentacao/VALIDACAO.md`.
 
 ### 9.1 Rodada 1: primeira versão
 

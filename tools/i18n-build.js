@@ -1,5 +1,5 @@
 /*
- * Monta js/i18n/<idioma>.js a partir de tools/i18n/keys.json (modelos em
+ * Monta assets/js/i18n/<idioma>.js a partir de tools/i18n/keys.json (modelos em
  * português, numerados a partir de 0) e de tools/i18n/<idioma>.txt (uma linha
  * por tradução: "número<TAB>texto"). Confere se cada tradução tem os mesmos
  * marcadores {n} do original.
@@ -29,7 +29,7 @@ for (const lang of process.argv.slice(2)) {
   });
   const body = Object.entries(dict).map(([k, v]) => `  ${JSON.stringify(k)}: ${JSON.stringify(v)},`).join('\n');
   const js = `/* Dicionário ${lang}: modelo em português -> tradução. Gerado por tools/i18n-build.js; edite tools/i18n/${lang}.txt. */\n(function (g) {\n  const SH = g.SH || (g.SH = {});\n  if (!SH.i18n) return;\n  SH.i18n.add('${lang}', {\n${body}\n  });\n})(typeof window !== 'undefined' ? window : globalThis);\n`;
-  fs.writeFileSync(path.join(__dirname, '..', 'js', 'i18n', `${lang}.js`), js);
+  fs.writeFileSync(path.join(__dirname, '..', 'assets', 'js', 'i18n', `${lang}.js`), js);
   console.log(`${lang}: ${Object.keys(dict).length} de ${keys.length} modelos`);
 }
 process.exitCode = bad ? 1 : 0;

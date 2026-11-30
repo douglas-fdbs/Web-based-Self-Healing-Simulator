@@ -8,7 +8,7 @@
  * o modelo é procurado no dicionário do idioma e os valores voltam no lugar,
  * com o separador decimal do idioma e a unidade de comprimento escolhida.
  * Assim o código continua gerando texto em português e os dicionários
- * (js/i18n/*.js) ficam independentes dos valores da simulação.
+ * (assets/js/i18n/*.js) ficam independentes dos valores da simulação.
  *
  * Funciona também no Node.js (só as funções puras), para gerar a lista de
  * modelos a traduzir.

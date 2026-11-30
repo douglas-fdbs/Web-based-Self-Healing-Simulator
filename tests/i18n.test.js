@@ -9,8 +9,8 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const root = path.join(__dirname, '..');
-require(path.join(root, 'js', 'ui', 'i18n.js'));
-['en', 'es', 'de', 'zh'].forEach((l) => require(path.join(root, 'js', 'i18n', `${l}.js`)));
+require(path.join(root, 'assets', 'js', 'ui', 'i18n.js'));
+['en', 'es', 'de', 'zh'].forEach((l) => require(path.join(root, 'assets', 'js', 'i18n', `${l}.js`)));
 const I = globalThis.SH.i18n;
 
 test('modelo separa números, identificadores, listas e entidades', () => {

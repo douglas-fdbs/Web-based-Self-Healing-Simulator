@@ -67,6 +67,20 @@
     },
   ];
 
+  // seletor de idioma com globo, no canto superior direito do tutorial
+  const GLOBE = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1zm4.9 6.3h-2.1a11 11 0 0 0-.9-4 5.6 5.6 0 0 1 3 4zM8 2.5c.6.8 1.2 2.5 1.4 4.8H6.6C6.8 5 7.4 3.3 8 2.5zM6.1 3.3a11 11 0 0 0-.9 4H3.1a5.6 5.6 0 0 1 3-4zM3.1 8.7h2.1a11 11 0 0 0 .9 4 5.6 5.6 0 0 1-3-4zM8 13.5c-.6-.8-1.2-2.5-1.4-4.8h2.8c-.2 2.3-.8 4-1.4 4.8zm1.9-.8a11 11 0 0 0 .9-4h2.1a5.6 5.6 0 0 1-3 4z"/></svg>';
+  function langPicker(app) {
+    const sel = el('select', { class: 'tour-lang-sel', 'aria-label': 'Idioma', translate: 'no' },
+      Object.entries(SH.i18n.LANGS).map(([k, v]) => el('option', { value: k, selected: app.prefs.lang === k ? true : null, text: v.name })));
+    sel.addEventListener('change', () => {
+      app.setPref('lang', sel.value);
+      if (cur) { const st = cur.steps[cur.i]; if (st.before) st.before(cur.app); requestAnimationFrame(place); }
+    });
+    const ic = el('span', { class: 'tour-globe', 'aria-hidden': 'true' });
+    ic.innerHTML = GLOBE;
+    return el('label', { class: 'tour-lang', title: 'Idioma' }, ic, sel);
+  }
+
   let cur = null; // { steps, i, app, nodes }
   const markSeen = () => { try { SH.ui.storeSet(SEEN_KEY, true); } catch (e) { /* sem armazenamento */ } };
 
@@ -124,6 +138,7 @@
     const n = cur.steps.length;
     pop.append(
       el('div', { class: 'tour-top' }, el('span', { class: 'tour-part', text: st.part }), el('span', { class: 'small muted', text: `Passo ${cur.i + 1} de ${n}` }),
+        el('span', { class: 'grow' }), langPicker(cur.app),
         el('button', { type: 'button', class: 'tour-x', 'aria-label': 'Fechar o tutorial', onclick: close }, '×')),
       el('div', { class: 'tour-bar' }, el('span', { style: { width: `${((cur.i + 1) / n) * 100}%` } })),
       el('h3', { class: 'tour-title', text: st.title }),
@@ -173,7 +188,7 @@
     closeWelcome();
     const skip = () => { closeWelcome(); markSeen(); };
     const box = el('div', { class: 'tour-welcome', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'tourWTitle' },
-      el('div', { class: 'tour-top' }, el('span', { class: 'tour-part', text: 'Tutorial guiado' }), el('span', { class: 'grow' }),
+      el('div', { class: 'tour-top' }, el('span', { class: 'tour-part', text: 'Tutorial guiado' }), el('span', { class: 'grow' }), langPicker(app),
         el('button', { type: 'button', class: 'tour-x', 'aria-label': 'Fechar', onclick: skip }, '×')),
       el('h2', { id: 'tourWTitle', text: 'Bem-vindo ao simulador de self-healing de Aquiraz' }),
       el('p', { text: 'Veja onde clicar para inserir faltas, acompanhar a proteção e o religamento, comparar o esquema convencional com o IEC 61850 e exportar os resultados.' }),

@@ -808,7 +808,7 @@
   "A SE Aquiraz ({0} kV) tem quatro alimentadores com {1} trechos.": "The Aquiraz substation ({0} kV) has four feeders with {1} sections.",
   "AQZ_MT elimina a falta pela curva NI de fase ({0} kA, M = {1}).": "AQZ_MT clears the fault by the phase NI curve ({0} kA, M = {1}).",
   "Clique em uma linha para levar a animação ao instante do envio.": "Click a row to take the animation to the sending instant.",
-  "Metodologia e validação detalhadas: pasta docs/ do repositório.": "Detailed methodology and validation: docs/ folder of the repository.",
+  "Metodologia e validação detalhadas: pasta documentacao/ do repositório.": "Detailed methodology and validation: documentacao/ folder of the repository.",
   "No simulador, é o trip mais os {0} ms de abertura do disjuntor.": "In the simulator, it is the trip plus the {0} ms breaker opening time.",
   "Falta localizada na zona {0} (último indicador de partida: {1}).": "Fault located in zone {0} (last pickup indicator: {1}).",
   "GOOSE {0} = {1}: {2} envia trip por falha de disjuntor para {3}.": "GOOSE {0} = {1}: {2} sends a breaker failure trip to {3}.",

@@ -536,7 +536,7 @@
       'NOBRE, F. W. de M. Estudo para a definição dos grupos de ajuste da proteção da rede de distribuição Aquiraz. TCC (Eng. Elétrica), UFC, 2013 (critério de recomposição pela maior carga restabelecida e grupos de ajuste por contingência, adotados no TCC).',
       'VIEIRA, R. B. Estudo das proteções para implantação no projeto piloto de redes inteligentes da Companhia Energética do Ceará em Aquiraz. TCC (Eng. Elétrica), UFC, 2015 (citado no TCC; confirmação qualitativa da recomposição).',
       'IEC 61850-5 e IEC 61850-8-1 (GOOSE); IEC 60255-151 (curvas de tempo inverso).',
-    ])), el('p', { class: 'small muted', text: 'Metodologia e validação detalhadas: pasta docs/ do repositório.' }));
+    ])), el('p', { class: 'small muted', text: 'Metodologia e validação detalhadas: pasta documentacao/ do repositório.' }));
   }
 
   // ------------------------------------------------------------------ Guia
@@ -667,7 +667,7 @@
 
     const steps = [];
     const ev0 = log[0];
-    if (ev0) steps.push({ title: lf ? 'Falta aplicada' : 'Evento', t: ev0.t, st: ['ocorreu', 'info'], body: el('p', { class: 'small', text: ev0.text }) });
+    if (ev0) root.append(el('p', { class: 'small muted pv-event', text: ev0.text }));
 
     const blocks = log.filter((e) => e.cat === 'goose' && / bloqueia /.test(e.text));
     const alerts = log.filter((e) => e.cat === 'alerta');
@@ -728,13 +728,12 @@
     // estado de cada etapa: concluída, atual ou pendente
     let cur = -1;
     steps.forEach((s, i) => { if (s.t == null || reached(app, s.t)) cur = i; });
-    root.append(el('ol', { class: 'stepper' }, steps.map((s, i) => {
+    root.append(el('div', { class: 'pv-steps' }, steps.map((s, i) => {
       const state = i < cur ? 'done' : i === cur ? 'current' : 'pending';
-      return el('li', { class: `st ${state}` },
-        el('span', { class: 'st-dot', 'aria-hidden': 'true', text: state === 'done' ? '✓' : String(i + 1) }),
-        el('div', { class: 'st-card' },
-          el('div', { class: 'st-head' }, el('b', { text: `${i + 1}. ${s.title}` }), pill(state === 'pending' ? 'aguardando' : s.st[0], state === 'pending' ? '' : s.st[1])),
-          state === 'pending' ? null : s.body));
+      return el('section', { class: `pv-step ${state}` },
+        el('div', { class: 'pv-step-head' }, el('b', { text: `${i + 1}. ${s.title}` }),
+          el('span', { class: `pv-st ${state === 'pending' ? '' : s.st[1]}`, text: state === 'pending' ? 'aguardando' : s.st[0] })),
+        s.body);
     })));
     root.append(el('p', { class: 'small muted', text: `Instante exibido: ${fmt.evt(app.pt)} · ${fmt.amp(snap.served)} supridos · ${fmt.amp(snap.unserved)} sem suprimento.` }));
 
@@ -745,7 +744,6 @@
     const zipBtn = el('button', { type: 'button', class: 'btn', title: 'Tabelas, coordenogramas, diagrama de tempos e diagrama unifilar em um .zip' }, 'Resultados (.zip)');
     zipBtn.addEventListener('click', busy(zipBtn, () => exportZip(app)));
     root.append(el('div', { class: 'row' },
-      el('button', { type: 'button', class: 'btn', 'aria-haspopup': 'dialog', onclick: () => app.openWin('tempos') }, 'Diagrama de tempos ↗'),
       res.goose.length ? el('button', { type: 'button', class: 'btn', 'aria-haspopup': 'dialog', onclick: () => app.openWin('goose') }, `GOOSE (${res.goose.length}) ↗`) : null),
       el('div', { class: 'row export-row', id: 'exportRow' }, el('span', { class: 'small muted', text: 'Exportar:' }), csvBtn, zipBtn));
     const det = el('details', { class: 'log-box', open: app.logOpen ? true : null });
@@ -950,48 +948,54 @@
     const feeder = sp.kind === 'segment' ? feederOf(app, sp.seg) : null;
     const ground = ['FT', 'FTm'].includes(sp.type);
     const Iflt = ground ? fi.residual : fi.phase;
-    root.append(icCard('Localização e tipo de defeito', icRows([
-      ['Tipo de falta', (SC.FAULT_TYPES[sp.type] || {}).label || sp.type, 'val'],
-      ['Local', sp.kind === 'segment' ? `Trecho ${model.segments[sp.seg].label || sp.seg} (${fmt.num((sp.x || 0) * 100, 0)}% do comprimento)` : `Barramento ${(model.nodes[sp.node] || {}).label || sp.node}`, 'val'],
-      feeder ? ['Alimentador', feeder.label, 'val'] : null,
-      sp.rf > 0 ? ['Resistência de falta', `${fmt.num(sp.rf, 0)} Ω`, 'val'] : null,
-      ['Corrente de curto', fmt.amp(Iflt), 'val strong'],
-      ['Alimentada por', fi.src && model.sources[fi.src] ? model.sources[fi.src].name : '-', 'val'],
-      ['Esquema', res.test ? 'configuração do ensaio' : app.schemeLabel(), 'val'],
-    ])));
-    if (fr && fr.energized) {
-      const types = [['3F', fr.std.i3f], ['2F', fr.std.i2f], ['FT', fr.std.ift], ['FTm', fr.std.iftm]];
-      root.append(icCard('Impedância de Thévenin no ponto da falta',
-        icRows([['Sequência positiva (Z1)', `${SH.complex.fmt(fr.z1).replace(/\./g, ",")} pu`, 'val'], ['Sequência zero (Z0)', `${SH.complex.fmt(fr.z0).replace(/\./g, ",")} pu`, 'val']]),
-        el('table', { class: 'ic-table' },
-          el('thead', {}, el('tr', {}, el('th', { class: 'l', text: 'Tipo' }), el('th', { text: 'Corrente calculada' }))),
-          el('tbody', {}, types.map(([k, v]) => el('tr', { class: k === sp.type ? 'hl' : '' }, el('td', { class: 'l', text: k }), el('td', { text: fmt.amp(v) })))))));
-    }
+    // valor do TCC quando a falta fica na barra do fim do trecho (como os casos do estudo)
+    const tab = model.scn.validation && model.scn.validation.tab47;
+    let tccRow = null;
+    if (tab && sp.kind === 'segment' && (sp.x || 0) >= 0.999) tccRow = tab.find((v) => (v.source || 'AQZ') === (fi.src || 'AQZ') && v.path[v.path.length - 1] === sp.seg);
+    const fault0 = res.log.find((e) => e.cat === 'falta');
+    const regime = fault0 && /temporária/.test(fault0.text) ? 'temporária' : 'permanente';
+    const where = sp.kind === 'segment' ? `Trecho ${model.segments[sp.seg].label || sp.seg} (${fmt.num((sp.x || 0) * 100, 0)}% do comprimento)` : `Barramento ${(model.nodes[sp.node] || {}).label || sp.node}`;
+    const types = fr && fr.energized ? [['3F', fr.std.i3f, 0], ['2F', fr.std.i2f, 1], ['FT', fr.std.ift, 2], ['FTm', fr.std.iftm, 3]] : [];
+    root.append(icCard('Resumo e impedâncias de Thévenin',
+      icRows([
+        ['Falta / regime', `${(SC.FAULT_TYPES[sp.type] || {}).label || sp.type} · ${regime}`, 'val'],
+        ['Ponto da falta', `${where}${feeder ? ` · alimentador ${feeder.label}` : ''}`, 'val'],
+        sp.rf > 0 ? ['Resistência de falta', `${fmt.num(sp.rf, 0)} Ω`, 'val'] : null,
+        ['Alimentada por', fi.src && model.sources[fi.src] ? model.sources[fi.src].name : '-', 'val'],
+        fr && fr.energized ? ['Thévenin Z1', `${SH.complex.fmt(fr.z1).replace(/\./g, ",")} pu`, 'val'] : null,
+        fr && fr.energized ? ['Thévenin Z0', `${SH.complex.fmt(fr.z0).replace(/\./g, ",")} pu`, 'val'] : null,
+      ]),
+      types.length ? el('table', { class: 'ic-table' },
+        el('thead', {}, el('tr', {}, el('th', { class: 'l', text: 'Tipo' }), el('th', { text: 'Calculado' }), tccRow ? el('th', { text: 'TCC' }) : null)),
+        el('tbody', {}, types.map(([k, v, i]) => el('tr', { class: k === sp.type ? 'hl' : '' }, el('td', { class: 'l', text: k }), el('td', { text: fmt.amp(v, 1) }),
+          tccRow ? el('td', { text: fmt.amp(tccRow.tcc[4 + i], 1) }) : null)))) : null,
+      tccRow ? null : el('p', { class: 'small muted', text: 'A coluna do TCC aparece quando a falta está na barra do fim do trecho, como nas faltas base.' })));
     // relé que atuou primeiro: ajustes e ponto de operação
     const trips = res.log.filter((e) => e.cat === 'trip');
     const first = trips.find((e) => e.el !== 'REMTRIP') || trips[0];
     const devs = pathDevices(app);
     const d = first && devs.find((x) => x.sw === first.dev);
+    let protRows = null;
     if (first && d) {
       const s = ground ? d.group.ground : d.group.phase;
       const st = PR.staticTime(d.group, Iflt, ground ? 'ground' : 'phase', { Mmax: app.options.Mmax, inst: d.inst50 });
       const curve = s && PR.CURVES[s.curve] ? PR.CURVES[s.curve].name : (s && s.curve) || '-';
-      root.append(icCard('Atuação e ajustes da proteção', icRows([
-        ['Relé', `${d.label} (SEL-751)`, 'val'],
-        ['Elemento que atuou', EL_NAME[first.el] || first.el, 'val'],
-        s ? [`Curva / dial (${ground ? '51N' : '51'})`, `${curve} · TD = ${fmt.num(s.dial, 2)}`, 'val'] : null,
-        s ? ['Pickup / múltiplo', `${fmt.amp(s.pickup, s.pickup % 1 ? 1 : 0)} · M = ${fmt.num(Iflt / s.pickup, 2)}`, 'val'] : null,
+      const brk = (app.options.breakerTime || 0.05) * 1000;
+      protRows = icRows([
+        ['IED / curva', `${d.label} (SEL-751) · ${curve}${s ? ` (TD = ${fmt.num(s.dial, 2)})` : ''}`, 'val'],
+        s ? ['Pickup (Ip)', `${fmt.amp(s.pickup, s.pickup % 1 ? 1 : 0)} (M = ${fmt.num(Iflt / s.pickup, 2)} × Ip)`, 'val'] : null,
         s && s.inst > 0 ? [`Instantâneo (${ground ? '50N' : '50'})`, `${fmt.amp(s.inst, 0)} · atraso ${fmt.ms((s.instDelay || 0) * 1000, 0)}${d.inst50 ? '' : ' (bloqueado)'}`, 'val'] : null,
-        ['Tempo de atuação', `${tSince(app, first.t)}${isFinite(st.t) ? ` (curva: ${fmt.ms(st.t * 1000, 0)})` : ''}`, 'val strong'],
-        ['Ciclo de religamento (79)', `${cycleText(d.cfg, d.group)} · tempo morto ${deadText(d.cfg, d.group)}`, 'val'],
-      ])));
+        ['Ciclo (79)', `${cycleText(d.cfg, d.group)} (tempo morto ${deadText(d.cfg, d.group)})`, 'val'],
+        ['Elemento que atuou', EL_NAME[first.el] || first.el, 'val'],
+        ['Tempo total', isFinite(st.t) ? `${fmt.ms(st.t * 1000 + brk, 1)} (${fmt.ms(st.t * 1000, 1)} relé + ${fmt.ms(brk, 0)} disj.)` : tSince(app, first.t), 'val strong'],
+      ]);
     }
     // curva do relé atuante ou coordenograma do caminho
     const mode = app.curveMode || 'relay';
     const kind = app.chartKind || (ground ? 'ground' : 'phase');
     const chart = el('div', { class: 'chart' });
     const list = mode === 'relay' && d ? [d] : devs;
-    const box = icCard('Curva tempo × corrente',
+    const box = icCard('Proteção e curva tempo × corrente', protRows,
       el('div', { class: 'row' },
         el('div', { class: 'seg-toggle', role: 'group', 'aria-label': 'Curvas exibidas' },
           el('button', { type: 'button', 'aria-pressed': mode === 'relay' ? 'true' : 'false', onclick: () => { app.curveMode = 'relay'; app.renderPanel(); } }, 'Relé que atuou'),
@@ -1242,53 +1246,36 @@
     const occ = st ? (100 * I) / s.amp : 0;
     root.append(el('div', { class: 'row' }, el('h2', { class: 'ic-title', text: `Trecho ${s.label || s.id}` }),
       st ? el('span', { class: 'chip', style: { color: `var(--src-${model.sources[st.src].color})`, borderColor: 'currentColor' }, text: model.sources[st.src].name }) : el('span', { class: 'chip warn', text: 'sem tensão' })));
-    root.append(icCard('Identificação e topologia', icRows([
-      ['Identificador', `Trecho ${s.label || s.id}`, 'val'],
-      ['Alimentador', feeder ? feeder.label : '-', 'val'],
-      ['Suprimento normal', infoN.energized ? model.sources[infoN.src].name : '-', 'val'],
-      ['Socorro interligado', ties.join('; ') || '-', 'val'],
+    const res0 = app.result;
+    const sraDone = res0 && !res0.idle ? res0.log.filter((e) => e.cat === 'sra' && e.dev) : [];
+    const cableTxt = (s.cable || []).map(([c, L]) => `${scn.cables[c] ? scn.cables[c].name : c}${s.cable.length > 1 ? ` (${fmt.num(L, 0)} m)` : ''}`).join(' + ') || '-';
+    root.append(icCard('Dados elétricos e topologia', icRows([
+      ['Trecho / alimentador', `${s.label || s.id} · ${feeder ? feeder.label : '-'}`, 'val'],
+      ['Suprimento', `${infoN.energized ? model.sources[infoN.src].name : '-'}${ties.length ? ` · socorro: ${ties.map((t) => t.split(' → ')[1]).join(', ')}` : ''}`, 'val'],
       ['Suprimento agora', st ? model.sources[st.src].name : 'sem tensão', st ? 'val' : 'val bad'],
-    ])));
-    root.append(icCard('Condutor e carregamento', icRows([
-      ['Extensão do trecho', len ? `${fmt.num(len, 0)} m` : 'não informada', 'val'],
-      ['Tipo de condutor', (s.cable || []).map(([c, L]) => `${scn.cables[c] ? scn.cables[c].name : c}${s.cable.length > 1 ? ` (${fmt.num(L, 0)} m)` : ''}`).join(' + ') || '-', 'val'],
-      ['Capacidade térmica', fmt.amp(s.amp), 'val'],
+      ['Extensão / cabo', `${len ? `${fmt.num(len, 0)} m` : '-'} · ${cableTxt}`, 'val'],
+      ['Carregamento', st ? `${fmt.amp(I)} / ${fmt.amp(s.amp)} (${fmt.num(occ, 1)}% · ${fmt.amp(s.amp - I)} livres)` : `0 A / ${fmt.amp(s.amp)}`, st ? (occ > 100 ? 'val bad' : occ > 80 ? 'val warnv' : 'val okv') : 'val'],
       ['Carga pesada', fmt.amp(s.load, s.load % 1 ? 1 : 0), 'val'],
-      ['Corrente agora', st ? `${fmt.amp(I)} (${fmt.num(occ, 1)}% de ocupação)` : '-', 'val'],
-      ['Margem operacional', st ? `${fmt.amp(s.amp - I)} livres (${occ > 100 ? 'SOBRECARGA' : occ > 80 ? 'ATENÇÃO' : 'OK'})` : '-', st ? (occ > 100 ? 'val bad' : occ > 80 ? 'val warnv' : 'val okv') : 'val'],
+      ['Impedância Z1', `${SH.complex.fmt(s.z1).replace(/\./g, ",")} pu`, 'val'],
+      ['Impedância Z0', `${SH.complex.fmt(s.z0).replace(/\./g, ",")} pu`, 'val'],
+      ['Chaves que isolam', bounding.join(', ') || '-', 'val'],
+      ['Chave de socorro', ties.map((t) => t.split(' → ')[0]).join(', ') || '-', 'val'],
+      sraDone.length ? ['Manobras nesta simulação', sraDone.map((e) => `${/^Abrir/.test(e.text) ? 'abre' : 'fecha'} ${app.swLabel(e.dev)}`).join(', '), 'val'] : null,
     ])));
     // estruturas dos cabos do trecho
     const kinds = [...new Set((s.cable || []).map(([c]) => structOfCable(c)))];
     kinds.forEach((k) => {
       const S = STRUCT[k];
-      root.append(icCard('Geometria e arranjo dos condutores',
-        el('div', { class: 'row' }, pill(S.name), pill(`DMG = ${fmt.num(dmg(k), k === 'n1' ? 2 : 3)} m`), pill(S.net)),
+      root.append(icCard('Geometria dos condutores',
         structurePlate(k),
-        el('details', { class: 'struct-orig' }, el('summary', { class: 'small', text: 'Figura original do TCC' }), structureFig(k)),
         icRows([
-          ['Estrutura', S.name, 'val'],
+          ['Estrutura', `${S.name} · ${S.net.toLowerCase()}`, 'val'],
           ['Espaçamento entre fases', S.d.map(([n, v]) => `${n} = ${fmt.num(v, k === 'n1' ? 2 : 3)} m`).join(' · '), 'val'],
           ['Distância média geométrica', `DMG = ∛(Dab·Dbc·Dac) = ${fmt.num(dmg(k), 4)} m`, 'val'],
         ]),
+        el('details', { class: 'struct-orig' }, el('summary', { class: 'small', text: 'Figura original do TCC' }), structureFig(k)),
         el('p', { class: 'small muted', text: k === 'n1' ? 'O TCC adotou a cruzeta N1 para calcular as impedâncias de todos os cabos nus, por ser a estrutura predominante nessa rede rural. Os isoladores ficam a 900 mm à esquerda do poste e a 300 mm e 900 mm à direita.' : 'Fases nos berços laterais e no inferior; o gancho de cima prende o mensageiro. Dbc igual a Dac pela simetria do espaçador.' })));
     });
-    const perKm = (s.cable || []).map(([c]) => c).filter((c, i, a) => a.indexOf(c) === i).map((c) => {
-      const k = scn.cables[c];
-      return k ? [`${k.name} (por km)`, `Z1 = ${fmt.num(k.r1, 4)} + j${fmt.num(k.x1, 4)} Ω · Z0 = ${fmt.num(k.r0, 4)} + j${fmt.num(k.x0, 4)} Ω`, 'val'] : null;
-    });
-    root.append(icCard('Impedâncias próprias do trecho', icRows([
-      ['Sequência positiva (Z1)', `${SH.complex.fmt(s.z1).replace(/\./g, ",")} pu`, 'val'],
-      ['Sequência zero (Z0)', `${SH.complex.fmt(s.z0).replace(/\./g, ",")} pu`, 'val'],
-      ...perKm,
-    ]), el('p', { class: 'small muted', text: 'Base 100 MVA, 13,8 kV.' })));
-    const res = app.result;
-    const sra = res && !res.idle ? res.log.filter((e) => e.cat === 'sra' && e.dev) : [];
-    root.append(icCard('Manobra e automação (FLISR)', icRows([
-      ['Disjuntor de saída', feeder ? feeder.label : '-', 'val'],
-      ['Chaves que isolam o trecho', bounding.join(', ') || '-', 'val'],
-      ['Chave de socorro', ties.map((t) => t.split(' → ')[0]).join(', ') || '-', 'val'],
-      sra.length ? ['Manobras nesta simulação', sra.map((e) => `${/^Abrir/.test(e.text) ? 'abre' : 'fecha'} ${app.swLabel(e.dev)}`).join(', '), 'val'] : null,
-    ])));
     root.append(el('button', { type: 'button', class: 'btn', style: { alignSelf: 'flex-start' }, 'aria-haspopup': 'dialog', onclick: () => app.openWin('carga') }, 'Carregamento de todos os trechos ↗'));
   }
 

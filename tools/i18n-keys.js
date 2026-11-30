@@ -6,7 +6,7 @@
 'use strict';
 const fs = require('node:fs');
 const path = require('node:path');
-require(path.join(__dirname, '..', 'js', 'ui', 'i18n.js'));
+require(path.join(__dirname, '..', 'assets', 'js', 'ui', 'i18n.js'));
 const I = globalThis.SH.i18n;
 const EXTRA = [
   'REDE COMPACTA 15 kV', 'SRA', 'Resumo da falta', 'Correntes de curto no ponto (A)', 'Tipo', 'Corrente calculada (A)', 'Simulada', 'Eventos', 't (s)', 't desde a falta (s)',

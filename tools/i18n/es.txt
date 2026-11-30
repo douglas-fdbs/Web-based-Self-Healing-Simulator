@@ -813,7 +813,7 @@
 851	La SE Aquiraz ({0} kV) tiene cuatro alimentadores con {1} tramos.
 852	AQZ_MT elimina la falla por la curva NI de fase ({0} kA, M = {1}).
 853	Haga clic en una fila para llevar la animación al instante del envío.
-854	Metodología y validación detalladas: carpeta docs/ del repositorio.
+854	Metodología y validación detalladas: carpeta documentacao/ del repositorio.
 855	En el simulador, es el trip más los {0} ms de apertura del interruptor.
 856	Falla localizada en la zona {0} (último indicador de arranque: {1}).
 857	GOOSE {0} = {1}: {2} envía trip por falla de interruptor a {3}.

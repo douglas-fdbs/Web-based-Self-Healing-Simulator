@@ -187,7 +187,7 @@ Leitura:
 
 ## 5. Critérios de coordenação e sensibilidade (seção 4.7.1) e pontos críticos (seção 4.7.3)
 
-Verificação estática nas cadeias de alcance máximo da Fig. 4.6 (módulo `js/core/coordination.js`), com falta trifásica e fase-terra na barra de cada relé a jusante e no fim da zona dele. "Descoordenado" = margem menor que a abertura do disjuntor (50 ms); critério = 0,4 s entre barra e alimentador (Tab. 4.9) e 0,3 s ao longo do alimentador.
+Verificação estática nas cadeias de alcance máximo da Fig. 4.6 (módulo `assets/js/core/coordination.js`), com falta trifásica e fase-terra na barra de cada relé a jusante e no fim da zona dele. "Descoordenado" = margem menor que a abertura do disjuntor (50 ms); critério = 0,4 s entre barra e alimentador (Tab. 4.9) e 0,3 s ao longo do alimentador.
 
 | Esquema | Pares descoordenados | Pares abaixo do critério | Pares verificados |
 |---|---:|---:|---:|
