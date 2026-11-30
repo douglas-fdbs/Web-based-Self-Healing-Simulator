@@ -271,3 +271,15 @@ test('Varredura: com SL no 50 e no 51, toda falta na configuração normal é el
   }));
 });
 
+test('falta temporária extinta no 1º, 2º ou 3º tempo morto (menu de regime)', () => {
+  const run = (temporary) => SH.simulator.run(tcc, {
+    state: N.normalState(tcc), options: Object.assign({}, SH.simulator.DEFAULTS, { sra: true }),
+    script: [{ t: 0, type: 'fault', spec: { kind: 'segment', seg: 'T1', x: 1, type: '3F' }, temporary }],
+  });
+  // 21I7 (1I+2T): quatro aberturas na falta permanente; com extinção no n-ésimo tempo morto, n aberturas
+  [[false, 4], [1, 1], [2, 2], [3, 3]].forEach(([tmp, n]) => {
+    const r = run(tmp);
+    assert.equal(r.log.filter((e) => e.cat === 'trip').length, n, `temporary = ${tmp}`);
+    assert.equal(r.log.some((e) => /extinta/.test(e.text)), !!tmp);
+  });
+});

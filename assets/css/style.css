@@ -651,3 +651,74 @@ a.btn { text-decoration: none; color: var(--ink); }
 .pv-st.ok { color: var(--ok); } .pv-st.crit { color: var(--crit); } .pv-st.warn { color: var(--warn); } .pv-st.info { color: var(--src-aqz); }
 .pv-step p { margin: 0; }
 #baseType { flex: none; width: auto; max-width: 170px; }
+
+/* Proteção e curva TCC / coordenograma do alimentador (como no simulador da Equipe 2) */
+.curve.primary { stroke-width: 3.4; }
+.tcc-head { justify-content: space-between; flex-wrap: nowrap; }
+.tcc-head > .seg-toggle { flex: 1; }
+.tcc-head > .tcc-expand { flex: none; margin-left: auto; }
+.prot-badge { font-size: var(--fs-xs, 11px); }
+.coord-legend { display: flex; flex-wrap: wrap; gap: 6px; }
+.coord-chip { display: inline-flex; align-items: center; gap: 6px; padding: 2px 8px; border: 1px solid var(--line); border-radius: 4px; font-size: 12px; }
+.coord-chip.primary { font-weight: 700; }
+.coord-sw { display: inline-block; width: 16px; border-top: 3px solid; }
+.coord-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 5px; vertical-align: middle; }
+.coord-table td, .coord-table th { white-space: nowrap; }
+.coord-note { margin: 0; }
+.curve.dash { stroke-width: 1.4; stroke-dasharray: 5 4; opacity: .6; }
+
+/* Menus da barra: Proteção e regime da falta (como no simulador da Equipe 2) */
+.tb-menu { position: relative; flex: none; }
+.tb-menu-btn { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.tb-menu-btn .tb-ico { display: inline-flex; }
+.tb-menu-btn .tb-caret { transition: transform .15s; }
+.tb-menu-btn.open { border-color: var(--src-aqz); color: var(--src-aqz); }
+.tb-menu-btn.open .tb-caret { transform: rotate(180deg); }
+.tb-menu-btn.is-temp { border-color: #d98a00; color: #b86e00; }
+.tb-pop {
+  position: absolute; top: calc(100% + 6px); left: 0; z-index: 40; width: 360px; max-width: calc(100vw - 16px); padding: 6px;
+  display: flex; flex-direction: column; gap: 2px;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 12px 30px rgba(0,0,0,.22);
+}
+.tb-pop[hidden] { display: none; }
+.tb-pop-head { font-family: var(--font-display); font-size: .7rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); padding: 6px 8px 4px; }
+.tb-pop-sep { height: 1px; background: var(--line); margin: 4px 2px; }
+.tb-pop-item { display: flex; flex-direction: column; gap: 2px; text-align: left; padding: 7px 9px; border: 1px solid transparent; border-radius: 7px; background: none; color: var(--ink); cursor: pointer; font: inherit; }
+.tb-pop-item:hover, .tb-pop-item:focus-visible { background: var(--panel-2); }
+.tb-pop-item.active { background: var(--panel-2); border-color: var(--line); }
+.tb-pop-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.tb-pop-title { font-weight: 600; font-size: .86rem; }
+.tb-pop-sub { font-size: .74rem; color: var(--muted); line-height: 1.3; }
+.tb-pop-note { margin: 2px 9px 4px; font-size: .74rem; color: var(--muted); }
+.tb-pill { flex: none; font-family: var(--font-mono); font-size: .68rem; font-weight: 700; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
+.tb-pill.on { color: var(--src-aqz); border-color: var(--src-aqz); }
+.tb-pill.on.warn { color: #d98a00; border-color: #d98a00; }
+.tb-check { flex: none; color: var(--src-aqz); font-weight: 700; width: 1em; text-align: right; }
+#baseType { max-width: 140px; }
+@media (max-width: 1560px) { .tb-menu-btn.prot .tb-menu-lbl { display: none; } }
+.tb-ico svg { fill: none; stroke: currentColor; }
+
+/* Seta das mensagens GOOSE e comandos do SRA (abrir em verde, fechar em vermelho, como os estados das chaves) */
+.goose-arrow.sl { fill: var(--goose-sl); }
+.goose-arrow.bf { fill: var(--goose-bf); }
+.goose-arc.cmd-open { stroke: var(--open); }
+.goose-arc.cmd-close { stroke: var(--closed); }
+.goose-arrow.cmd-open, .goose-dot.cmd-open { fill: var(--open); }
+.goose-arrow.cmd-close, .goose-dot.cmd-close { fill: var(--closed); }
+.goose-lab.cmd-open { fill: var(--open); }
+.goose-lab.cmd-close { fill: var(--closed); }
+.goose-chip.cmd-open rect { stroke: var(--open); }
+.goose-chip.cmd-close rect { stroke: var(--closed); }
+.goose-ring.cmd-open { stroke: var(--open); }
+.goose-ring.cmd-close { stroke: var(--closed); }
+.goose-arc.cmd-open, .goose-arc.cmd-close { animation: flow .8s linear infinite; }
+/* pulso e rótulo quando um disjuntor muda de estado */
+.sw-fx { pointer-events: none; }
+.sw-pulse { fill: none; stroke-width: 2.5; transform-box: fill-box; transform-origin: center; animation: goose-ring 1s ease-out forwards; }
+.sw-pulse.open { stroke: var(--open); }
+.sw-pulse.close { stroke: var(--closed); }
+.sw-tag { font-family: var(--font-mono); font-size: 10px; font-weight: 700; paint-order: stroke; stroke: var(--panel); stroke-width: 3px; animation: sw-tag 1.4s ease-out forwards; }
+.sw-tag.open { fill: var(--open); }
+.sw-tag.close { fill: var(--closed); }
+@keyframes sw-tag { 0% { opacity: 0; transform: translateY(4px); } 15% { opacity: 1; transform: none; } 75% { opacity: 1; } 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .sw-pulse, .sw-tag, .goose-arc.cmd-open, .goose-arc.cmd-close { animation: none; } }

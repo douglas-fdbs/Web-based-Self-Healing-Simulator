@@ -385,56 +385,100 @@
       }
     }
 
-    function flash(swId) {
+    // Mudança de estado de um disjuntor: pisca e emite um pulso na cor do novo estado
+    // (verde ao abrir, vermelho ao fechar), com um rótulo curto, em todos os desenhos dele.
+    function flash(swId, state) {
       (swEls[swId] || []).forEach((gg) => {
         gg.g.classList.remove('flash');
         // reinicia a animação
         void gg.g.getBBox();
         gg.g.classList.add('flash');
         setTimeout(() => gg.g.classList.remove('flash'), 1100);
+        if (!state) return;
+        const ring = svg('circle', { class: `sw-pulse ${state}`, cx: gg.x, cy: gg.y, r: 12 });
+        const tag = svg('text', { class: `sw-tag ${state}`, x: gg.x, y: gg.y + 30, 'text-anchor': 'middle', text: state === 'open' ? 'abriu' : 'fechou' });
+        const g = svg('g', { class: 'sw-fx' }, ring, tag);
+        gGoose.append(g);
+        setTimeout(() => g.remove(), 1500);
       });
     }
 
-    let arcSeq = 0;
-    function goose(msg, realDur = 900) {
-      const A = swEls[msg.from] && swEls[msg.from][0];
-      const B = swEls[msg.to] && swEls[msg.to][0];
-      if (!A || !B) return;
-      const kind = msg.lost ? 'lost' : (msg.kind === 'SL' ? 'sl' : 'bf');
-      const mx = (A.x + B.x) / 2;
+    // Arco entre dois desenhos (de A até B), com o ponto de controle e a direção de chegada
+    function arcGeom(A, B, k) {
       const sameRow = Math.abs(A.y - B.y) < 2;
-      const cy = sameRow ? Math.min(A.y, B.y) - 62 : (A.y + B.y) / 2;
-      const cx = sameRow ? mx : Math.max(A.x, B.x) + 70;
-      const id = `garc${arcSeq++}`;
-      const d = `M${A.x},${A.y - 12} Q${cx},${cy} ${B.x},${B.y - 12}`;
-      const arc = svg('path', { id, class: `goose-arc ${kind}`, d });
-      const dot = svg('circle', { class: `goose-dot ${kind}`, r: 5 });
-      const motion = svg('animateMotion', { dur: `${realDur / 1000}s`, fill: 'freeze', keyPoints: msg.lost ? '0;0.55' : '0;1', keyTimes: '0;1', calcMode: 'linear' });
-      motion.append(svg('mpath', { href: `#${id}` }));
-      dot.append(motion);
+      const mx = (A.x + B.x) / 2;
+      const cy = sameRow ? Math.min(A.y, B.y) - 62 - k * 10 : (A.y + B.y) / 2;
+      const cx = sameRow ? mx : Math.max(A.x, B.x) + 70 + k * 14;
+      const ax = A.x; const ay = A.y - 12;
+      const bx = B.x; const by = B.y - 12;
+      const tx = bx - cx; const ty = by - cy;
+      const L = Math.hypot(tx, ty) || 1;
+      const ux = tx / L; const uy = ty / L;
+      // seta: ponta encostada no desenho de destino
+      const px = bx - ux * 3; const py = by - uy * 3;
+      const arrow = `${px},${py} ${px - ux * 13 - uy * 6.5},${py - uy * 13 + ux * 6.5} ${px - ux * 13 + uy * 6.5},${py - uy * 13 - ux * 6.5}`;
+      return { d: `M${ax},${ay} Q${cx},${cy} ${bx},${by}`, sameRow, mx, cx, cy, arrow };
+    }
+
+    let arcSeq = 0;
+    // Uma mensagem (GOOSE ou comando do SRA) do desenho A para todos os desenhos do destino:
+    // arco tracejado, pacote que percorre o arco, seta, rótulo e anel no destino.
+    function message(from, to, kind, label, realDur, lost) {
+      const A = swEls[from] && swEls[from][0];
+      const Bs = swEls[to] || [];
+      if (!Bs.length) return;
+      Bs.forEach((B, k) => {
+        if (!A || (A === B)) {
+          const ring = svg('circle', { class: `goose-ring ${kind}`, cx: B.x, cy: B.y, r: 10 });
+          const g0 = svg('g', {}, ring);
+          gGoose.append(g0);
+          setTimeout(() => g0.remove(), realDur + 1400);
+          return;
+        }
+        const G = arcGeom(A, B, k);
+        const id = `garc${arcSeq++}`;
+        const arc = svg('path', { id, class: `goose-arc ${kind}`, d: G.d });
+        const arrow = lost ? null : svg('polygon', { class: `goose-arrow ${kind}`, points: G.arrow });
+        const dot = svg('circle', { class: `goose-dot ${kind}`, r: 5 });
+        const motion = svg('animateMotion', { dur: `${realDur / 1000}s`, fill: 'freeze', keyPoints: lost ? '0;0.55' : '0;1', keyTimes: '0;1', calcMode: 'linear' });
+        motion.append(svg('mpath', { href: `#${id}` }));
+        dot.append(motion);
+        let chipG = null;
+        if (k === 0) {
+          const lx = G.sameRow ? G.mx : G.cx + 6;
+          const ly = G.sameRow ? G.cy + 24 : G.cy;
+          const lw = label.length * 6.1 + 12;
+          const lx0 = G.sameRow ? lx - lw / 2 : lx;
+          chipG = svg('g', { class: `goose-chip ${kind}` },
+            svg('rect', { x: lx0, y: ly - 10, width: lw, height: 15, rx: 7.5 }),
+            svg('text', { class: `goose-lab ${kind}`, x: lx0 + lw / 2, y: ly + 1, 'text-anchor': 'middle', text: label }));
+        }
+        // anel no desenho que recebe a mensagem, quando o pacote chega
+        const ring = lost ? null : svg('circle', { class: `goose-ring ${kind}`, cx: B.x, cy: B.y, r: 10, style: `animation-delay:${realDur / 1000}s` });
+        const g = svg('g', {}, arc, arrow, dot, chipG, ring);
+        gGoose.append(g);
+        try { motion.beginElement(); } catch (e) { /* SMIL indisponível */ }
+        setTimeout(() => { g.style.transition = 'opacity .4s'; g.style.opacity = '0'; }, realDur + 900);
+        setTimeout(() => g.remove(), realDur + 1400);
+      });
+    }
+
+    function goose(msg, realDur = 900) {
+      const kind = msg.lost ? 'lost' : (msg.kind === 'SL' ? 'sl' : 'bf');
       const lat = !msg.lost && msg.tRecv != null ? ` · ${Math.round((msg.tRecv - msg.tSend) * 1000)} ms` : '';
       const txt = msg.kind === 'SL' ? (msg.value ? `SL = 1 (bloqueio)${lat}` : `SL = 0${lat}`) : `50BF: trip remoto${lat}`;
-      const label = msg.lost ? `${txt} · perdida` : txt;
-      const lx = sameRow ? mx : cx + 6;
-      const ly = sameRow ? cy + 24 : cy;
-      const lw = label.length * 6.1 + 12;
-      const lx0 = sameRow ? lx - lw / 2 : lx;
-      const chipG = svg('g', { class: `goose-chip ${kind}` },
-        svg('rect', { x: lx0, y: ly - 10, width: lw, height: 15, rx: 7.5 }),
-        svg('text', { class: `goose-lab ${kind}`, x: lx0 + lw / 2, y: ly + 1, 'text-anchor': 'middle', text: label }));
-      // anel no relé que recebe a mensagem
-      const ring = msg.lost ? null : svg('circle', { class: `goose-ring ${kind}`, cx: B.x, cy: B.y, r: 10, style: `animation-delay:${realDur / 1000}s` });
-      const g = svg('g', {}, arc, dot, chipG, ring);
-      gGoose.append(g);
-      try { motion.beginElement(); } catch (e) { /* SMIL indisponível */ }
-      setTimeout(() => { g.style.transition = 'opacity .4s'; g.style.opacity = '0'; }, realDur + 900);
-      setTimeout(() => g.remove(), realDur + 1400);
+      message(msg.from, msg.to, kind, msg.lost ? `${txt} · perdida` : txt, realDur, !!msg.lost);
+    }
+
+    // Comando do SRA para abrir ou fechar uma chave, a partir do relé que detectou a falta
+    function command(to, action, from, realDur = 900) {
+      message(from, to, action === 'open' ? 'cmd-open' : 'cmd-close', action === 'open' ? 'SRA: abrir' : 'SRA: fechar', realDur, false);
     }
 
     function clearGoose() { while (gGoose.firstChild) gGoose.removeChild(gGoose.firstChild); }
     function setShowCurrents(v) { showCurrents = v; svgEl.classList.toggle('flow-on', !!v); if (lastSnap) render(lastSnap); }
 
-    return { render, updateCountdowns, setSelection, flash, goose, clearGoose, setShowCurrents, pointAt };
+    return { render, updateCountdowns, setSelection, flash, goose, command, clearGoose, setShowCurrents, pointAt };
   }
 
   SH.ui.createDiagram = createDiagram;

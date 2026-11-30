@@ -19,6 +19,17 @@ const EXTRA = [
   'desligado', 'Tipo de falta', 'Regime', 'temporária', 'permanente', 'Local', 'Alimentador', 'Resistência de falta (Ω)', 'Corrente de fase (A)', 'Corrente residual 3I0 (A)', 'Alimentada por',
   'Primeiro trip', 'Tempo do primeiro trip (s)', 'Carga sem suprimento ao final (A)', 'Carga suprida ao final (A)', 'sim', 'não', 'perdida', 'entregue', 'sem tensão', 'sem falta',
   'Tema escuro (clique para o claro)', 'ensaio: {0}', 'fechado', 'aberto', 'corrente de falta', 'operação normal', 'esquema {0}', 'Aquiraz Self-Healing · t = {0} s · {1}', 'Ajustes do estudo (base)', 'Aquiraz Self-Healing',
+  // coordenograma do alimentador: variantes que só aparecem no modo neutro ou em faltas fase-terra
+  'Ref. FT', 't (Ref. FT)', 'Referência plotada: Ref. FT = {0} A.', 'Ref. {0}', 't (Ref. {0})', 'Referência plotada: Ref. {0} = {1} A.',
+  'Em Ref. FT = {0} A: retaguarda {1} apresenta Δt = {2} ms pelas curvas.', 'Em Ref. FT = {0} A: retaguarda {1} apresenta Δt = {2} ms (margem estreita sem GOOSE SL).',
+  'Em Ref. {0} = {1} A: retaguarda {2} apresenta Δt = {3} ms pelas curvas.', 'Em Ref. {0} = {1} A: retaguarda {2} apresenta Δt = {3} ms (margem estreita sem GOOSE SL).',
+  'Em Icc (FT) = {0} A: retaguarda {1} apresenta Δt = {2} ms pelas curvas.', 'Em Icc (FTm) = {0} A: retaguarda {1} apresenta Δt = {2} ms pelas curvas.',
+  'Em Icc (FTm) = {0} A: retaguarda {1} apresenta Δt = {2} ms (margem estreita sem GOOSE SL).', 'Atuação: {0} ({1} s)', '{0} (NA)', '{0} (NA), {1} (NA)',
+  // falha de disjuntor pelo menu Proteção: variantes com tempo em segundos
+  'Trip remoto por {0} (retaguarda prevista no esquema): {1} em {2} ms.', 'Trip remoto por {0} (retaguarda prevista no esquema): {1} em {2} s.',
+  'falha {0} ({1} s)',
+  // rótulos das animações do diagrama (GOOSE, comandos do SRA, mudança de estado)
+  'SL = {0} (bloqueio) · {1} ms', 'SL = {0} · {1} ms', '{0}: trip remoto · {1} ms', 'SL = {0} (bloqueio) · perdida', 'SL = {0} · perdida', '{0}: trip remoto · perdida', 'SRA: abrir', 'SRA: fechar', 'abriu', 'fechou', 'deu trip pelo {0} em {1} s, mas o disjuntor não abriu ({2} = {3}): falha de disjuntor simulada.',
 ];
 const UNIT = '(?:A|ms|s|pu|Ω|kV|MVA|km|m|mm|%|x|kA|Hz|V|°)';
 function trivial(t) {

@@ -166,57 +166,30 @@
     });
   }
 
-  // corrente de falta para o marcador do coordenograma
-  function faultMarker(app, kind) {
-    const model = app.model;
-    if (selIsLastFault(app) && app.result.faultInfo) {
-      return kind === 'phase' ? app.result.faultInfo.phase : app.result.faultInfo.residual;
-    }
-    if (app.sel && app.sel.type === 'seg') {
-      const topo = N.analyze(model, app.currentState());
-      const fr = SC.analyzeFault(model, topo, { kind: 'segment', seg: app.sel.id, x: app.faultCfg.x, type: app.faultCfg.type, rf: app.faultCfg.rf });
-      if (fr.energized) return kind === 'phase' ? fr.phase : fr.residual;
-    } else if (app.result && app.result.faultInfo) {
-      return kind === 'phase' ? app.result.faultInfo.phase : app.result.faultInfo.residual;
-    }
-    return 0;
-  }
   const coordLegend = (ls) => {
     const colors = SH.ui.charts.CURVE_COLORS;
     return el('div', { class: 'row small' }, ls.map((d, i) => el('span', { class: 'chip', style: { color: colors[i % colors.length], borderColor: colors[i % colors.length] }, text: d.label })));
   };
-  // coordenograma dos relés entre a falta (ou o elemento selecionado) e a fonte
-  function coordPath(app) {
-    const devs = pathDevices(app);
-    const kind = app.chartKind || (['FT', 'FTm'].includes(app.faultCfg.type) ? 'ground' : 'phase');
-    const faultI = faultMarker(app, kind);
-    const kindToggle = el('div', { class: 'seg-toggle', role: 'group', 'aria-label': 'Grandeza do coordenograma' },
-      el('button', { type: 'button', 'aria-pressed': kind === 'phase' ? 'true' : 'false', onclick: () => { app.chartKind = 'phase'; app.renderPanel(); } }, 'Fase'),
-      el('button', { type: 'button', 'aria-pressed': kind === 'ground' ? 'true' : 'false', onclick: () => { app.chartKind = 'ground'; app.renderPanel(); } }, 'Neutro'));
-    const chart = el('div', { class: 'chart' });
-    const box = el('div', { class: 'stack' },
-      el('div', { class: 'row' }, kindToggle,
-        el('span', { class: 'small muted', text: faultI > 0 ? `marcador: falta de ${fmt.amp(faultI)}` : 'selecione um trecho para marcar a corrente de falta' })),
-      chart, devs.length ? coordLegend(devs) : null);
-    if (devs.length) SH.ui.charts.coordinogram(chart, devs, { kind, faultI, Mmax: app.options.Mmax });
-    else chart.append(el('p', { class: 'muted small', text: 'Nenhum dispositivo de proteção energizado no caminho.' }));
-    return box;
+  function coordSegOf(app) {
+    if (app.sel && app.sel.type === 'seg') return app.sel.id;
+    if (app.coordSeg && app.model.segments[app.coordSeg]) return app.coordSeg;
+    const lf = lastFault(app);
+    return lf && lf.spec.kind === 'segment' ? lf.spec.seg : null;
   }
-
-
 
   function winCoord(app, root) {
     const model = app.model;
     const chains = model.scn.coordination || [];
     const FIGS = [
-      ['path', 'Caminho da falta (rede no instante da falta)'],
+      ['path', 'Alimentador do trecho selecionado'],
       ...(chains.length ? [['21I7', 'Alimentador 21I7 (AQ7)'], ['21I6', 'Alimentador 21I6 (AQ6)'], ['21I5', 'Alimentador 21I5 (AQ5)'], ['21I4', 'Alimentador 21I4 (AQ4)'], ['bus', 'Alimentador e proteção geral de barra (21I5 e 01Z2)']] : []),
     ];
     const fig = FIGS.some(([k]) => k === app.coordFig) ? app.coordFig : 'path';
     const figSel = el('select', { id: 'coordFig', 'aria-label': 'Coordenograma' }, FIGS.map(([k, t]) => el('option', { value: k, selected: k === fig ? true : null, text: t })));
     figSel.addEventListener('change', () => { app.coordFig = figSel.value; app.renderPanel(); });
     if (fig === 'path') {
-      root.append(el('div', { class: 'stack' }, figSel, coordPath(app)));
+      const seg = coordSegOf(app);
+      root.append(el('div', { class: 'stack' }, figSel, seg ? coordFeeder(app, seg, true) : el('p', { class: 'small muted', text: 'Selecione um trecho no diagrama ou simule uma falta.' })));
       return;
     }
     // cadeia de alcance máximo do alimentador, com o grupo de ajuste correspondente
@@ -672,7 +645,34 @@
     const blocks = log.filter((e) => e.cat === 'goose' && / bloqueia /.test(e.text));
     const alerts = log.filter((e) => e.cat === 'alerta');
     const bf = log.filter((e) => e.cat === '50bf');
-    if (first) {
+    // falha de disjuntor com 50BF: o trip não abre e a retaguarda recebe o trip remoto (como no simulador da Equipe 2)
+    const stuckFirst = first && log.some((x) => x.cat === 'alerta' && x.dev === first.dev && Math.abs(x.t - first.t) < 1e-6 && /não abriu/.test(x.text));
+    const bfOwn = first && bf.find((e) => e.dev === first.dev);
+    const remote0 = trips.find((e) => e.el === 'REMTRIP');
+    if (first && stuckFirst && bfOwn && remote0) {
+      const gBf = log.find((e) => e.cat === 'goose' && e.dev === first.dev && /50BF/.test(e.text));
+      const lockR = log.find((e) => e.cat === 'bloqueio' && e.dev === remote0.dev);
+      const bfdMs = (app.options.bfd || 0.2) * 1000;
+      const rName = devName(app, first.dev);
+      const bName = devName(app, remote0.dev);
+      steps.push({
+        title: 'Detecção e trip (50/51)', t: first.t, st: [`falha 52 (${tSince(app, first.t)})`, 'crit'],
+        body: el('div', { class: 'stack', style: { gap: '4px' } },
+          el('p', { class: 'small' }, el('b', { text: rName }), ` deu trip pelo ${EL_SHORT[first.el] || first.el} em ${tSince(app, first.t)}, mas o disjuntor não abriu (52A = 1): falha de disjuntor simulada.`),
+          blocks.length ? el('p', { class: 'small' }, el('b', { text: 'Seletividade lógica: ' }), [...new Set(blocks.map((e) => e.text.replace(/^.*: /, '').replace(' (seletividade lógica).', '')))].join('; ')) : null),
+      });
+      const nodes = [
+        { kind: 'lock', title: `Trip ${rName}`, sub: tSince(app, first.t), t: first.t },
+        { kind: 'trip', title: 'Temporiz. 50BF', sub: `BFD ${fmt.num(bfdMs, 0)} ms`, t: bfOwn.t },
+        { kind: 'trip', title: 'GOOSE BFT', sub: 'REMTRIP', t: gBf ? gBf.t : bfOwn.t },
+        { kind: 'lock', title: `Abre ${bName}`, sub: tSince(app, remote0.t), t: lockR ? lockR.t : remote0.t },
+      ];
+      steps.push({
+        title: 'Falha de disjuntor (50BF)', t: bfOwn.t, st: [`BFD ${fmt.num(bfdMs, 0)} ms`, 'crit'],
+        body: el('div', { class: 'stack', style: { gap: '6px' } }, cycleSnake(app, nodes),
+          el('p', { class: 'small', text: `Com o disjuntor de ${rName} travado (52A = 1), o 50BF espera BFD e o GOOSE BFT manda o trip remoto para ${bName}, que abre e fica bloqueado: o religamento (79) não acontece.` })),
+      });
+    } else if (first) {
       const firstWave = trips.filter((e) => e.t <= first.t + 0.4 && e.el !== 'REMTRIP');
       const remote = trips.filter((e) => e.el === 'REMTRIP');
       steps.push({
@@ -924,6 +924,138 @@
   }
 
   // ---------- Informações da falta
+  // ---------- Curva do relé e coordenograma do alimentador (como no simulador da Equipe 2)
+  const brkS = (app) => app.options.breakerTime || 0.05;
+  const IEC = ['NI', 'MI', 'VI', 'EI', 'LI'];
+  const curveShort = (s) => (!s ? '-' : IEC.includes(s.curve) ? (s.curve === 'VI' ? 'MI' : s.curve) : (PR.CURVES[s.curve] ? PR.CURVES[s.curve].name : s.curve));
+  const curveLong = (s) => (!s ? '-' : IEC.includes(s.curve) ? `IEC ${curveShort(s)}` : curveShort(s));
+  // nome como no diagrama (01Z1/01Z2 para a proteção geral de barramento)
+  function devName(app, sw) {
+    const w = app.model.switches[sw];
+    const ls = (w.draw || []).map((d) => d.label).filter(Boolean);
+    return ls.length > 1 ? ls.slice().sort().join('/') : (ls[0] || w.label || sw);
+  }
+  function mkDev(app, topo, sw) {
+    const w = app.model.switches[sw];
+    const cfg = app.model.relays[w.relay];
+    return { sw, label: devName(app, sw), cfg, group: PR.selectGroup(cfg, topo.sw[sw].up, app.siapCtx()), inst50: cfg.inst50Scheme ? app.options.busInst50 : true };
+  }
+  // relés entre a fonte e o trecho, de montante para jusante
+  function devicesToSeg(app, segId, state) {
+    const topo = N.analyze(app.model, state);
+    const info = topo.seg[segId];
+    if (!info || !info.energized) return [];
+    return N.protectiveDevicesUpstream(app.model, topo, info.up).reverse().map((sw) => mkDev(app, topo, sw));
+  }
+  function firstTrip(app) {
+    const trips = app.result.log.filter((e) => e.cat === 'trip' && e.dev);
+    return trips.find((e) => e.el !== 'REMTRIP') || trips[0] || null;
+  }
+  const tTotal = (app, d, I, kind) => {
+    const r = PR.staticTime(d.group, I, kind, { Mmax: app.options.Mmax, inst: d.inst50 });
+    return { t: r.t + brkS(app), relay: r.t, el: r.el };
+  };
+  // faixa dos eixos como no simulador da Equipe 2: tempo de 0,05 a 20 s e corrente até a década acima da referência e dos instantâneos
+  function axesFor(devs, kind, I) {
+    const ss = devs.map((d) => (kind === 'phase' ? d.group.phase : d.group.ground)).filter((x) => x && x.pickup > 0);
+    const inst = Math.max(0, ...ss.map((x) => x.inst || 0));
+    const pk = Math.min(...ss.map((x) => x.pickup));
+    const hi = Math.max(I || 0, inst, pk * 4) * 1.15;
+    return { xmin: Math.pow(10, Math.floor(Math.log10(pk * 0.6))), xmax: Math.pow(10, Math.ceil(Math.log10(hi))), ymin: 0.05, ymax: 20, dashed51: true };
+  }
+  const expandBtn = (title, onclick) => el('button', { type: 'button', class: 'btn icon tcc-expand', title, 'aria-label': title, 'aria-haspopup': 'dialog', onclick }, '⤢');
+
+  // Proteção e curva TCC: o relé que abriu primeiro, com o ponto de operação
+  function protCard(app, big) {
+    const lf = lastFault(app);
+    const fi = app.result && !app.result.idle ? app.result.faultInfo : null;
+    if (!lf || !fi) return el('p', { class: 'small muted', text: 'Simule uma falta para ver a curva do relé.' });
+    const ground = ['FT', 'FTm'].includes(lf.spec.type);
+    const kind = ground ? 'ground' : 'phase';
+    const Iflt = ground ? fi.residual : fi.phase;
+    const first = firstTrip(app);
+    if (!first || !app.model.switches[first.dev] || !app.model.switches[first.dev].relay) {
+      return icCard('Proteção e curva TCC', el('p', { class: 'small muted', text: 'Nenhum relé atuou nesta falta.' }));
+    }
+    const d = mkDev(app, N.analyze(app.model, lf.state), first.dev);
+    const s = ground ? d.group.ground : d.group.phase;
+    const tt = tTotal(app, d, Iflt, kind);
+    const brk = brkS(app) * 1000;
+    const chart = el('div', { class: 'chart' });
+    const card = icCard('Proteção e curva TCC',
+      icRows([
+        ['IED / curva', `SEL-751 (${d.label}) · ${curveLong(s)}${s ? ` (TD = ${fmt.num(s.dial, 2)})` : ''}`, 'val'],
+        s ? ['Pickup (Ip)', `${fmt.amp(s.pickup, s.pickup % 1 ? 1 : 0)} (M = ${fmt.num(Iflt / s.pickup, 2)} × Ip)`, 'val'] : null,
+        ['Ciclo (79)', `${cycleText(d.cfg, d.group)} (morto: ${deadText(d.cfg, d.group)})`, 'val'],
+      ]),
+      el('div', { class: 'row tcc-head' }, el('span', { class: 'chip prot-badge', text: ground ? 'Proteção Neutro (50N/51N)' : 'Proteção Fase (50/51)' }),
+        big ? null : expandBtn('Ampliar a curva do relé', () => app.openWin('curva'))),
+      chart,
+      icRows([[`${EL_NAME[first.el] || first.el} · Tempo total`, isFinite(tt.relay) ? `${fmt.ms(tt.t * 1000, 1)} (${fmt.ms(tt.relay * 1000, 1)} relé + ${fmt.ms(brk, 0)} disj.)` : tSince(app, first.t), 'val strong']]));
+    SH.ui.charts.coordinogram(chart, [d], Object.assign(axesFor([d], kind, Iflt), { kind, faultI: Iflt, refLabel: `Icc (${lf.spec.type})`, primary: 0, tAdd: brkS(app), Mmax: app.options.Mmax }));
+    return card;
+  }
+
+  // Coordenograma do alimentador: relés entre a fonte e o trecho, fase ou neutro,
+  // com a linha de referência (corrente da falta simulada ou Ref. 3F / Ref. FT no trecho)
+  function coordFeeder(app, segId, big) {
+    const model = app.model;
+    const colors = SH.ui.charts.CURVE_COLORS;
+    const lf = lastFault(app);
+    const fi = app.result && !app.result.idle ? app.result.faultInfo : null;
+    const isFault = !!(lf && fi && lf.spec.kind === 'segment' && lf.spec.seg === segId);
+    const fKind = lf && ['FT', 'FTm'].includes(lf.spec.type) ? 'ground' : 'phase';
+    const kind = app.coordKind || (isFault ? fKind : 'phase');
+    const state = isFault ? lf.state : app.currentState();
+    const devs = devicesToSeg(app, segId, state);
+    let ref;
+    if (isFault && kind === fKind) ref = { I: kind === 'phase' ? fi.phase : fi.residual, label: `Icc (${lf.spec.type})` };
+    else {
+      const fr = SC.analyzeFault(model, N.analyze(model, state), { kind: 'segment', seg: segId, x: isFault ? (lf.spec.x || 0) : 1, type: kind === 'phase' ? '3F' : 'FT', rf: 0 });
+      ref = { I: fr && fr.energized ? (kind === 'phase' ? fr.std.i3f : fr.std.ift) : 0, label: kind === 'phase' ? 'Ref. 3F' : 'Ref. FT' };
+    }
+    const times = devs.map((d) => (ref.I > 0 ? tTotal(app, d, ref.I, kind) : { t: Infinity }));
+    let pi = -1;
+    if (isFault && kind === fKind) { const ft = firstTrip(app); pi = ft ? devs.findIndex((d) => d.sw === ft.dev) : -1; }
+    if (pi < 0) times.forEach((x, i) => { if (isFinite(x.t) && (pi < 0 || x.t <= times[pi].t + 1e-9)) pi = i; });
+    let bi = -1;
+    for (let k = pi - 1; k >= 0; k--) if (isFinite(times[k].t)) { bi = k; break; }
+    const tog = el('div', { class: 'seg-toggle', role: 'group', 'aria-label': 'Grandeza do coordenograma' },
+      el('button', { type: 'button', 'aria-pressed': kind === 'phase' ? 'true' : 'false', onclick: () => { app.coordKind = 'phase'; app.renderPanel(); } }, 'Fase (50/51)'),
+      el('button', { type: 'button', 'aria-pressed': kind === 'ground' ? 'true' : 'false', onclick: () => { app.coordKind = 'ground'; app.renderPanel(); } }, 'Neutro (50N/51N)'));
+    const chart = el('div', { class: 'chart' });
+    const head = el('div', { class: 'row tcc-head' }, tog, big ? null : expandBtn('Ampliar o coordenograma', () => { app.coordFig = 'path'; app.coordSeg = segId; app.openWin('coord'); }));
+    if (!devs.length) {
+      chart.append(el('p', { class: 'muted small', text: 'Trecho sem tensão: nenhum relé alimenta este ponto.' }));
+      return el('div', { class: 'stack' }, head, chart);
+    }
+    SH.ui.charts.coordinogram(chart, devs, Object.assign(axesFor(devs, kind, ref.I), { kind, faultI: ref.I, refLabel: ref.label, primary: pi >= 0 ? pi : undefined, tAdd: brkS(app), callout: false, pickupLines: false, Mmax: app.options.Mmax }));
+    const legend = el('div', { class: 'coord-legend' }, devs.map((d, i) => el('span', { class: i === pi ? 'coord-chip primary' : 'coord-chip' },
+      el('span', { class: 'coord-sw', style: { borderTopColor: colors[i % colors.length] } }), el('span', { text: i === pi ? `${d.label} (Atuante)` : d.label }))));
+    const gs = (d) => (kind === 'phase' ? d.group.phase : d.group.ground);
+    const table = el('table', { class: 'ic-table coord-table' },
+      el('thead', {}, el('tr', {}, ['Dispositivo', 'Curva', 'Ip', 'TD', kind === 'phase' ? '50' : '50N', `t (${ref.label})`].map((h, i) => el('th', { class: i ? '' : 'l', text: h })))),
+      el('tbody', {}, devs.map((d, i) => {
+        const st = gs(d);
+        const x = times[i];
+        return el('tr', { class: i === pi ? 'hl' : '' },
+          el('td', { class: 'l' }, el('span', { class: 'coord-dot', style: { background: colors[i % colors.length] } }), el('span', { text: d.label })),
+          el('td', { text: curveShort(st) }),
+          el('td', { text: st ? fmt.amp(st.pickup, st.pickup % 1 ? 1 : 0) : '-' }),
+          el('td', { text: st ? fmt.num(st.dial, 2) : '-' }),
+          el('td', { text: st && st.inst > 0 && d.inst50 ? fmt.amp(st.inst, 0) : 'Bloq.' }),
+          el('td', { text: isFinite(x.t) ? fmt.ms(x.t * 1000, 0) : 'Não sensib.' }));
+      })));
+    const Itx = fmt.amp(ref.I, ref.I < 100 ? 1 : 0);
+    let noteTx = `Referência plotada: ${ref.label} = ${Itx}.`;
+    if (pi >= 0 && bi >= 0) {
+      const dt = (times[bi].t - times[pi].t) * 1000;
+      noteTx = `Em ${ref.label} = ${Itx}: retaguarda ${devs[bi].label} apresenta Δt = ${fmt.ms(dt, 0)}${dt <= brkS(app) * 1000 + 15 ? ' (margem estreita sem GOOSE SL).' : ' pelas curvas.'}`;
+    }
+    return el('div', { class: 'stack' }, head, chart, legend, table, el('p', { class: 'small coord-note', text: noteTx }));
+  }
+
+
   function feederOf(app, segId) {
     const model = app.model;
     const topoN = N.analyze(model, N.normalState(model));
@@ -946,84 +1078,28 @@
     const sp = lf.spec;
     const fr = SC.analyzeFault(model, N.analyze(model, lf.state), sp);
     const feeder = sp.kind === 'segment' ? feederOf(app, sp.seg) : null;
-    const ground = ['FT', 'FTm'].includes(sp.type);
-    const Iflt = ground ? fi.residual : fi.phase;
     // valor do TCC quando a falta fica na barra do fim do trecho (como os casos do estudo)
     const tab = model.scn.validation && model.scn.validation.tab47;
     let tccRow = null;
     if (tab && sp.kind === 'segment' && (sp.x || 0) >= 0.999) tccRow = tab.find((v) => (v.source || 'AQZ') === (fi.src || 'AQZ') && v.path[v.path.length - 1] === sp.seg);
     const fault0 = res.log.find((e) => e.cat === 'falta');
     const regime = fault0 && /temporária/.test(fault0.text) ? 'temporária' : 'permanente';
-    const where = sp.kind === 'segment' ? `Trecho ${model.segments[sp.seg].label || sp.seg} (${fmt.num((sp.x || 0) * 100, 0)}% do comprimento)` : `Barramento ${(model.nodes[sp.node] || {}).label || sp.node}`;
+    const where = sp.kind === 'segment' ? `Trecho ${model.segments[sp.seg].label || sp.seg}${(sp.x || 0) < 0.999 ? ` a ${fmt.num((sp.x || 0) * 100, 0)}% do comprimento` : ''}` : `Barramento ${(model.nodes[sp.node] || {}).label || sp.node}`;
     const types = fr && fr.energized ? [['3F', fr.std.i3f, 0], ['2F', fr.std.i2f, 1], ['FT', fr.std.ift, 2], ['FTm', fr.std.iftm, 3]] : [];
     root.append(icCard('Resumo e impedâncias de Thévenin',
       icRows([
         ['Falta / regime', `${(SC.FAULT_TYPES[sp.type] || {}).label || sp.type} · ${regime}`, 'val'],
         ['Ponto da falta', `${where}${feeder ? ` · alimentador ${feeder.label}` : ''}`, 'val'],
         sp.rf > 0 ? ['Resistência de falta', `${fmt.num(sp.rf, 0)} Ω`, 'val'] : null,
-        ['Alimentada por', fi.src && model.sources[fi.src] ? model.sources[fi.src].name : '-', 'val'],
         fr && fr.energized ? ['Thévenin Z1', `${SH.complex.fmt(fr.z1).replace(/\./g, ",")} pu`, 'val'] : null,
         fr && fr.energized ? ['Thévenin Z0', `${SH.complex.fmt(fr.z0).replace(/\./g, ",")} pu`, 'val'] : null,
       ]),
       types.length ? el('table', { class: 'ic-table' },
-        el('thead', {}, el('tr', {}, el('th', { class: 'l', text: 'Tipo' }), el('th', { text: 'Calculado' }), tccRow ? el('th', { text: 'TCC' }) : null)),
+        el('thead', {}, el('tr', {}, el('th', { class: 'l', text: 'Tipo' }), el('th', { text: 'Calculado' }), el('th', { text: 'TCC Tab. 4.7' }))),
         el('tbody', {}, types.map(([k, v, i]) => el('tr', { class: k === sp.type ? 'hl' : '' }, el('td', { class: 'l', text: k }), el('td', { text: fmt.amp(v, 1) }),
-          tccRow ? el('td', { text: fmt.amp(tccRow.tcc[4 + i], 1) }) : null)))) : null,
-      tccRow ? null : el('p', { class: 'small muted', text: 'A coluna do TCC aparece quando a falta está na barra do fim do trecho, como nas faltas base.' })));
-    // relé que atuou primeiro: ajustes e ponto de operação
-    const trips = res.log.filter((e) => e.cat === 'trip');
-    const first = trips.find((e) => e.el !== 'REMTRIP') || trips[0];
-    const devs = pathDevices(app);
-    const d = first && devs.find((x) => x.sw === first.dev);
-    let protRows = null;
-    if (first && d) {
-      const s = ground ? d.group.ground : d.group.phase;
-      const st = PR.staticTime(d.group, Iflt, ground ? 'ground' : 'phase', { Mmax: app.options.Mmax, inst: d.inst50 });
-      const curve = s && PR.CURVES[s.curve] ? PR.CURVES[s.curve].name : (s && s.curve) || '-';
-      const brk = (app.options.breakerTime || 0.05) * 1000;
-      protRows = icRows([
-        ['IED / curva', `${d.label} (SEL-751) · ${curve}${s ? ` (TD = ${fmt.num(s.dial, 2)})` : ''}`, 'val'],
-        s ? ['Pickup (Ip)', `${fmt.amp(s.pickup, s.pickup % 1 ? 1 : 0)} (M = ${fmt.num(Iflt / s.pickup, 2)} × Ip)`, 'val'] : null,
-        s && s.inst > 0 ? [`Instantâneo (${ground ? '50N' : '50'})`, `${fmt.amp(s.inst, 0)} · atraso ${fmt.ms((s.instDelay || 0) * 1000, 0)}${d.inst50 ? '' : ' (bloqueado)'}`, 'val'] : null,
-        ['Ciclo (79)', `${cycleText(d.cfg, d.group)} (tempo morto ${deadText(d.cfg, d.group)})`, 'val'],
-        ['Elemento que atuou', EL_NAME[first.el] || first.el, 'val'],
-        ['Tempo total', isFinite(st.t) ? `${fmt.ms(st.t * 1000 + brk, 1)} (${fmt.ms(st.t * 1000, 1)} relé + ${fmt.ms(brk, 0)} disj.)` : tSince(app, first.t), 'val strong'],
-      ]);
-    }
-    // curva do relé atuante ou coordenograma do caminho
-    const mode = app.curveMode || 'relay';
-    const kind = app.chartKind || (ground ? 'ground' : 'phase');
-    const chart = el('div', { class: 'chart' });
-    const list = mode === 'relay' && d ? [d] : devs;
-    const box = icCard('Proteção e curva tempo × corrente', protRows,
-      el('div', { class: 'row' },
-        el('div', { class: 'seg-toggle', role: 'group', 'aria-label': 'Curvas exibidas' },
-          el('button', { type: 'button', 'aria-pressed': mode === 'relay' ? 'true' : 'false', onclick: () => { app.curveMode = 'relay'; app.renderPanel(); } }, 'Relé que atuou'),
-          el('button', { type: 'button', 'aria-pressed': mode === 'path' ? 'true' : 'false', onclick: () => { app.curveMode = 'path'; app.renderPanel(); } }, 'Caminho completo')),
-        el('div', { class: 'seg-toggle', role: 'group', 'aria-label': 'Grandeza' },
-          el('button', { type: 'button', 'aria-pressed': kind === 'phase' ? 'true' : 'false', onclick: () => { app.chartKind = 'phase'; app.renderPanel(); } }, 'Fase'),
-          el('button', { type: 'button', 'aria-pressed': kind === 'ground' ? 'true' : 'false', onclick: () => { app.chartKind = 'ground'; app.renderPanel(); } }, 'Neutro')),
-        el('button', { type: 'button', class: 'btn icon', title: 'Ampliar o coordenograma (fase e neutro)', 'aria-label': 'Ampliar o coordenograma', 'aria-haspopup': 'dialog', onclick: () => { app.coordFig = 'path'; app.openWin('coord'); } }, '⤢')),
-      chart, list.length ? coordLegend(list) : null, el('p', { class: 'small muted', text: 'Passe o mouse sobre o gráfico para ler o tempo de cada curva.' }));
-    root.append(box);
-    if (list.length) SH.ui.charts.coordinogram(chart, list, { kind, faultI: kind === 'phase' ? fi.phase : fi.residual, Mmax: app.options.Mmax });
-    else chart.append(el('p', { class: 'muted small', text: 'Nenhum relé energizado no caminho.' }));
-    // relés do caminho
-    if (devs.length) {
-      root.append(icCard('Relés entre a fonte e a falta', el('table', { class: 'ic-table' },
-        el('thead', {}, el('tr', {}, ['Relé', 'Ciclo', 'Partiu', '1º trip'].map((h, i) => el('th', { class: i ? '' : 'l', text: h })))),
-        el('tbody', {}, devs.map((x) => {
-          const pick = res.log.find((e) => e.cat === 'partida' && e.dev === x.sw);
-          const trip = res.log.find((e) => e.cat === 'trip' && e.dev === x.sw);
-          return el('tr', { class: first && x.sw === first.dev ? 'hl' : '' },
-            el('td', { class: 'l', text: x.label }), el('td', { text: cycleText(x.cfg, x.group) }),
-            el('td', { text: pick ? 'sim' : 'não' }), el('td', { text: trip ? `${tSince(app, trip.t)} (${EL_SHORT[trip.el] || trip.el})` : '-' }));
-        })))));
-    }
-    root.append(el('div', { class: 'row' },
-      el('button', { type: 'button', class: 'btn', 'aria-haspopup': 'dialog', onclick: () => app.openWin('ajustes') }, 'Tabela de ajustes ↗'),
-      el('button', { type: 'button', class: 'btn', 'aria-haspopup': 'dialog', onclick: () => { if (!app.coordFig || app.coordFig === 'path') app.coordFig = '21I7'; app.openWin('coord'); } }, 'Por alimentador ↗'),
-      model.scn.coordination && SH.coordination ? el('button', { type: 'button', class: 'btn', 'aria-haspopup': 'dialog', onclick: () => app.openWin('criterios') }, 'Critérios ↗') : null));
+          el('td', { text: tccRow ? fmt.amp(tccRow.tcc[4 + i], 1) : 'n/d' }))))) : null,
+      tccRow ? null : el('p', { class: 'small muted', text: 'A Tab. 4.7 do TCC traz as correntes nas barras do fim dos trechos alimentados pela SE Aquiraz; para outros pontos a coluna fica sem valor.' })));
+    root.append(protCard(app, false));
   }
 
   // ---------- Trecho da rede
@@ -1252,15 +1328,10 @@
     root.append(icCard('Dados elétricos e topologia', icRows([
       ['Trecho / alimentador', `${s.label || s.id} · ${feeder ? feeder.label : '-'}`, 'val'],
       ['Suprimento', `${infoN.energized ? model.sources[infoN.src].name : '-'}${ties.length ? ` · socorro: ${ties.map((t) => t.split(' → ')[1]).join(', ')}` : ''}`, 'val'],
-      ['Suprimento agora', st ? model.sources[st.src].name : 'sem tensão', st ? 'val' : 'val bad'],
       ['Extensão / cabo', `${len ? `${fmt.num(len, 0)} m` : '-'} · ${cableTxt}`, 'val'],
       ['Carregamento', st ? `${fmt.amp(I)} / ${fmt.amp(s.amp)} (${fmt.num(occ, 1)}% · ${fmt.amp(s.amp - I)} livres)` : `0 A / ${fmt.amp(s.amp)}`, st ? (occ > 100 ? 'val bad' : occ > 80 ? 'val warnv' : 'val okv') : 'val'],
-      ['Carga pesada', fmt.amp(s.load, s.load % 1 ? 1 : 0), 'val'],
-      ['Impedância Z1', `${SH.complex.fmt(s.z1).replace(/\./g, ",")} pu`, 'val'],
-      ['Impedância Z0', `${SH.complex.fmt(s.z0).replace(/\./g, ",")} pu`, 'val'],
-      ['Chaves que isolam', bounding.join(', ') || '-', 'val'],
-      ['Chave de socorro', ties.map((t) => t.split(' → ')[0]).join(', ') || '-', 'val'],
-      sraDone.length ? ['Manobras nesta simulação', sraDone.map((e) => `${/^Abrir/.test(e.text) ? 'abre' : 'fecha'} ${app.swLabel(e.dev)}`).join(', '), 'val'] : null,
+      ['Impedância z1', `${SH.complex.fmt(s.z1).replace(/\./g, ",")} pu`, 'val'],
+      ['Impedância z0', `${SH.complex.fmt(s.z0).replace(/\./g, ",")} pu`, 'val'],
     ])));
     // estruturas dos cabos do trecho
     const kinds = [...new Set((s.cable || []).map(([c]) => structOfCable(c)))];
@@ -1276,7 +1347,17 @@
         el('details', { class: 'struct-orig' }, el('summary', { class: 'small', text: 'Figura original do TCC' }), structureFig(k)),
         el('p', { class: 'small muted', text: k === 'n1' ? 'O TCC adotou a cruzeta N1 para calcular as impedâncias de todos os cabos nus, por ser a estrutura predominante nessa rede rural. Os isoladores ficam a 900 mm à esquerda do poste e a 300 mm e 900 mm à direita.' : 'Fases nos berços laterais e no inferior; o gancho de cima prende o mensageiro. Dbc igual a Dac pela simetria do espaçador.' })));
     });
-    root.append(el('button', { type: 'button', class: 'btn', style: { alignSelf: 'flex-start' }, 'aria-haspopup': 'dialog', onclick: () => app.openWin('carga') }, 'Carregamento de todos os trechos ↗'));
+    root.append(icCard('Coordenograma do alimentador', coordFeeder(app, s.id, false)));
+    root.append(icCard('Automação (SRA)', icRows([
+      ['Religador SE', feeder ? `${feeder.label} (${feeder.src.id})` : '-', 'val'],
+      ['Isolamento', bounding.join(', ') || '-', 'val'],
+      ['Interligação (NA)', ties.length ? ties.map((t) => `${t.split(' → ')[0]} (NA)`).join(', ') : '-', 'val'],
+      sraDone.length ? ['Manobras nesta simulação', sraDone.map((e) => `${/^Abrir/.test(e.text) ? 'abre' : 'fecha'} ${app.swLabel(e.dev)}`).join(', '), 'val'] : null,
+    ])));
+    root.append(el('div', { class: 'row' },
+      el('button', { type: 'button', class: 'btn', 'aria-haspopup': 'dialog', onclick: () => app.openWin('carga') }, 'Carregamento de todos os trechos ↗'),
+      el('button', { type: 'button', class: 'btn', 'aria-haspopup': 'dialog', onclick: () => { if (!app.coordFig || app.coordFig === 'path') app.coordFig = '21I7'; app.openWin('coord'); } }, 'Coordenogramas do TCC ↗'),
+      model.scn.coordination && SH.coordination ? el('button', { type: 'button', class: 'btn', 'aria-haspopup': 'dialog', onclick: () => app.openWin('criterios') }, 'Critérios ↗') : null));
   }
 
   function trechoSw(app, root, w) {
@@ -1511,6 +1592,7 @@
     tab47: { title: 'Curtos-circuitos nas barras', sub: 'Simulador comparado com o TCC', render: winTab47, width: 800 },
     tab48: { title: 'TCs: curto e carga máximos por relé', sub: 'Simulador comparado com o TCC', render: winTab48, width: 560 },
     coord: { title: 'Coordenogramas', sub: 'Fase e neutro', render: winCoord, width: 820 },
+    curva: { title: 'Proteção e curva TCC', sub: 'Curva tempo × corrente', render: (app, root) => root.append(protCard(app, true)), width: 640 },
     ajustes: { title: 'Tabela de ajustes dos relés', sub: 'Conjunto ativo', render: winAjustes, live: true, width: 760 },
     criterios: { title: 'Critérios de coordenação e sensibilidade', render: winCriterios, width: 680 },
     curvas: { title: 'Famílias de curvas de tempo inverso', sub: 'IEC e IEEE', render: winCurvas, width: 540 },

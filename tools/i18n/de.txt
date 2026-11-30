@@ -34,461 +34,427 @@
 41	Offen
 42	Warnung
 43	OK
-44	Zustand
-45	Ereignis
-46	Phase A
-47	Phase B
-48	Phase C
-49	Schließen
-50	Funktion
-51	Groß
-53	Sprache
-54	liesmich
-55	ein
-56	M Phase
-57	Reserve
-58	Messgröße
-59	Gemessen
-60	Meter
-61	keiner
-62	Neutral
-63	Angeregt
-64	Fertig
-65	Art
-66	zusammenfassung
-68	Sim.
-70	Zeiten
-71	Abschnitt
-72	{0} (A)
-73	Weiter
-75	Prüfungen
-76	Schema
-77	ereignisse
-78	Ereignisse
-79	geschlossen
-80	Geschlossen
-81	Ik TCC
-82	isoliert
-84	Schaltung
-85	keine
-86	Anregung
-87	Klein
-88	verloren
-89	Wiederholen
-90	Ruhe
-91	Nicht best.
-92	Erfolg
-93	Erfolg
-94	Themen
-95	Zeitmultiplikator {0}
-96	Zurück
-97	Dateien
-98	Attribut
-99	Blockierung
-100	Blockierung
-101	Fertig
-102	Didaktisch
-103	Element
-104	zugestellt
-105	Ausführen
-106	Größe
-107	Ik (FT)
-108	Ik sim.
-111	M neutral
-112	Tabelle
-113	Schutz
-114	Anleitungen
-116	Simuliert
-117	Simuliert
-118	Reserve:
-119	Auslösung (s)
-121	Kennlinie {0}
-123	{0}. Auslösung
-124	Sammelschiene {0}
-125	Sammelschiene ESB
-126	blockiert
-127	Blockiert
-128	Last TCC
-129	Kategorie
-133	Von → nach
-134	unkoord.
-135	Beschreibung
-136	aus
-137	Zeitmult. (TD)
-138	Struktur
-139	Exportieren:
-140	Erstellt am
-141	Ik ({0})
-142	Ik (FTm)
-143	Modellierung
-144	Logischer Knoten
-145	Wiedereinschalter
-146	kein Fehler
-147	Simulator
-151	Zeit (s)
-152	Auslösung (ms)
-153	Tutorials
-154	{0} (Phase)
-155	wartet
-156	Strombelastbarkeit
-157	Automatisch
-158	CSV herunterladen
-159	Last sim.
-160	in Betrieb
-161	Einschaltung
-162	Werkzeug
-163	IEC und IEEE
-165	dauerhaft
-166	Wiedergabe
-167	wiederhergestellt
-168	Ergebnis:
-169	spannungslos
-170	Versorgung
-171	Echtzeit
-172	vorübergehend
-173	Vorübergehend
-175	Abschnitt {0}
-176	Geschwindigkeit
-177	Abzweig
-178	Kabel (Ω/km)
-179	Kriterien ↗
-180	Gerät
-181	Prüfung: {0}
-182	Betriebsmittel
-183	Schema {0}
-184	Basisfehler
-185	Grundlagen
-186	Aktive Gruppe
-187	Einzige Gruppe
-188	Paar und Fehler
-189	Kilometer
-190	Literatur
-191	Wiedergabe:
-192	Ergebnis ↗
-193	keine Auslösung
-194	keine Schaltung
-196	wirkt ebenfalls
-197	Pausenzeit
-198	Auslösung von {0}
-200	Überblick
-201	{0} (neutral)
-202	{0} Phase (A)
-203	{0} an der Sammelschiene
-204	Spitzenlast
-206	Konventionell
-207	Strom (A)
-208	Maße in mm.
-209	Fehler in {0}
-210	Basisfehler:
-211	Schließen (Esc)
-212	Auslastung (%)
-214	Ausfall UW ESB
-215	wiederherstellung
-216	Relais / Zyklus
-218	{0}. Öffnung
-219	Abzw. / Schiene
-221	ausgelöst ({0} s)
-222	Einstellungen
-223	Staffelplan
-225	Von {0} bis {1}.
-227	Fehler erloschen
-228	Phase und Neutral
-229	Fehler einfügen
-230	Latenz (ms)
-232	Schritt für Schritt
-233	Erste Auslösung
-234	Zeiten in ms.
-235	Fehlerart
-236	Fehlerart
-237	{0} (Ziel {1})
-238	{0} A von {1} A
-239	Anregung {0} (A)
-240	Gespeist von
-241	Strombelastbarkeit (A)
-242	FLISR-Analyse
-243	Die drei Schritte
-244	ausgelöst ({0} ms)
-245	Sammelschiene {0}
-246	Einstellungen:
-247	Aktiver Satz
-248	Staffelpläne
-249	Aktueller Strom
-250	GOOSE-Datensätze
-251	endschema
-252	GOOSE-Blockierung
-253	Tragseil (M)
-254	nicht nötig
-255	Bildschirmbereiche
-256	Tour überspringen
-258	Ausgelöstes Relais
-259	Spacer {0} mm²
-260	FLISR abgeschlossen.
-261	Es hat drei Reiter.
-262	Netzabschnitt
-263	Auslösung AQZ_MT
-264	Verzögerung {0} (ms)
-265	{0} äquivalent
-267	Einstellungen anwenden
-268	Schiene {0} {1} A
-269	Offene Schalter:
-270	Strom: {0} A
-271	Ströme in A.
-272	kurzschluesse am fehlerort
-273	Angezeigte Kennlinien
-274	Abschaltung (ms)
-275	Betriebsmittel {0}
-276	Fehler Schiene AQZ
-277	Manuelle Eingabe
-278	Schalter betätigen
-279	GOOSE-Nachrichten
-280	GOOSE-Nachrichten
-281	Vielfaches (Phase)
-282	Normalbetrieb
-283	Phasenanregung
-284	Anregung Phase (A)
-285	Fehlerübersicht
-286	nur Auslösung durch {0}
-287	Zeit Phase (ms)
-288	Pausenzeit (s)
-289	Geführte Tour
-290	{0} geöffnet (FLISR).
-291	{0}. Wiedereinschaltung
-292	Öffnungen von {0}
-293	Gesamter Pfad
-294	Reserveschalter
-295	Zyklus (z. B. {0})
-296	Abschnitt anklicken
-297	Blankes Kupfer {0} mm²
-298	So liest man den Zyklus
-299	Einstellungen bearbeiten ↗
-300	Min. Erdschluss in {0}
-301	Ik {0} an der Schiene
-302	Manuelle Eingabe:
-303	Anregungen ausblenden
-304	Schritt {0} von {1}
-305	Nächstes Thema →
-306	relais im pfad
-307	nur Blockierung (SL)
-308	Aktuelle Versorgung
-309	abschnitte am ende
-310	Versorgte Abschnitte
-311	Letzte Simulation
-312	{0} geöffnet (Auslösung).
-313	Reserve-{0}
-314	{0} geschlossen (FLISR).
-315	{0} ms ({1} Res.)
-316	← Vorheriges Thema
-317	Kabelisolierung
-318	Fehlerstrom
-319	Leistungsschalter geschlossen
-320	Grenzbeispiel
-321	Tour schließen
-322	IEC Langzeitinvers
-323	IEC Stark invers
-324	Imperial (ft, mi)
-325	Unverzögert ({0})
-326	Neutralanregung
-327	Anregung neutral (A)
-328	Nach Abzweig ↗
-329	Bereich einklappen
-330	stellt {0} A wieder her
-331	Ergebnisse (.zip)
-332	Animationstempo
-333	Zeit neutral (ms)
-334	Auslösung ohne Öffnung
-335	{0} (vor {1})
-336	AQZ_MT (Blockiert)
-337	Verzögerung von {0} (ms)
-338	Gesamter Zyklus (s)
-339	staffelplan phase
-340	Normaler Querträger {0}
-341	FLISR-Entscheidung (s)
-342	zeitdiagramm
-343	Zeitdiagramm
-344	Originaldokument
-345	Auslösendes Element
-346	zugestellt in {0} ms
-347	Strukturen und Kabel
-348	Schalterversagen
-349	Schrift der Oberfläche
-350	Quellen und Annahmen
-351	Sprache und Darstellung
-352	IEEE Stark invers
-353	Nachrichtenverlust
-354	Mindestspannung (pu)
-355	alle Nachrichten
-356	Auslösung → Wiedereinschaltung
-357	Zurück zum Schema
-358	{0} → Eusébio (ESB)
-359	{0} blockiert AQZ_MT
-360	öffnet {0}, schließt {1}
-361	AQZ_MT geöffnet (FLISR).
-362	Schiene {0}, FT {1} A
-363	ACSR {0} AWG (Poppy)
-364	So liest man das Schema
-365	Einstellsatz
-366	Elemente {0} und {1}
-367	Schutzkonzept
-368	Endzustand von {0}
-369	Simulation starten
-370	GOOSE-Latenz (ms)
-371	Relais und ferne Schiene
-372	Logische Selektivität
-373	t seit Fehler (s)
-374	Einstelltabelle ↗
-375	eigene IED-Auslösung
-377	AQZ_MT geöffnet (Auslösung).
-378	staffelplan neutral
-379	Phasenstrom (A)
-381	Fehlerklärung¹
-382	RAUTEN-ABSTANDHALTER
-383	Polymer-Abstandhalter
-384	Fehlerinformationen
-385	Technische Informationen
-386	Der Simulator verwendet {0}.
-387	etwas über {0} ms
-388	KOMPAKTLEITUNG {0} kV
-389	Abzweigabgang
-390	Logische Selektivität:
-391	{0} (Fehler von {1} s)
-392	{0} → Água Fria (AGF)
-393	{0} A · Verzögerung {1} ms
-394	{0}. Öffnung · Pause
-395	Relaiseinstellungen ({0})
-396	Abzweig {0} ({1})
-397	Einschaltbefehl
-398	Staffelplan Phase
-399	Strom / Belastbarkeit
-400	Abschnittsströme
-401	Zustand der Wiedereinschaltung
-402	geschlossen, versorgt {0}
-403	Staffelpläne schließen
-404	GOOSE-Datensätze schließen
-405	Technische Informationen:
-406	Oder einen Teil wählen:
-407	knapp unter {0} ms
-408	Nachrichtenqualität
-409	Blitz: Fehlerort.
-410	Öffnungen von {0} ({1})
-411	{0} öffnen (Freischaltung)
-412	Blankes Kupfer {0} mm² ({1})
-413	So liest man die Ergebnisse
-414	Berechneter Strom (A)
-415	Element, das {0} öffnete
-416	Laborprüfungen
-417	Ergebnisse exportieren
-418	GOOSE-Nachrichten schließen
-419	Originalabbildung der Arbeit
-420	Verwendete GOOSE-Nachrichten
-421	Alle Paare zeigen
-422	Annahmen des Simulators
-423	Automatische Wiedereinschaltung
-424	{0} · Pausenzeit {1} s
-425	{0} (Phase, unverzögert)
-426	{0} (Phase, verzögert)
-427	{0} (drei Wiedereinschaltungen)
-428	{0} und {1} öffnen gemeinsam.
-429	{0}. Quellen und Annahmen
-430	Staffelplan vergrößern
-431	ACSR {0} MCM (Partridge)
-432	Staffelplan neutral
-433	Didaktisch oder Echtzeit.
-434	Phasenabstand
-435	IEC {0} Funktionen (GOOSE)
-436	IEC Normal invers
-437	Stützisolator {0} kV
-438	Simulationsparameter
-439	Leitungs-Wiedereinschalter (NC)
-440	Zeiten und Reserven in ms.
-441	Längeneinheiten
-442	Simulationsgeschwindigkeit
-443	{0} ({1}. und {2}. Fehler)
-444	{0}. Fehlerfreischaltung
-445	{0}. Umspannwerksausfall
-446	Der Pfeil klappt den Bereich ein.
-447	Feldeinstellungen (extra)
-448	Studieneinstellungen (Basis)
-449	Sammelschiene UW AQZ {0} kV
-450	Abschnittsbelastung
-451	{0} bearbeiten · Einzige Gruppe
-452	Überstromprüfungen
-453	Schalterversagen ({0})
-454	Werkzeuge der Kopfzeile
-455	Originalabbildungen der Arbeit
-456	Ende der Zone von {0} {1} A
-457	IEC Extrem invers
-458	Schaltungen in dieser Simulation
-459	Markierung: Fehler {0} A
-460	Maximales Vielfaches der Kennlinie
-461	Fehlerwiderstand (Ω)
-462	Wiedereinschaltfolge
-463	Auslösung von {0} nach dem Fehler
-464	Geschwindigkeit von {0} bis {1}.
-465	Zurück zum Normalbetrieb
-466	{0} (Phase, invers)
-467	{0} (neutral, verzögert)
-468	{0}. Wiederherstellung (FLISR)
-469	{0}. Self-healing (FLISR)
-470	AQZ_MT öffnen (Freischaltung)
-471	Gemeinsam geöffnet: {0} ({1}).
-472	Blockierung empfangen (GOOSE)
-473	Einstellungen und Tutorials
-474	Reststrom {0} (A)
-475	Element jeder Öffnung
-476	Ersatzschaltung des Umspannwerks
-477	STRUKTUR {0} · BLANKE LEITER
-478	Vollständige Tour
-479	Zeitdiagramm schließen
-480	Quellen und Annahmen schließen
-481	Größe des Staffelplans
-482	IEEE Extrem invers
-483	Transformatoren UW AQZ
-484	Auslösung {0} → Auslösung {1}
-485	· Freileitung mit blanken Leitern
-486	{0} (nur beim ersten Fehler)
-487	{0}. Bedienung des Simulators
-488	Ausschaltzeit des Schalters (ms)
-489	Am Ende versorgte Last (A)
-490	Wiedereinschaltzyklus ({0})
-491	Simulationseinstellungen
-492	Mittlerer geometrischer Abstand
-493	DMG = ∛(Dab·Dbc·Dac) = {0}
-494	Abstandhalter der Kompaktleitung
-495	Leistungsfaktor der Last
-496	IEEE Mäßig invers
-497	Zum Ende der Simulation
-498	Anzahl der Öffnungen von {0}
-499	Anzahl der Öffnungen von {0}
-500	Reserve-Zusatzzeit (ms)
-501	Zeit der ersten Auslösung (s)
-502	{0}. Konventionell x IEC {1}
-503	{0}. Laborprüfungen
-504	Ebenen des Schemas
-505	gesamter Zyklus bis zur Sperre
-506	Satz: Feldeinstellungen.
-507	Staffelung und Empfindlichkeit
-508	Reststrom ({0}) (A)
-509	Sammelschienenkurzschlüsse
-510	Schalter bleibt offen.
-511	AQZ_MT bearbeiten · Einzige Gruppe
-512	Einstelltabelle der Relais
-513	Auslösung AQZ_MT nach dem Fehler
-514	Auslösung durch Schalterversagen
-515	{0} unkoordinierte(s) Paar(e)
-516	{0}. Fehlererkennung ({1})
-517	offen (normal geschlossen)
-518	Grau gestrichelt: spannungslos.
-519	geschlossen (normal offen)
-520	Ende der Zone von {0}, FT {1} A
-1069	Modus
-1070	Dunkles Design
-1071	PNG exportieren
-1072	Einpoliges Schema
-1073	Simulationssteuerung
-1074	Schema als PNG herunterladen
-1075	Arbeit von Mário Sérgio öffnen (PDF)
-1076	Helles Design (klicken für dunkel)
-1079	Dunkles Design (klicken für hell)
+44	Ereignis
+45	Phase A
+46	Phase B
+47	Phase C
+48	Schließen
+49	Groß
+51	Sprache
+52	liesmich
+53	ein
+54	M Phase
+55	Reserve
+56	Messgröße
+57	Gemessen
+58	Meter
+59	keiner
+60	Neutral
+61	Angeregt
+62	Fertig
+63	Art
+64	zusammenfassung
+66	Sim.
+68	Zeiten
+69	Abschnitt
+70	{0} (A)
+71	Weiter
+73	Prüfungen
+74	Schema
+75	ereignisse
+76	Ereignisse
+77	geschlossen
+78	Geschlossen
+79	Ik TCC
+80	isoliert
+82	Schaltung
+83	keine
+84	Anregung
+85	Klein
+86	verloren
+87	Wiederholen
+88	Ruhe
+89	Nicht best.
+90	Erfolg
+91	Erfolg
+92	Themen
+93	Zeitmultiplikator {0}
+94	Zurück
+95	Dateien
+96	Attribut
+97	Blockierung
+98	Blockierung
+99	Fertig
+100	Didaktisch
+101	Element
+102	zugestellt
+103	Ausführen
+104	Ik (FT)
+105	Ik sim.
+107	M neutral
+108	Tabelle
+109	Schutz
+110	Anleitungen
+112	Simuliert
+113	Simuliert
+114	Reserve:
+115	Auslösung (s)
+117	Kennlinie {0}
+119	Sammelschiene {0}
+120	Sammelschiene ESB
+121	Blockiert
+122	Last TCC
+123	Kategorie
+127	Von → nach
+128	unkoord.
+129	Beschreibung
+130	aus
+131	Zeitmult. (TD)
+132	Struktur
+133	Exportieren:
+134	Erstellt am
+135	Ik ({0})
+136	Ik (FTm)
+137	Modellierung
+138	Logischer Knoten
+139	Wiedereinschalter
+140	kein Fehler
+141	Simulator
+145	Zeit (s)
+146	Auslösung (ms)
+147	Tutorials
+148	wartet
+149	Strombelastbarkeit
+150	Automatisch
+151	CSV herunterladen
+152	Last sim.
+153	in Betrieb
+154	Einschaltung
+155	Werkzeug
+156	IEC und IEEE
+157	dauerhaft
+158	Wiedergabe
+159	wiederhergestellt
+160	Ergebnis:
+161	spannungslos
+162	Versorgung
+163	Echtzeit
+164	vorübergehend
+166	Abschnitt {0}
+167	Geschwindigkeit
+168	Abzweig
+169	Kabel (Ω/km)
+170	Kriterien ↗
+171	Gerät
+172	Prüfung: {0}
+173	Schema {0}
+174	Basisfehler
+175	Grundlagen
+176	Einzige Gruppe
+177	Paar und Fehler
+178	Kilometer
+179	Literatur
+180	Wiedergabe:
+181	Ergebnis ↗
+182	keine Auslösung
+183	keine Schaltung
+185	wirkt ebenfalls
+186	Pausenzeit
+187	Auslösung von {0}
+189	Überblick
+190	{0} Phase (A)
+191	{0} an der Sammelschiene
+193	Konventionell
+194	Strom (A)
+195	Maße in mm.
+196	Fehler in {0}
+197	Basisfehler:
+198	Schließen (Esc)
+199	Auslastung (%)
+201	Ausfall UW ESB
+202	wiederherstellung
+203	Relais / Zyklus
+205	{0}. Öffnung
+206	Abzw. / Schiene
+208	ausgelöst ({0} s)
+209	Einstellungen
+210	Staffelplan
+212	Von {0} bis {1}.
+214	Fehler erloschen
+215	Phase und Neutral
+216	Fehler einfügen
+217	Latenz (ms)
+219	Schritt für Schritt
+220	Erste Auslösung
+221	Zeiten in ms.
+222	Fehlerart
+223	Fehlerart
+224	{0} (Ziel {1})
+225	{0} A von {1} A
+226	Anregung {0} (A)
+227	Gespeist von
+228	Strombelastbarkeit (A)
+229	FLISR-Analyse
+230	Die drei Schritte
+231	ausgelöst ({0} ms)
+232	Sammelschiene {0}
+233	Einstellungen:
+234	Aktiver Satz
+235	Staffelpläne
+236	GOOSE-Datensätze
+237	endschema
+238	GOOSE-Blockierung
+239	Tragseil (M)
+240	nicht nötig
+241	Bildschirmbereiche
+242	Tour überspringen
+244	Spacer {0} mm²
+245	FLISR abgeschlossen.
+246	Es hat drei Reiter.
+247	Netzabschnitt
+248	Auslösung AQZ_MT
+249	Verzögerung {0} (ms)
+250	{0} äquivalent
+252	Einstellungen anwenden
+253	Schiene {0} {1} A
+254	Offene Schalter:
+255	Strom: {0} A
+256	Ströme in A.
+257	kurzschluesse am fehlerort
+258	Abschaltung (ms)
+259	Betriebsmittel {0}
+260	Fehler Schiene AQZ
+261	Manuelle Eingabe
+262	Schalter betätigen
+263	GOOSE-Nachrichten
+264	GOOSE-Nachrichten
+265	Vielfaches (Phase)
+266	Normalbetrieb
+267	Phasenanregung
+268	Anregung Phase (A)
+269	Fehlerübersicht
+270	nur Auslösung durch {0}
+271	Zeit Phase (ms)
+272	Pausenzeit (s)
+273	Geführte Tour
+274	{0} geöffnet (FLISR).
+275	{0}. Wiedereinschaltung
+276	Öffnungen von {0}
+277	Zyklus (z. B. {0})
+278	Abschnitt anklicken
+279	Blankes Kupfer {0} mm²
+280	So liest man den Zyklus
+281	Min. Erdschluss in {0}
+282	Ik {0} an der Schiene
+283	Manuelle Eingabe:
+284	Anregungen ausblenden
+285	Schritt {0} von {1}
+286	Nächstes Thema →
+287	relais im pfad
+288	nur Blockierung (SL)
+289	abschnitte am ende
+290	Versorgte Abschnitte
+291	Letzte Simulation
+292	{0} geöffnet (Auslösung).
+293	Reserve-{0}
+294	{0} geschlossen (FLISR).
+295	{0} ms ({1} Res.)
+296	← Vorheriges Thema
+297	Kabelisolierung
+298	Fehlerstrom
+299	Leistungsschalter geschlossen
+300	Grenzbeispiel
+301	Tour schließen
+302	IEC Langzeitinvers
+303	IEC Stark invers
+304	Imperial (ft, mi)
+305	Neutralanregung
+306	Anregung neutral (A)
+307	Bereich einklappen
+308	stellt {0} A wieder her
+309	Ergebnisse (.zip)
+310	Animationstempo
+311	Zeit neutral (ms)
+312	Auslösung ohne Öffnung
+313	{0} (vor {1})
+314	AQZ_MT (Blockiert)
+315	Verzögerung von {0} (ms)
+316	Gesamter Zyklus (s)
+317	staffelplan phase
+318	Normaler Querträger {0}
+319	FLISR-Entscheidung (s)
+320	zeitdiagramm
+321	Zeitdiagramm
+322	Originaldokument
+323	zugestellt in {0} ms
+324	Strukturen und Kabel
+325	Schalterversagen
+326	Schrift der Oberfläche
+327	Quellen und Annahmen
+328	Sprache und Darstellung
+329	IEEE Stark invers
+330	Nachrichtenverlust
+331	Mindestspannung (pu)
+332	alle Nachrichten
+333	Auslösung → Wiedereinschaltung
+334	Zurück zum Schema
+335	{0} → Eusébio (ESB)
+336	{0} blockiert AQZ_MT
+337	öffnet {0}, schließt {1}
+338	AQZ_MT geöffnet (FLISR).
+339	Schiene {0}, FT {1} A
+340	ACSR {0} AWG (Poppy)
+341	So liest man das Schema
+342	Einstellsatz
+343	Elemente {0} und {1}
+344	Schutzkonzept
+345	Endzustand von {0}
+346	Simulation starten
+347	GOOSE-Latenz (ms)
+348	Relais und ferne Schiene
+349	Logische Selektivität
+350	t seit Fehler (s)
+351	Einstelltabelle ↗
+352	eigene IED-Auslösung
+354	AQZ_MT geöffnet (Auslösung).
+355	staffelplan neutral
+356	Phasenstrom (A)
+358	Fehlerklärung¹
+359	RAUTEN-ABSTANDHALTER
+360	Polymer-Abstandhalter
+361	Fehlerinformationen
+362	Technische Informationen
+363	Der Simulator verwendet {0}.
+364	etwas über {0} ms
+365	KOMPAKTLEITUNG {0} kV
+366	Logische Selektivität:
+367	{0} (Fehler von {1} s)
+368	{0} → Água Fria (AGF)
+369	{0}. Öffnung · Pause
+370	Abzweig {0} ({1})
+371	Einschaltbefehl
+372	Staffelplan Phase
+373	Strom / Belastbarkeit
+374	Abschnittsströme
+375	geschlossen, versorgt {0}
+376	Staffelpläne schließen
+377	GOOSE-Datensätze schließen
+378	Technische Informationen:
+379	Oder einen Teil wählen:
+380	knapp unter {0} ms
+381	Nachrichtenqualität
+382	Blitz: Fehlerort.
+383	Öffnungen von {0} ({1})
+384	{0} öffnen (Freischaltung)
+385	Blankes Kupfer {0} mm² ({1})
+386	So liest man die Ergebnisse
+387	Berechneter Strom (A)
+388	Element, das {0} öffnete
+389	Laborprüfungen
+390	Ergebnisse exportieren
+391	GOOSE-Nachrichten schließen
+392	Originalabbildung der Arbeit
+393	Verwendete GOOSE-Nachrichten
+394	Alle Paare zeigen
+395	Annahmen des Simulators
+396	Automatische Wiedereinschaltung
+397	{0} (drei Wiedereinschaltungen)
+398	{0} und {1} öffnen gemeinsam.
+399	{0}. Quellen und Annahmen
+400	Staffelplan vergrößern
+401	ACSR {0} MCM (Partridge)
+402	Staffelplan neutral
+403	Didaktisch oder Echtzeit.
+404	Phasenabstand
+405	IEC {0} Funktionen (GOOSE)
+406	IEC Normal invers
+407	Stützisolator {0} kV
+408	Simulationsparameter
+409	Leitungs-Wiedereinschalter (NC)
+410	Zeiten und Reserven in ms.
+411	Längeneinheiten
+412	Simulationsgeschwindigkeit
+413	{0} ({1}. und {2}. Fehler)
+414	{0}. Fehlerfreischaltung
+415	{0}. Umspannwerksausfall
+416	Der Pfeil klappt den Bereich ein.
+417	Feldeinstellungen (extra)
+418	Studieneinstellungen (Basis)
+419	Sammelschiene UW AQZ {0} kV
+420	Abschnittsbelastung
+421	{0} bearbeiten · Einzige Gruppe
+422	Überstromprüfungen
+423	Schalterversagen ({0})
+424	Werkzeuge der Kopfzeile
+425	Originalabbildungen der Arbeit
+426	Ende der Zone von {0} {1} A
+427	IEC Extrem invers
+428	Schaltungen in dieser Simulation
+429	Maximales Vielfaches der Kennlinie
+430	Fehlerwiderstand (Ω)
+431	Wiedereinschaltfolge
+432	Auslösung von {0} nach dem Fehler
+433	Geschwindigkeit von {0} bis {1}.
+434	Zurück zum Normalbetrieb
+435	{0} (Phase, invers)
+436	{0}. Wiederherstellung (FLISR)
+437	{0}. Self-healing (FLISR)
+438	AQZ_MT öffnen (Freischaltung)
+439	Gemeinsam geöffnet: {0} ({1}).
+440	Blockierung empfangen (GOOSE)
+441	Einstellungen und Tutorials
+442	Reststrom {0} (A)
+443	Element jeder Öffnung
+444	Ersatzschaltung des Umspannwerks
+445	STRUKTUR {0} · BLANKE LEITER
+446	Vollständige Tour
+447	Zeitdiagramm schließen
+448	Quellen und Annahmen schließen
+449	Größe des Staffelplans
+450	IEEE Extrem invers
+451	Auslösung {0} → Auslösung {1}
+452	· Freileitung mit blanken Leitern
+453	{0} (nur beim ersten Fehler)
+454	{0}. Bedienung des Simulators
+455	Ausschaltzeit des Schalters (ms)
+456	Am Ende versorgte Last (A)
+457	Simulationseinstellungen
+458	Mittlerer geometrischer Abstand
+459	DMG = ∛(Dab·Dbc·Dac) = {0}
+460	Abstandhalter der Kompaktleitung
+461	Leistungsfaktor der Last
+462	IEEE Mäßig invers
+463	Zum Ende der Simulation
+464	Anzahl der Öffnungen von {0}
+465	Anzahl der Öffnungen von {0}
+466	Reserve-Zusatzzeit (ms)
+467	Zeit der ersten Auslösung (s)
+468	{0}. Konventionell x IEC {1}
+469	{0}. Laborprüfungen
+470	Ebenen des Schemas
+471	gesamter Zyklus bis zur Sperre
+472	Satz: Feldeinstellungen.
+473	Staffelung und Empfindlichkeit
+474	Reststrom ({0}) (A)
+475	Sammelschienenkurzschlüsse
+476	Schalter bleibt offen.
+477	AQZ_MT bearbeiten · Einzige Gruppe
+478	Einstelltabelle der Relais
+479	Auslösung AQZ_MT nach dem Fehler
+480	Auslösung durch Schalterversagen
+481	{0} unkoordinierte(s) Paar(e)
+482	{0}. Fehlererkennung ({1})
+483	Grau gestrichelt: spannungslos.
+484	Ende der Zone von {0}, FT {1} A
+1009	Modus
+1010	Dunkles Design
+1011	PNG exportieren
+1012	Einpoliges Schema
+1013	Simulationssteuerung
+1014	Schema als PNG herunterladen
+1015	Arbeit von Mário Sérgio öffnen (PDF)
+1016	Helles Design (klicken für dunkel)
+1019	Dunkles Design (klicken für hell)
 E	SE Aquiraz (AQZ)	UW Aquiraz (AQZ)
 E	SE Eusébio (ESB)	UW Eusébio (ESB)
 E	SE Água Fria (AGF)	UW Água Fria (AGF)
@@ -497,69 +463,198 @@ E	Bifásica (2F)	Zweipolig (2F)
 E	Fase-terra franca (FT)	Satter Erdschluss (FT)
 E	Fase-terra mínima (FTm, Rc = 100 Ω)	Minimaler Erdschluss (FTm, Rc = 100 Ω)
 
-523	Sammelschienenschutz
-526	Reserve (normal offen)
-539	Relais zwischen Quelle und Fehler
-548	Werkzeuge der manuellen Eingabe
-549	Schrift von Schemata und Diagrammen
-550	Bereich technische Informationen
-551	Kupplungs-Wiedereinschalter (NO)
-561	Einzige Gruppe (Tabelle des Autors)
-574	Relaiskennlinien und Messpunkte
-592	Vollständiges Ereignisprotokoll ({0})
-608	Einpoliges Schema des Netzes Aquiraz
-625	Abschnittsströme und animierter Fluss
-635	Abspielen oder anhalten (Leertaste)
-648	Staffelungs- und Empfindlichkeitskriterien
-652	Leitungs-Wiedereinschalter (normal geschlossen)
-653	Ursprüngliche Einstellungen und Parameter wiederherstellen
-658	Bereich technische Informationen einklappen
-669	Fehlerpfad (Netz zum Fehlerzeitpunkt)
-677	Rauten-Abstandhalter im aktuellen Enel-Standard
-691	Kupplungs-Wiedereinschalter (normal offen)
-698	Unverzögerte Sammelschienenschutzstufe aktiv
-705	Willkommen beim Self-Healing-Simulator Aquiraz
-713	Überstromprüfungen: Kennlinien und Messpunkte ↗
-553	{0}. Wiedereinschaltzyklus ({1})
-789	Der Wert an jeder Verbindung ist die Pausenzeit vor der Wiedereinschaltung.
-554	Vergleichen Sie beide beim selben Fehler.
-611	Fehlerinformationen und Staffelplan
-710	Ein rotes Quadrat ist ein geschlossener Schalter, ein grünes ein offener.
-730	Diese Tour lässt sich jederzeit über die Schaltfläche ? erneut öffnen.
-739	Mit der Maus die Zeiten ablesen und mit ⤢ vergrößern.
-761	Die in den Bereichen gezeigten Zeiten sind immer die der Studie.
-785	Für diese Tour wurde ein dreipoliger Fehler in {0} gesetzt.
-800	Das Umspannwerk Aquiraz ({0} kV) hat vier Abzweige mit {1} Abschnitten.
-810	Er öffnet sich, wenn ein Fehler gewählt wird, und lässt sich mit dem Pfeil einklappen.
-872	Die Schaltfläche daneben springt zum Ende, der Kreispfeil kehrt zum Normalbetrieb zurück.
-879	CSV herunterladen erstellt eine Tabelle mit Übersicht, Strömen am Fehlerort und Ereignissen.
-889	Die Simulation bleibt bei t = {0} stehen, bis Sie Play drücken (oder die Leertaste).
-899	Ergebnisse (.zip) bündelt Tabellen, Staffelpläne, Zeitdiagramm und einpoliges Schema.
-913	Klicken Sie auf einen beliebigen Punkt eines Abschnitts (oder auf die Sammelschiene des UW Aquiraz), um den Fehler zu setzen.
-925	Konventionell (nur Zeitstaffelung) oder IEC {0} (logische Selektivität, {1} und unverzögerte Sammelschienenstufe über GOOSE).
-927	Ströme am Fehlerort, Einstellungen des ausgelösten Relais und die Zeit-Strom-Kennlinie mit dem Arbeitspunkt.
-941	Sprache, Längeneinheiten (metrisch oder imperial), Schriftgröße der Oberfläche und der Schemata.
-943	Die Farbe des Abschnitts zeigt das speisende Umspannwerk: blau (Aquiraz), lila (Eusébio) und orange (Água Fria).
-950	Wählen Sie dreipolig, zweipolig, Erdschluss oder minimalen Erdschluss, den Fehlerwiderstand und ob er vorübergehend ist.
-967	Hier steht die Theorie: Netz, Schutz {0}, Wiedereinschaltung, IEC {1}, Self-healing, Laborprüfungen, Daten und Quellen.
-981	Das didaktische Tempo zeigt den Schutz in Zeitlupe und beschleunigt die Pausenzeiten; in den Einstellungen gibt es auch den Echtzeitmodus.
-995	Leiter, Belastung, Reserve, Impedanzen und die Zeichnung der Struktur (Querträger {0} oder Abstandhalter der Kompaktleitung) mit den Maßen der Arbeit.
-1005	Jeder Schritt leuchtet mit der Animation auf: Fehler, Erkennung, Wiedereinschaltzyklus (als Schlange, mit Pausenzeiten), Freischaltung und Wiederherstellung.
-1006	Schema als PNG exportieren, die Arbeit von Mário Sérgio öffnen, die Sprache wechseln, helles oder dunkles Design wählen und diese Tour über ? erneut öffnen.
-1008	Manuelle Eingabe (Start) für beliebige Fehler, Basisfehler mit fertigen Fällen, Einstellungen sowie Tutorials mit der Theorie und den Daten der Studie.
-1015	Sehen Sie, wo Sie klicken, um Fehler einzufügen, Schutz und Wiedereinschaltung zu verfolgen, das konventionelle Schema mit IEC {0} zu vergleichen und die Ergebnisse zu exportieren.
-1035	Fehler einfügen, Schalter betätigen (Wiedereinschalter öffnen und schließen oder ein Umspannwerk außer Betrieb nehmen) und Schalterversagen (sperrt einen Wiedereinschalter vor dem Fehler, um {0} zu prüfen).
+487	Sammelschienenschutz
+490	Reserve (normal offen)
+509	Werkzeuge der manuellen Eingabe
+510	Schrift von Schemata und Diagrammen
+511	Bereich technische Informationen
+512	Kupplungs-Wiedereinschalter (NO)
+522	Einzige Gruppe (Tabelle des Autors)
+534	Relaiskennlinien und Messpunkte
+550	Vollständiges Ereignisprotokoll ({0})
+565	Einpoliges Schema des Netzes Aquiraz
+581	Abschnittsströme und animierter Fluss
+591	Abspielen oder anhalten (Leertaste)
+602	Staffelungs- und Empfindlichkeitskriterien
+606	Ursprüngliche Einstellungen und Parameter wiederherstellen
+611	Bereich technische Informationen einklappen
+629	Rauten-Abstandhalter im aktuellen Enel-Standard
+649	Unverzögerte Sammelschienenschutzstufe aktiv
+656	Willkommen beim Self-Healing-Simulator Aquiraz
+664	Überstromprüfungen: Kennlinien und Messpunkte ↗
+514	{0}. Wiedereinschaltzyklus ({1})
+738	Der Wert an jeder Verbindung ist die Pausenzeit vor der Wiedereinschaltung.
+515	Vergleichen Sie beide beim selben Fehler.
+661	Ein rotes Quadrat ist ein geschlossener Schalter, ein grünes ein offener.
+681	Diese Tour lässt sich jederzeit über die Schaltfläche ? erneut öffnen.
+690	Mit der Maus die Zeiten ablesen und mit ⤢ vergrößern.
+711	Die in den Bereichen gezeigten Zeiten sind immer die der Studie.
+734	Für diese Tour wurde ein dreipoliger Fehler in {0} gesetzt.
+748	Das Umspannwerk Aquiraz ({0} kV) hat vier Abzweige mit {1} Abschnitten.
+758	Er öffnet sich, wenn ein Fehler gewählt wird, und lässt sich mit dem Pfeil einklappen.
+817	Die Schaltfläche daneben springt zum Ende, der Kreispfeil kehrt zum Normalbetrieb zurück.
+824	CSV herunterladen erstellt eine Tabelle mit Übersicht, Strömen am Fehlerort und Ereignissen.
+834	Die Simulation bleibt bei t = {0} stehen, bis Sie Play drücken (oder die Leertaste).
+844	Ergebnisse (.zip) bündelt Tabellen, Staffelpläne, Zeitdiagramm und einpoliges Schema.
+856	Klicken Sie auf einen beliebigen Punkt eines Abschnitts (oder auf die Sammelschiene des UW Aquiraz), um den Fehler zu setzen.
+868	Konventionell (nur Zeitstaffelung) oder IEC {0} (logische Selektivität, {1} und unverzögerte Sammelschienenstufe über GOOSE).
+883	Sprache, Längeneinheiten (metrisch oder imperial), Schriftgröße der Oberfläche und der Schemata.
+885	Die Farbe des Abschnitts zeigt das speisende Umspannwerk: blau (Aquiraz), lila (Eusébio) und orange (Água Fria).
+892	Wählen Sie dreipolig, zweipolig, Erdschluss oder minimalen Erdschluss, den Fehlerwiderstand und ob er vorübergehend ist.
+909	Hier steht die Theorie: Netz, Schutz {0}, Wiedereinschaltung, IEC {1}, Self-healing, Laborprüfungen, Daten und Quellen.
+923	Das didaktische Tempo zeigt den Schutz in Zeitlupe und beschleunigt die Pausenzeiten; in den Einstellungen gibt es auch den Echtzeitmodus.
+946	Schema als PNG exportieren, die Arbeit von Mário Sérgio öffnen, die Sprache wechseln, helles oder dunkles Design wählen und diese Tour über ? erneut öffnen.
+948	Manuelle Eingabe (Start) für beliebige Fehler, Basisfehler mit fertigen Fällen, Einstellungen sowie Tutorials mit der Theorie und den Daten der Studie.
+955	Sehen Sie, wo Sie klicken, um Fehler einzufügen, Schutz und Wiedereinschaltung zu verfolgen, das konventionelle Schema mit IEC {0} zu vergleichen und die Ergebnisse zu exportieren.
+975	Fehler einfügen, Schalter betätigen (Wiedereinschalter öffnen und schließen oder ein Umspannwerk außer Betrieb nehmen) und Schalterversagen (sperrt einen Wiedereinschalter vor dem Fehler, um {0} zu prüfen).
 
-1101	Leitergeometrie
-1102	Elektrische Daten und Topologie
-1103	Art der Abschnittsfehler
-1105	Blockiert (Pausenzeit {0} s)
-1106	Übersicht und Thévenin-Impedanzen
-1107	Schutz und Zeit-Strom-Kennlinie
-1108	{0} A / {1} A ({2} · {3} A frei)
-1109	{0} ms ({1} ms Relais + {2} ms LS)
-1113	Abschnitt {0} ({1} der Länge) · Abzweig {2}
-1114	Mit der Maus darüberfahren, um zu sehen, was jeweils passiert.
-1119	Mit der Option Vorübergehend gelingt die erste Wiedereinschaltung.
-1122	Die Spalte der Arbeit erscheint, wenn der Fehler an der Sammelschiene am Abschnittsende liegt, wie bei den Basisfehlern.
-1125	Fehler am Ende der Abschnitte {0} und {1}, mit daneben gewählter Art und Dauer (dauerhaft oder vorübergehend), dazu minimaler Erdschluss in {2}, Ausfall des UW Eusébio und ein Sammelschienenfehler.
+1037	Leitergeometrie
+1038	Elektrische Daten und Topologie
+1039	Art der Abschnittsfehler
+1041	Übersicht und Thévenin-Impedanzen
+1042	{0} A / {1} A ({2} · {3} A frei)
+1043	{0} ms ({1} ms Relais + {2} ms LS)
+1045	Mit der Maus darüberfahren, um zu sehen, was jeweils passiert.
+1049	Mit der Option Vorübergehend gelingt die erste Wiedereinschaltung.
+1053	Fehler am Ende der Abschnitte {0} und {1}, mit daneben gewählter Art und Dauer (dauerhaft oder vorübergehend), dazu minimaler Erdschluss in {2}, Ausfall des UW Eusébio und ein Sammelschienenfehler.
+1020	Berechnet
+1021	Zyklus ({0})
+1022	IED / Kennlinie
+1023	Anregung (Ip)
+1024	Auslastung
+1025	Thévenin {0}
+1026	Fehler / Art
+1027	Impedanz {0}
+1028	Fehlerort
+1029	Länge / Leiter
+1030	{0} · dauerhaft
+1031	{0} · vorübergehend
+1032	{0} · Reserve: {1}
+1033	{0} A (M = {1} × Ip)
+1034	Typ der Basisfehler
+1035	Abschnitt / Abgang
+1036	{0} · Reserve: {1}, {2}
+1055	k. A.
+1056	Gesp.
+1057	Phase ({0})
+1058	Trennung
+1059	Keine Anregung
+1060	Neutral ({0})
+1061	UW-Wiedereinschalter
+1062	t (Ik (FT))
+1063	TCC Tab. {0}
+1064	{0} (Auslösend)
+1065	t (Ik ({0}))
+1066	t (Ik (FTm))
+1067	Automatisierung (SRA)
+1068	Ik (FT) = {0} A
+1069	Ik ({0}) = {1} A
+1070	Ik (FTm) = {0} A
+1071	Kupplung (NO)
+1072	{0} (Pause: {1} s)
+1073	Phasenschutz ({0})
+1074	Auslösung: {0} ({1} s)
+1075	Schutz und Zeit-Strom-Kennlinie
+1076	Auslösung: {0} ({1} ms)
+1077	Erdschlussschutz ({0})
+1078	Relaiskennlinie vergrößern
+1079	Staffelpläne der Arbeit ↗
+1080	Gesperrt (Pause: {0} s)
+1081	Staffelplan des Abgangs
+1082	Abschnitt {0} · Abgang {1}
+1083	Abgang des gewählten Abschnitts
+1084	{0} (Phase, unverzögert) · Gesamtzeit
+1085	{0} (Phase, verzögert) · Gesamtzeit
+1086	Eingezeichnete Referenz: Ik (FT) = {0} A.
+1087	Eingezeichnete Referenz: Ik ({0}) = {1} A.
+1088	Eingezeichnete Referenz: Ik (FTm) = {0} A.
+1089	{0} (Erde, verzögert) · Gesamtzeit
+1090	Abschnitt {0} bei {1} der Länge · Abgang {2}
+1091	Bei Ik ({0}) = {1} A: Reserve {2} hat Δt = {3} ms laut Kennlinien.
+1092	Bei Ik (FT) = {0} A: Reserve {1} hat Δt = {2} ms (knappe Reserve ohne GOOSE SL).
+1093	Bei Ik ({0}) = {1} A: Reserve {2} hat Δt = {3} ms (knappe Reserve ohne GOOSE SL).
+1094	Ströme am Fehlerort im Vergleich mit Tab. {0} der Arbeit, Relaiseinstellungen und die Zeit-Strom-Kennlinie mit dem Arbeitspunkt.
+1095	Jede Stufe leuchtet mit der Animation auf: Erkennung, Wiedereinschaltzyklus (als Schlange, mit den Pausenzeiten), Trennung und Wiederversorgung.
+1096	Tab. {0} der Arbeit enthält die Ströme an den Sammelschienen am Ende der vom UW Aquiraz gespeisten Abschnitte; für andere Punkte bleibt die Spalte leer.
+1097	Elektrische Daten, die Zeichnung der Mastkonstruktion mit den Maßen der Arbeit, der Staffelplan des Abgangs für Phase und Erde mit Referenzstrom und Reservemarge sowie die SRA-Schalter.
+1098	Bei Ik (FT) = {0} A: Reserve {1} hat Δt = {2} ms laut Kennlinien.
+1099	Bei Ik (FTm) = {0} A: Reserve {1} hat Δt = {2} ms laut Kennlinien.
+1100	Bei Ik (FTm) = {0} A: Reserve {1} hat Δt = {2} ms (knappe Reserve ohne GOOSE SL).
+1101	{0} (NO)
+1102	{0} (NO), {1} (NO)
+1133	Zustand
+1134	Funktion
+1135	blockiert
+1136	{0} (Phase)
+1137	Betriebsmittel
+1138	Aktive Gruppe
+1139	{0} (neutral)
+1140	Aktueller Strom
+1141	Einstellungen bearbeiten ↗
+1143	Abzweigabgang
+1144	Relaiseinstellungen ({0})
+1145	Zustand der Wiedereinschaltung
+1146	{0} · Blankes Kupfer {1} mm²
+1147	{0} · Pausenzeit {1} s
+1148	Transformatoren UW AQZ
+1149	Wiedereinschaltzyklus ({0})
+1150	offen (normal geschlossen)
+1151	geschlossen (normal offen)
+1156	{0} (Erde, unverzögert) · Gesamtzeit
+1158	Leitungs-Wiedereinschalter (normal geschlossen)
+1159	Kupplungs-Wiedereinschalter (normal offen)
+1160	Spannungsloser Abschnitt: kein Relais speist diesen Punkt.
+1170	Ref. FT
+1171	Ref. {0}
+1172	t (Ref. FT)
+1173	t (Ref. {0})
+1174	Eingezeichnete Referenz: Ref. FT = {0} A.
+1175	Eingezeichnete Referenz: Ref. {0} = {1} A.
+1176	Bei Ref. FT = {0} A: Reserve {1} hat Δt = {2} ms laut Kennlinien.
+1177	Bei Ref. {0} = {1} A: Reserve {2} hat Δt = {3} ms laut Kennlinien.
+1178	Bei Ref. FT = {0} A: Reserve {1} hat Δt = {2} ms (knappe Reserve ohne GOOSE SL).
+1179	Bei Ref. {0} = {1} A: Reserve {2} hat Δt = {3} ms (knappe Reserve ohne GOOSE SL).
+1103	Öffnet {0}
+1104	Auslösung {0}
+1105	Dauerhaft
+1106	{0}-Zeitglied
+1107	Fehlerart
+1108	Ausfall {0} ({1} ms)
+1142	Ausfall {0} ({1} s)
+1109	Selbstheilung (SRA)
+1110	Vorüb. ({0}. WE)
+1111	Zeit-Strom-Kennlinie
+1112	Weitere Wiedereinschaltungen
+1113	{0}. Erkennung und Auslösung ({1})
+1114	Schutz und Automatisierung (Arbeit)
+1115	Schutz und Kennlinie schließen
+1116	Logische Selektivität (GOOSE)
+1117	Erlischt in Pause {0}
+1118	Weitere Wiedereinschaltungen ({0})
+1119	Vorübergehend ({0}. Wiedereinschaltung)
+1120	Dauerhaft (bis Sperre und SRA)
+1121	Erlischt in Pause {0} ({1} s)
+1122	Simulieren Sie einen Fehler, um die Relaiskennlinie zu sehen.
+1123	Bleibt bei allen {0} Wiedereinschaltversuchen bestehen
+1124	Automatische Trennung und Wiederversorgung über die NO-Schalter
+1125	Logische Selektivität, Selbstheilung und {0} ein- und ausschalten
+1126	Dauerhafter oder vorübergehender Fehler (erlischt im Wiedereinschaltzyklus)
+1127	Vorübergehender Fehler in Pause {0} erloschen: der Abschnitt war spannungslos.
+1128	Gilt für den nächsten gesetzten Fehler; die Optionen folgen dem Zyklus des auslösenden Relais.
+1130	Sperre des unverzögerten Schutzes zwischen Relais in Reihe ({0}); aktiviert die {1} des Sammelschienenschutzes
+1131	Blockiert den Leistungsschalter des auslösenden Relais ({0} = {1}): GOOSE BFT und Fernauslösung der Reserve bei BFD = {2} ms
+1132	Mit blockiertem Schalter von {0} ({1} = {2}) wartet {3} BFD ab und GOOSE BFT sendet die Fernauslösung an {4}, der öffnet und sperrt: keine Wiedereinschaltung ({5}).
+1168	löste durch {0} in {1} s aus, aber der Schalter öffnete nicht ({2} = {3}): simulierter Schalterversager.
+1169	löste durch {0} in {1} ms aus, aber der Schalter öffnete nicht ({2} = {3}): simulierter Schalterversager.
+1180	Fernauslösung durch {0} (im Schema vorgesehene Reserve): {1} in {2} s.
+1181	Fernauslösung durch {0} (im Schema vorgesehene Reserve): {1} in {2} ms.
+1191	SL = {0} (Sperre) · {1} ms
+1189	SL = {0} · {1} ms
+1190	{0}: Fernauslösung · {1} ms
+1188	SL = {0} (Sperre) · verloren
+1186	SL = {0} · verloren
+1187	{0}: Fernauslösung · verloren
+1184	SRA: öffnen
+1185	SRA: schließen
+1182	geöffnet
+1183	geschlossen

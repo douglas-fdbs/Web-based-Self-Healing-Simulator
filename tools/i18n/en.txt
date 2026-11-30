@@ -34,996 +34,938 @@
 41	Open
 42	alert
 43	Pass
-44	State
-45	Event
-46	Phase A
-47	Phase B
-48	Phase C
-49	Close
-50	Function
-51	Large
-53	Language
-54	readme
-55	on
-56	M phase
-57	Margin
-58	Measure
-59	Measured
-60	Meters
-61	none
-62	Neutral
-63	Picked up
-64	Done
-65	Regime
-66	summary
-68	Sim.
-70	Times
-71	Section
-73	Next
-75	Tests
-76	Scheme
-77	events
-78	Events
-79	closed
-80	Closed
-81	TCC Isc
-82	isolated
-84	switching
-85	none
-86	pickup
-87	Small
-88	lost
-89	Repeat
-90	reset
-91	Fail
-92	success
-93	Success
-94	Topics
-96	Back
-97	Files
-98	Attribute
-99	block
-100	Block
-101	Finish
-102	Didactic
-103	Element
-104	delivered
-105	Run
-106	Quantity
-107	Isc (FT)
-108	Sim. Isc
-111	M neutral
-112	spreadsheet
-113	Protection
-114	Walkthroughs
-116	Simulated
-117	Simulated
-118	Backup:
-119	Trip (s)
-121	{0} curve
-123	Trip {0}
-124	bus {0}
-125	ESB bus
-126	blocked
-127	Blocked
-128	TCC load
-129	Category
-133	From → to
-134	uncoord.
-135	Description
-136	off
-138	Structure
-139	Export:
-140	Generated on
-141	Isc ({0})
-142	Isc (FTm)
-143	Modeling
-144	Logical node
-145	Recloser
-146	no fault
-147	Simulator
-151	Time (s)
-153	Tutorials
-154	{0} (phase)
-155	waiting
-156	Ampacity
-157	Automatic
-158	Download CSV
-159	Sim. load
-160	in service
-161	closing
-162	Tool
-163	IEC and IEEE
-165	permanent
-166	Playback
-167	restored
-168	Result:
-169	de-energized
-170	Supply
-171	Real time
-172	temporary
-173	Temporary
-175	Section {0}
-176	Speed
-177	Feeder
-178	Cable (Ω/km)
-179	Criteria ↗
-180	Device
-181	test: {0}
-182	Equipment
-183	{0} scheme
-184	Base faults
-185	Fundamentals
-186	Active group
-187	Single group
-188	Pair and fault
-189	Kilometers
-190	References
-191	Playback:
-192	Result ↗
-193	no operation
-194	no switching
-196	also operates
-197	Dead time
-198	{0} trip
-200	Overview
-201	{0} (neutral)
-202	{0} phase (A)
-203	{0} at the bus
-204	Peak load
-206	Conventional
-207	Current (A)
-208	Dimensions in mm.
-209	Fault in {0}
-210	Base faults:
-211	Close (Esc)
-212	Loading (%)
-214	ESB SS loss
-215	restoration
-216	Relay / cycle
-218	Opening {0}
-219	Feeder / bus
-221	operated ({0} s)
-222	Settings
-223	Coordination chart
-225	From {0} to {1}.
-227	fault cleared
-228	Phase and neutral
-229	Insert fault
-230	Latency (ms)
-232	Step by step
-233	First trip
-234	Times in ms.
-235	Fault type
-236	Fault type
-237	{0} (target {1})
-238	{0} A of {1} A
-240	Fed by
-241	Ampacity (A)
-242	FLISR analysis
-243	The three stages
-244	operated ({0} ms)
-245	Bus {0}
-246	Settings:
-247	Active set
-248	Coordination charts
-249	Present current
-251	final diagram
-252	GOOSE block
-253	Messenger (M)
-254	not needed
-255	Parts of the screen
-256	Skip tutorial
-258	Relay that operated
-260	FLISR complete.
-261	It has three tabs.
-262	Network section
-263	AQZ_MT trip
-264	{0} delay (ms)
-267	Apply settings
-268	bus {0} {1} A
-269	Open switches:
-270	Current: {0} A
-271	Currents in A.
-272	fault point currents
-273	Curves shown
-274	Clearing (ms)
-275	Equipment {0}
-276	AQZ bus fault
-277	Manual insertion
-278	Operate switches
-279	GOOSE messages
-280	GOOSE messages
-281	Multiple (phase)
-282	normal operation
-283	phase pickup
-284	Phase pickup (A)
-285	Fault summary
-286	{0} trip only
-287	Phase time (ms)
-288	Dead time (s)
-289	Guided tour
-290	{0} opened (FLISR).
-291	Reclosing {0}
-292	{0} openings
-293	Full path
-294	Tie switch
-295	Cycle (e.g. {0})
-296	Click the section
-297	Bare copper {0} mm²
-298	How to read the cycle
-299	Edit settings ↗
-300	Minimum SLG in {0}
-301	Isc {0} at the bus
-302	Manual insertion:
-303	Hide pickups
-304	Step {0} of {1}
-305	Next topic →
-306	path relays
-307	block only (SL)
-308	Present supply
-309	sections at the end
-310	Sections supplied
-311	Last simulation
-312	{0} opened (trip).
-313	backup {0}
-314	{0} closed (FLISR).
-315	{0} ms ({1} backup)
-316	← Previous topic
-317	Cable covering
-318	fault current
-319	breaker closed
-320	Limit example
-321	Close the tour
-322	IEC Long Inverse
-323	IEC Very Inverse
-324	Imperial (ft, mi)
-325	Instantaneous ({0})
-326	neutral pickup
-327	Neutral pickup (A)
-328	By feeder ↗
-329	Collapse the panel
-330	restores {0} A
-331	Results (.zip)
-332	Animation pace
-333	Neutral time (ms)
-334	Trip without opening
-335	{0} (before {1})
-336	AQZ_MT (Blocked)
-337	{0} delay (ms)
-338	Full cycle (s)
-339	phase coordination chart
-340	Normal crossarm {0}
-341	FLISR decision (s)
-342	timing diagram
-343	Timing diagram
-344	Original document
-345	Operating element
-346	delivered in {0} ms
-347	Structures and cables
-348	Breaker failure
-349	Interface font
-350	Sources and assumptions
-351	Language and appearance
-352	IEEE Very Inverse
-353	Message loss
-354	Minimum voltage (pu)
-355	all messages
-356	Trip → reclosing
-357	Back to the diagram
-358	{0} → Eusébio (ESB)
-359	{0} blocks AQZ_MT
-360	opens {0}, closes {1}
-361	AQZ_MT opened (FLISR).
-362	bus {0}, SLG {1} A
-364	How to read the diagram
-365	Settings set
-366	Elements {0} and {1}
-367	Protection scheme
-368	Final state of {0}
-369	Start the simulation
-370	GOOSE latency (ms)
-371	Relay and remote bus
-372	Logic selectivity
-373	t since the fault (s)
-374	Settings table ↗
-375	own IED trip
-377	AQZ_MT opened (trip).
-378	neutral coordination chart
-379	Phase current (A)
-381	Fault clearing¹
-382	DIAMOND SPACER
-383	Polymer spacer
-384	Fault information
-385	Technical information
-386	The simulator uses {0}.
-387	a little over {0} ms
-388	COMPACT LINE {0} kV
-389	Feeder outlet
-390	Logic selectivity:
-391	{0} (faults of {1} s)
-392	{0} → Água Fria (AGF)
-393	{0} A · delay {1} ms
-394	Opening {0} · dead time
-395	Relay settings ({0})
-396	Feeder {0} ({1})
-397	close command
-398	Phase coordination chart
-399	Current / ampacity
-400	Section currents
-401	Reclosing state
-402	closed, supplying {0}
-403	Close Coordination charts
-404	Close GOOSE datasets
-405	Technical information:
-406	Or choose a part:
-407	a little under {0} ms
-408	Message quality
-409	Lightning bolt: fault location.
-410	{0} openings ({1})
-411	Open {0} (isolation)
-412	Bare copper {0} mm² ({1})
-413	How to read the results
-414	Calculated current (A)
-415	Element that opened {0}
-416	Laboratory tests
-417	Export the results
-418	Close GOOSE messages
-419	Original figure from the thesis
-420	GOOSE messages used
-421	Show all pairs
-422	Simulator assumptions
-423	Automatic reclosing
-424	{0} · dead time {1} s
-425	{0} (phase, instantaneous)
-426	{0} (phase, time-delayed)
-427	{0} (three reclosings)
-428	{0} and {1} open together.
-429	{0}. Sources and assumptions
-430	Enlarge the coordination chart
-431	ACSR {0} MCM (Partridge)
-432	Neutral coordination chart
-433	Didactic or real time.
-434	Phase spacing
-435	IEC {0} functions (GOOSE)
-436	IEC Normally Inverse
-437	{0} kV pin insulator
-438	Simulation parameters
-439	Line recloser (NC)
-440	Times and margins in ms.
-441	Length units
-442	Simulation speed
-443	{0} (faults {1} and {2})
-444	{0}. Fault isolation
-445	{0}. Substation loss
-446	The arrow collapses the panel.
-447	Field settings (extra)
-448	Study settings (base)
-449	AQZ SS bus {0} kV
-450	Section loading
-451	Edit {0} · Single group
-452	Overcurrent tests
-453	Breaker failure ({0})
-454	Header tools
-455	Original figures from the thesis
-456	end of {0} zone {1} A
-457	IEC Extremely Inverse
-458	Switching in this simulation
-459	marker: {0} A fault
-460	Maximum curve multiple
-461	Fault resistance (Ω)
-462	Reclosing sequence
-463	{0} trip after the fault
-464	speed from {0} to {1}.
-465	Back to normal operation
-466	{0} (phase, inverse time)
-467	{0} (neutral, time-delayed)
-468	{0}. Restoration (FLISR)
-469	{0}. Self-healing (FLISR)
-470	Open AQZ_MT (isolation)
-471	Opened together: {0} ({1}).
-472	block received (GOOSE)
-473	Settings and tutorials
-474	Residual current {0} (A)
-475	Element of each opening
-476	Substation equivalent
-477	STRUCTURE {0} · BARE CONDUCTORS
-478	Take the full tour
-479	Close Timing diagram
-480	Close Sources and assumptions
-481	Chart quantity
-482	IEEE Extremely Inverse
-483	AQZ SS transformers
-484	{0} trip → {1} trip
-485	· overhead line with bare conductors
-486	{0} (first fault only)
-487	{0}. How to use the simulator
-488	Breaker opening time (ms)
-489	Load supplied at the end (A)
-490	Reclosing cycle ({0})
-491	Simulation settings
-492	Geometric mean distance
-493	GMD = ∛(Dab·Dbc·Dac) = {0}
-494	Compact line spacer
-495	Load power factor
-496	IEEE Moderately Inverse
-497	Go to the end of the simulation
-498	Number of openings of {0}
-499	Number of openings of {0}
-500	Backup adder (ms)
-501	First trip time (s)
-502	{0}. Conventional x IEC {1}
-503	{0}. Laboratory tests
-504	Diagram layers
-505	full cycle until lockout
-506	Set: Field settings.
-507	Coordination and sensitivity
-508	Residual current ({0}) (A)
-509	Bus short circuits
-510	Breaker stays open.
-511	Edit AQZ_MT · Single group
-512	Relay settings table
-513	AQZ_MT trip after the fault
-514	breaker failure trip
-515	{0} uncoordinated pair(s)
-516	{0}. Fault detection ({1})
-517	open (normally closed)
-518	Grey dashed: de-energized.
-519	closed (normally open)
-520	end of {0} zone, SLG {1} A
-521	Interval between switching operations (s)
-522	Timing diagram window
-523	Main bus protection
-524	Fault resistance in ohms
-525	SL blocking only {0} + {1}
-526	Backup (normally open)
-527	{0} trip of {1} after the fault
-528	{0} trip → AQZ_MT trip
-529	backup {0} (+ adder)
-530	backup {0} (Phase TOC)
-531	{0} closed (reclosing {1}).
-532	{0}. Breaker failure ({1})
-533	opens {0}, opens {1}, closes {2}
-534	Open {0} to split the island
-535	Blocked · dead time {0} s
-536	ACSR {0} MCM (Partridge) ({1})
-537	closed (normally closed)
-538	Close Laboratory tests
-539	Relays between the source and the fault
-540	Simulator compared with the thesis
-541	{0} trip of {1} → {2} trip
-542	{0} trip → {1} trip of {2}
-543	{0}. Network data and validation
-544	Opened together: {0} ({1} backup).
-545	CONCRETE CROSSARM · TANGENT
-546	Data, modeling and references
-547	Close Simulation parameters
-548	Manual insertion tools
-549	Diagram and chart font
-550	Technical information panel
-551	Tie recloser (NO)
-552	{0} (GOOSE {1} ms before {2})
-553	{0}. Reclosing cycle ({1})
-554	Compare both on the same fault.
-555	Settings: IEC {0} scheme.
-556	Short-circuit currents at the point (A)
-557	Simulation timing diagram
-558	Permanent fault just after {0}.
-559	Close Section loading
-560	Close Overcurrent tests
-561	Single group (author's spreadsheet)
-562	Click for substation options
-563	Same scheme without the {0} trip
-564	There are four openings: {0} and {1}.
-565	BLQ badge: reclosing locked out.
-566	FLISR: no switching needed.
-567	{0} trip → {1} trip of AQZ_MT
-568	{0} A · delay {1} ms (blocked)
-569	{0}: pickup ({1}) with I = {2} A.
-570	{0}. Automatic reclosing ({1})
-571	longer delay than in the previous case
-572	Load not supplied at the end (A)
-573	Injected current (secondary A)
-574	Relay curves and measured points
-575	Dab = {0} · Dac = {1} · Dbc = {2}
-576	Dab = {0} · Dbc = {1} · Dac = {2}
-577	FLISR opens {0} and restores only {1}.
-578	Reclosing of one IED ({0} = {1})
-579	Reclosing of one IED (AQZ = {0})
-580	Time since fault inception (s)
-581	· compact line with covered conductor
-582	{0} A · IEC Very Inverse · TD {1}
-583	{0} blocks {1}; {2} blocks {3}
-584	The sequence is in Step by step.
-585	Loading of all sections ↗
-586	Click to see settings and commands
-587	Close Bus short circuits
-588	Close Relay settings table
-589	No energized relay on the path.
-590	Step by step shows each stage.
-591	AQUIRAZ II REGIONAL (CHESF) {0} kV
-592	Full event log ({0})
-593	Time since fault inception (ms)
-594	They apply to the next simulations.
-595	{0}. Overview of the Aquiraz network
-596	Set: Study settings (base).
-597	Current: {0} A ({1} of ampacity)
-598	Dimensions between conductor axes
-599	Discrepancies found in the sources
-600	Inverse-time curve families
-601	Message quality supervision
-602	CTs: maximum short circuit and load per relay
-603	{0}: LOCKOUT (remote trip by {1}).
-604	{0}. Overcurrent protection ({1})
-605	Opened together: {0} ({1}), {2} ({3}).
-606	AQZ_MT: pickup ({0}) with I = {1} A.
-607	Settings: Conventional scheme.
-608	Single-line diagram of the Aquiraz network
-609	Test: SL blocking only {0} + {1}
-610	Require minimum voltage in restoration
-611	Fault information and coordination chart
-612	Show only pairs outside the criterion
-613	Pickup multiple (M = I / Ipickup)
-614	Self-healing opens {0} and closes {1}.
-615	The simulator uses the settings table.
-616	Reclosing of two IEDs (AQZ + {0})
-617	Logic selectivity and {0}: {1} and {2}
-618	Logic selectivity and {0}: AQZ and {1}
-619	Sections supplied in normal operation.
-620	Go back, switch to IEC {0} and repeat.
-621	{0} blocks AQZ_MT; {1} blocks {2}
-622	{0}: LOCKOUT (attempts exhausted).
-623	The choice is saved in this browser.
-624	Stages light up as they happen.
-625	Section currents and animated flow
-626	ready-made faults on the control bar.
-627	Blue number: dead-time countdown.
-628	The {0} delays are not given.
-629	Relay processing, {0} and {1} (ms)
-630	Logic selectivity + {0} (three-phase)
-631	Message times in the test: {0} ms.
-632	Aquiraz Self-Healing · t = {0} s · {1}
-633	Peak load: {0} A · ampacity {1} A
-634	Reclosing, logic selectivity and {0}
-635	Play or pause (space bar)
-636	Logic selectivity + {0} (phase-to-ground)
-637	Self-healing (automatic restoration)
-638	{0} opens four times ({1}) and locks out.
-639	Opened together: AQZ_MT ({0}), {1} ({2}).
-640	Enlarge the coordination chart (phase and neutral)
-641	AQZ_MT: LOCKOUT (remote trip by {0}).
-642	Choose one and press ▶ to start.
-643	Cable impedances calculated in the thesis
-644	Logic selectivity and {0}: AQZ_MT and AQZ
-645	{0} A · IEC Normally Inverse · TD {1}
-646	{0} is now supplied by Eusébio SS.
-647	Below each value, the thesis value and the error.
-648	Coordination and sensitivity criteria
-649	Test: Same scheme without the {0} trip
-650	Breaker failure ({0}) with remote trip
-651	Group {0}, fed by {1} ({2} side)
-652	Line recloser (normally closed)
-653	Restore original settings and parameters
-654	{0}: LOCKOUT (reclosing disabled).
-655	Cycles used in the network (study settings)
-656	Test: Reclosing of one IED ({0} = {1})
-657	Test: Reclosing of one IED (AQZ = {0})
-658	Collapse the technical information panel
-659	Close Inverse-time curve families
-660	Close CTs: maximum short circuit and load per relay
-661	Both phase instantaneous elements operate together.
-662	The values apply to the next simulation.
-663	{0}. First case: permanent fault in {1}
-664	Dbc equals Dac by the symmetry of the spacer.
-665	Relays out of service in this test: AQZ_MT.
-666	Feeder outlet recloser/breaker
-667	Logic selectivity only, without {0} (three-phase)
-668	AQZ_MT: LOCKOUT (reclosing disabled).
-669	Fault path (network at the fault instant)
-670	Reclosing cycle by the author's criterion.
-671	Click the point of the section where you want the fault.
-672	Click to set up a fault at this point
-673	Custom combination of the functions below.
-674	Bus short circuits: simulator x thesis
-675	Edit {0} · Single group (author's spreadsheet)
-676	Test: Reclosing of two IEDs (AQZ + {0})
-677	Diamond spacer in the current Enel standard
-678	Times shown are always those of the study.
-679	Logic selectivity only, without {0} (phase-to-ground)
-680	Aquiraz Self-Healing: simulation results
-681	Test: Logic selectivity + {0} (three-phase)
-682	Red line: fault current path.
-683	Without logic selectivity and without {0} (three-phase)
-684	Spacer {0} mm² ({1}) + Bare copper {2} mm² ({3})
-685	{0}: pickup ({1}) with I = {2} A, {3} = {4} A.
-686	{0}. IEC {1}: GOOSE, logic selectivity and {2}
-687	The {0} curve of {1} operates before the {2} trip.
-688	The last simulation exchanged no GOOSE messages.
-689	Click a row to edit the active group.
-690	Test: Logic selectivity + {0} (phase-to-ground)
-691	Tie recloser (normally open)
-692	Without logic selectivity and without {0} (phase-to-ground)
-693	{0}. Self-healing: locate, isolate and restore
-694	Close Coordination and sensitivity criteria
-695	At the end: {0} A supplied and {1} A not supplied.
-696	Extend the block to {0} with a backup {1}
-697	Close Test: Reclosing of one IED (AQZ = {0})
-698	Bus protection instantaneous enabled
-699	Red square: closed switch. Green: open.
-700	Relays out of service in this test: {0}, AQZ_MT.
-701	SL badge: relay blocked by logic selectivity.
-702	{0}: reclosing blocked (breaker did not open).
-703	Feeder and main bus protection ({0} and {1})
-704	AQZ_MT: pickup ({0}) with I = {1} A, {2} = {3} A.
-705	Welcome to the Aquiraz self-healing simulator
-706	With IEC {0} blocks {1} by GOOSE and only {2} opens.
-707	Message lost (simulated communication failure).
-708	Close {0}: restores {1} A (minimum spare {2} A)
-709	Pickup, block, trip and reclosing of each relay
-710	A red square is a closed switch and a green one is open.
-711	The comparison with the measured values is in the test window.
-712	Test: Logic selectivity only, without {0} (three-phase)
-713	Overcurrent tests: curves and measured points ↗
-714	Current × time chart of the overcurrent test
-715	Without remote trip, {0} clears the fault by the MI curve.
-716	SL blocking {0} and {1} + backup ({2} ms) + {3}
-717	{0}: TRIP by {1} (phase, inverse time) (I = {2} A).
-718	Utility field settings, attached to the thesis.
-719	ACSR {0} MCM (Partridge) ({1}) + Spacer {2} mm² ({3})
-720	Laboratory test: SL blocking only {0} + {1}.
-721	Test: Logic selectivity only, without {0} (phase-to-ground)
-722	Summary, fault point currents and events in one spreadsheet
-723	FLISR started: location, isolation and restoration.
-724	{0}: TRIP by {1} (phase, definite time) (I = {2} A).
-725	Most faults on overhead lines are temporary.
-726	operated by element {0} (phase, time-delayed) in {1} s.
-727	Edit {0} · Group {1}, fed by {2} ({3} side)
-728	Test: Without logic selectivity and without {0} (three-phase)
-729	Manual insertion, "Breaker failure": click {0}.
-730	Reopen this tour at any time with the ? button.
-731	{0}: TRIP by remote trip via {1} (GOOSE) (I = {2} A).
-732	operated by element {0} (phase, instantaneous) in {1} ms.
-733	operated by element {0} (phase, time-delayed) in {1} ms.
-734	ACSR {0} MCM (Partridge) ({1}) + Bare copper {2} mm² ({3})
-735	Test: Without logic selectivity and without {0} (phase-to-ground)
-736	GOOSE {0} = {1}: {2} releases {3} (logic selectivity).
-737	The thesis tested four {0} relays with the Conprove {1} test set.
-738	The spreadsheet neutral dials match the table.
-739	Hover to read the times and use ⤢ to enlarge.
-740	"Insert fault": click the start of {0} and press ▶.
-741	{0} blocks AQZ_MT; {1} blocks {2}; {3} blocks {4}
-742	{0}: dead time of {1} s until reclosing {2} of {3}.
-743	AQZ_MT: TRIP by {0} (phase, inverse time) (I = {1} A).
-744	{0} delay of {1} equal to the tested relay ({2} s).
-745	operated by element {0} (neutral, time-delayed) in {1} s.
-746	In Base faults, click "Fault in {0}" and press ▶.
-747	Run a test in Tutorials, Laboratory tests.
-748	Three-phase fault injected with the test set Manual program.
-749	IEC MI, dial {0}, pickup {1} A; {2} at {3} A with {4} ms
-750	IEC NI, dial {0}, pickup {1} A; {2} at {3} A with {4} ms
-751	Island {0} ({1} A): no tie switch available.
-752	The tests between {0} and {1} use the laboratory value.
-753	{0}: TRIP by backup {1} (+ adder) (I = {2} A).
-754	AQZ_MT: TRIP by {0} (phase, definite time) (I = {1} A).
-755	operated by element {0} (neutral, instantaneous) in {1} ms.
-756	operated by element {0} (neutral, time-delayed) in {1} ms.
-757	Maximum short circuit and load per relay (CT sizing)
-758	Uncoordinated: margin smaller than the breaker opening time.
-759	Laboratory test: Same scheme without the {0} trip.
-760	GOOSE {0} = {1}: {2} blocks {3} (logic selectivity).
-761	Times shown in the panels are always those of the study.
-762	{0}: the breaker did not open (simulated breaker failure).
-763	The thesis settings table prints "{0}" for this group.
-764	When run, the site goes back to the diagram and opens the result.
-765	AQZ_MT: TRIP by remote trip via {0} (GOOSE) (I = {1} A).
-766	ACSR {0} MCM (Partridge) ({1}) + ACSR {2} AWG (Poppy) ({3})
-767	Laboratory test: Reclosing of one IED ({0} = {1}).
-768	Laboratory test: Reclosing of one IED (AQZ = {0}).
-769	GOOSE {0} = {1}: {2} releases AQZ_MT (logic selectivity).
-770	Isolation: FLISR opens the switches that bound that zone.
-771	Names used in the thesis: AQZ_MT = {0}, AQZ = {1} = {2} = {3}.
-772	Drawing sheet of the normal crossarm {0} with the phase spacing
-773	{0}: reclosing {1}; next operation with {2} enabled.
-774	Single group (spreadsheet and line recloser criterion)
-775	Main bus protection (secondary breakers {0})
-776	Test: SL blocking {0} and {1} + backup ({2} ms) + {3}
-777	Fault just after {0} ({1}) with the breaker of {2} failing to open.
-778	GOOSE {0} = {1}: {2} blocks AQZ_MT (logic selectivity).
-779	Feeder outlet ({0}) and main bus protection ({1}).
-780	{0} clears the fault by the phase MI curve ({1} kA, M = {2}).
-781	Click another element of the diagram to see its data.
-782	Normal crossarm {0}: drawing with the spacing between conductors
-783	Laboratory test: Reclosing of two IEDs (AQZ + {0}).
-784	Instant {0} s · load supplied {1} A · not supplied {2} A.
-785	For this tour, a three-phase fault was placed in {0}.
-786	Press ▶ (or the space bar) to start the simulation.
-787	Laboratory test: Logic selectivity + {0} (three-phase).
-788	IEC {0} and IEC {1} (GOOSE); IEC {2} (inverse-time curves).
-789	The value on each link is the dead time before each reclosing.
-790	Hover over the chart to read the time of each curve.
-791	Laboratory test: Logic selectivity + {0} (phase-to-ground).
-792	ESB, AGF and {0} checked against the author's calculation spreadsheet.
-793	This simulation has no fault (substation loss or switching).
-794	Informative: the thesis restoration criterion is ampacity.
-795	Self-healing is off in this simulation (Settings).
-796	If the full transfer does not fit, the de-energized area is split.
-797	"Measured" comes from the {0} test set reports (GOOSE instants).
-798	{0}: {1} operated (current of {2} A persists {3} ms after the trip).
-799	{0}: successful reclosing; attempt counter reset.
-800	The Aquiraz substation ({0} kV) has four feeders with {1} sections.
-801	AQZ_MT clears the fault by the phase NI curve ({0} kA, M = {1}).
-802	Click a row to take the animation to the sending instant.
-803	Detailed methodology and validation: documentacao/ folder of the repository.
-804	In the simulator, it is the trip plus the {0} ms breaker opening time.
-805	Fault located in zone {0} (last pickup indicator: {1}).
-806	GOOSE {0} = {1}: {2} sends a breaker failure trip to {3}.
-807	Instant shown: {0} s · {1} A supplied · {2} A not supplied.
-808	The line reclosers with dial {0} are already at the relay minimum.
-809	{0}: TRIP by {1} (phase, inverse time) (I = {2} A, {3} = {4} A).
-810	It opens when a fault is chosen and can be collapsed with the arrow.
-811	Two relays in series opening together indicate a lack of selectivity.
-812	To open, close or lock this breaker, use Manual insertion.
-813	Drawing sheet of the compact line spacer with the phase spacing
-814	Estimated minimum voltage: {0} pu (PF {1}; substation buses at {2} pu).
-815	{0}: TRIP by {1} (phase, definite time) (I = {2} A, {3} = {4} A).
-816	{0}: reclosing {1}; next operation time-delayed ({2} blocked).
-817	{0}: TRIP by {1} (neutral, inverse time) (I = {2} A, {3} = {4} A).
-818	Laboratory test: Logic selectivity only, without {0} (three-phase).
-819	GOOSE {0} = {1}: {2} sends a breaker failure trip to AQZ_MT.
-820	Both reclosers operate by the instantaneous element (lack of selectivity).
-821	(operated without selectivity; the fault is already isolated): restores {0} A
-822	{0} trips without opening; {1} ms later {2} opens {3} by remote trip.
-823	{0}: no upstream protection is modeled to receive the remote trip.
-824	{0}: TRIP by {1} (neutral, definite time) (I = {2} A, {3} = {4} A).
-825	Laboratory test: Logic selectivity only, without {0} (phase-to-ground).
-826	Compact line spacer: drawing with the spacing between conductors
-827	Logic selectivity, {0} and bus instantaneous by GOOSE messages.
-828	Remote trip by {0} (backup foreseen in the scheme): {1} in {2} ms.
-829	Coordination by time only; bus protection instantaneous blocked.
-830	Laboratory test: Without logic selectivity and without {0} (three-phase).
-831	Diamond spacer (Enel): drawing with the spacing between conductors
-832	Close {0}: island {1} ({2} A) feasible, smallest ampacity spare {3} A.
-833	Feeders in the maximum-reach configuration, conventional scheme.
-834	Four feeders leave the bus, each with a recloser at the outlet.
-835	Laboratory test: Without logic selectivity and without {0} (phase-to-ground).
-836	The insulators are {0} to the left of the pole and {1} and {2} to the right.
-837	{0} has {1} = {2} (three instantaneous operations) and a dead time of {3} s.
-838	Feeders in the maximum-reach configuration, custom scheme.
-839	Each test can be reproduced here and compared with what was measured.
-840	This is the configuration of the tested relay, which made three reclosings in the test.
-841	Edit {0} · Single group (spreadsheet and line recloser criterion)
-842	FLISR isolates the bus without a source and transfers {0} and {1} to the AQZ SS.
-843	Remote trip by {0} (backup foreseen in the scheme): AQZ_MT in {1} ms.
-844	{0}: settings group "Group {1}, fed by {2} ({3} side)" activated.
-845	Extra set active: CT ratio and reference currents are those of the base.
-846	For this reason the test is simulated with the neutral elements out of service.
-847	Protection operates in milliseconds and dead times last the real {0} s.
-848	Simulator base: the topology and settings of the thesis protection study.
-849	Click a recloser to lock its breaker and then insert a fault.
-850	No thesis result uses "{0}" for this group; the simulator uses "{1}".
-851	CSV tables open in spreadsheets; the figures are in SVG (vector) and PNG.
-852	The specification applies to Enel Ceará, Goiás, Rio de Janeiro and São Paulo.
-853	Automatic: imperial units in English and the study units in the other languages.
-854	In the conventional scheme the bus protection instantaneous is blocked.
-855	Tables, coordination charts, timing diagram and single-line diagram in a .zip
-856	Real time: the animation runs in study time ({0} = {1} s per second).
-857	Reference values from the study, compared with what the simulator calculates.
-858	, {0} below the margin criterion and {1} relay(s) below the minimum multiple.
-859	{0} does not open (breaker failure): zone {1} joins the faulted area.
-860	Maximum load: highest current through the relay in the maximum-reach configurations.
-861	Section color: substation supplying it (blue AQZ, purple ESB, orange AGF).
-862	Laboratory test: SL blocking {0} and {1} + backup ({2} ms) + {3}.
-863	Close {0}: island {1} ({2} A) infeasible: {3} with {4} A > ampacity of {5} A.
-864	Manual insertion: three-phase fault at the start of {0} (just after {1}) and ▶.
-865	The neutral and reclosing of {0} follow the line recloser criterion.
-866	Aquiraz distribution system, topology studied in the thesis (Rodrigues, {0})
-867	Dashed arcs: GOOSE messages (light blue for block, pink for {0}).
-868	How the network, protection and self-healing work, and how to use the simulator.
-869	Data: RODRIGUES ({0}), network protection study and laboratory tests.
-870	Test recorded in the test set reports but not detailed in the thesis text.
-871	Permanent fault just after {0}, with AQZ in {1} (openings {2}) and {3} in {4}.
-872	The next button goes straight to the end and the circular arrow returns to normal operation.
-873	To simulate the loss of this substation, use Manual insertion, Operate switches.
-874	ACSR {0} MCM (Partridge) ({1}) + Spacer {2} mm² ({3}) + Bare copper {4} mm² ({5})
-876	Fault located in zone SE AQZ {0} kV (last pickup indicator: AQZ_MT).
-877	Temporary fault extinguished: the section was de-energized during the dead time.
-878	Relay without a setting in the study table; values from the author's calculation spreadsheet
-879	Download CSV creates a spreadsheet with the summary, the fault point currents and the events.
-880	With logic selectivity, the upstream {0} is considered blocked by GOOSE.
-881	Phases in the side and bottom cradles; the top hook holds the messenger.
-882	In the conventional scheme the {0} of the main bus protection ({1}) is blocked.
-883	Click a section, recloser or bus in the diagram to see its data.
-884	Close {0}: island {1} ({2} A) infeasible: minimum voltage of {3} pu below {4} pu.
-885	The simulator uses the final study settings and the spreadsheet, which agree with each other.
-886	In the field, with {0} connected, the dead time counts from the breaker opening.
+44	Event
+45	Phase A
+46	Phase B
+47	Phase C
+48	Close
+49	Large
+51	Language
+52	readme
+53	on
+54	M phase
+55	Margin
+56	Measure
+57	Measured
+58	Meters
+59	none
+60	Neutral
+61	Picked up
+62	Done
+63	Regime
+64	summary
+66	Sim.
+68	Times
+69	Section
+71	Next
+73	Tests
+74	Scheme
+75	events
+76	Events
+77	closed
+78	Closed
+79	TCC Isc
+80	isolated
+82	switching
+83	none
+84	pickup
+85	Small
+86	lost
+87	Repeat
+88	reset
+89	Fail
+90	success
+91	Success
+92	Topics
+94	Back
+95	Files
+96	Attribute
+97	block
+98	Block
+99	Finish
+100	Didactic
+101	Element
+102	delivered
+103	Run
+104	Isc (FT)
+105	Sim. Isc
+107	M neutral
+108	spreadsheet
+109	Protection
+110	Walkthroughs
+112	Simulated
+113	Simulated
+114	Backup:
+115	Trip (s)
+117	{0} curve
+119	bus {0}
+120	ESB bus
+121	Blocked
+122	TCC load
+123	Category
+127	From → to
+128	uncoord.
+129	Description
+130	off
+132	Structure
+133	Export:
+134	Generated on
+135	Isc ({0})
+136	Isc (FTm)
+137	Modeling
+138	Logical node
+139	Recloser
+140	no fault
+141	Simulator
+145	Time (s)
+147	Tutorials
+148	waiting
+149	Ampacity
+150	Automatic
+151	Download CSV
+152	Sim. load
+153	in service
+154	closing
+155	Tool
+156	IEC and IEEE
+157	permanent
+158	Playback
+159	restored
+160	Result:
+161	de-energized
+162	Supply
+163	Real time
+164	temporary
+166	Section {0}
+167	Speed
+168	Feeder
+169	Cable (Ω/km)
+170	Criteria ↗
+171	Device
+172	test: {0}
+173	{0} scheme
+174	Base faults
+175	Fundamentals
+176	Single group
+177	Pair and fault
+178	Kilometers
+179	References
+180	Playback:
+181	Result ↗
+182	no operation
+183	no switching
+185	also operates
+186	Dead time
+187	{0} trip
+189	Overview
+190	{0} phase (A)
+191	{0} at the bus
+193	Conventional
+194	Current (A)
+195	Dimensions in mm.
+196	Fault in {0}
+197	Base faults:
+198	Close (Esc)
+199	Loading (%)
+201	ESB SS loss
+202	restoration
+203	Relay / cycle
+205	Opening {0}
+206	Feeder / bus
+208	operated ({0} s)
+209	Settings
+210	Coordination chart
+212	From {0} to {1}.
+214	fault cleared
+215	Phase and neutral
+216	Insert fault
+217	Latency (ms)
+219	Step by step
+220	First trip
+221	Times in ms.
+222	Fault type
+223	Fault type
+224	{0} (target {1})
+225	{0} A of {1} A
+227	Fed by
+228	Ampacity (A)
+229	FLISR analysis
+230	The three stages
+231	operated ({0} ms)
+232	Bus {0}
+233	Settings:
+234	Active set
+235	Coordination charts
+237	final diagram
+238	GOOSE block
+239	Messenger (M)
+240	not needed
+241	Parts of the screen
+242	Skip tutorial
+245	FLISR complete.
+246	It has three tabs.
+247	Network section
+248	AQZ_MT trip
+249	{0} delay (ms)
+252	Apply settings
+253	bus {0} {1} A
+254	Open switches:
+255	Current: {0} A
+256	Currents in A.
+257	fault point currents
+258	Clearing (ms)
+259	Equipment {0}
+260	AQZ bus fault
+261	Manual insertion
+262	Operate switches
+263	GOOSE messages
+264	GOOSE messages
+265	Multiple (phase)
+266	normal operation
+267	phase pickup
+268	Phase pickup (A)
+269	Fault summary
+270	{0} trip only
+271	Phase time (ms)
+272	Dead time (s)
+273	Guided tour
+274	{0} opened (FLISR).
+275	Reclosing {0}
+276	{0} openings
+277	Cycle (e.g. {0})
+278	Click the section
+279	Bare copper {0} mm²
+280	How to read the cycle
+281	Minimum SLG in {0}
+282	Isc {0} at the bus
+283	Manual insertion:
+284	Hide pickups
+285	Step {0} of {1}
+286	Next topic →
+287	path relays
+288	block only (SL)
+289	sections at the end
+290	Sections supplied
+291	Last simulation
+292	{0} opened (trip).
+293	backup {0}
+294	{0} closed (FLISR).
+295	{0} ms ({1} backup)
+296	← Previous topic
+297	Cable covering
+298	fault current
+299	breaker closed
+300	Limit example
+301	Close the tour
+302	IEC Long Inverse
+303	IEC Very Inverse
+304	Imperial (ft, mi)
+305	neutral pickup
+306	Neutral pickup (A)
+307	Collapse the panel
+308	restores {0} A
+309	Results (.zip)
+310	Animation pace
+311	Neutral time (ms)
+312	Trip without opening
+313	{0} (before {1})
+314	AQZ_MT (Blocked)
+315	{0} delay (ms)
+316	Full cycle (s)
+317	phase coordination chart
+318	Normal crossarm {0}
+319	FLISR decision (s)
+320	timing diagram
+321	Timing diagram
+322	Original document
+323	delivered in {0} ms
+324	Structures and cables
+325	Breaker failure
+326	Interface font
+327	Sources and assumptions
+328	Language and appearance
+329	IEEE Very Inverse
+330	Message loss
+331	Minimum voltage (pu)
+332	all messages
+333	Trip → reclosing
+334	Back to the diagram
+335	{0} → Eusébio (ESB)
+336	{0} blocks AQZ_MT
+337	opens {0}, closes {1}
+338	AQZ_MT opened (FLISR).
+339	bus {0}, SLG {1} A
+341	How to read the diagram
+342	Settings set
+343	Elements {0} and {1}
+344	Protection scheme
+345	Final state of {0}
+346	Start the simulation
+347	GOOSE latency (ms)
+348	Relay and remote bus
+349	Logic selectivity
+350	t since the fault (s)
+351	Settings table ↗
+352	own IED trip
+354	AQZ_MT opened (trip).
+355	neutral coordination chart
+356	Phase current (A)
+358	Fault clearing¹
+359	DIAMOND SPACER
+360	Polymer spacer
+361	Fault information
+362	Technical information
+363	The simulator uses {0}.
+364	a little over {0} ms
+365	COMPACT LINE {0} kV
+366	Logic selectivity:
+367	{0} (faults of {1} s)
+368	{0} → Água Fria (AGF)
+369	Opening {0} · dead time
+370	Feeder {0} ({1})
+371	close command
+372	Phase coordination chart
+373	Current / ampacity
+374	Section currents
+375	closed, supplying {0}
+376	Close Coordination charts
+377	Close GOOSE datasets
+378	Technical information:
+379	Or choose a part:
+380	a little under {0} ms
+381	Message quality
+382	Lightning bolt: fault location.
+383	{0} openings ({1})
+384	Open {0} (isolation)
+385	Bare copper {0} mm² ({1})
+386	How to read the results
+387	Calculated current (A)
+388	Element that opened {0}
+389	Laboratory tests
+390	Export the results
+391	Close GOOSE messages
+392	Original figure from the thesis
+393	GOOSE messages used
+394	Show all pairs
+395	Simulator assumptions
+396	Automatic reclosing
+397	{0} (three reclosings)
+398	{0} and {1} open together.
+399	{0}. Sources and assumptions
+400	Enlarge the coordination chart
+401	ACSR {0} MCM (Partridge)
+402	Neutral coordination chart
+403	Didactic or real time.
+404	Phase spacing
+405	IEC {0} functions (GOOSE)
+406	IEC Normally Inverse
+407	{0} kV pin insulator
+408	Simulation parameters
+409	Line recloser (NC)
+410	Times and margins in ms.
+411	Length units
+412	Simulation speed
+413	{0} (faults {1} and {2})
+414	{0}. Fault isolation
+415	{0}. Substation loss
+416	The arrow collapses the panel.
+417	Field settings (extra)
+418	Study settings (base)
+419	AQZ SS bus {0} kV
+420	Section loading
+421	Edit {0} · Single group
+422	Overcurrent tests
+423	Breaker failure ({0})
+424	Header tools
+425	Original figures from the thesis
+426	end of {0} zone {1} A
+427	IEC Extremely Inverse
+428	Switching in this simulation
+429	Maximum curve multiple
+430	Fault resistance (Ω)
+431	Reclosing sequence
+432	{0} trip after the fault
+433	speed from {0} to {1}.
+434	Back to normal operation
+435	{0} (phase, inverse time)
+436	{0}. Restoration (FLISR)
+437	{0}. Self-healing (FLISR)
+438	Open AQZ_MT (isolation)
+439	Opened together: {0} ({1}).
+440	block received (GOOSE)
+441	Settings and tutorials
+442	Residual current {0} (A)
+443	Element of each opening
+444	Substation equivalent
+445	STRUCTURE {0} · BARE CONDUCTORS
+446	Take the full tour
+447	Close Timing diagram
+448	Close Sources and assumptions
+449	Chart quantity
+450	IEEE Extremely Inverse
+451	{0} trip → {1} trip
+452	· overhead line with bare conductors
+453	{0} (first fault only)
+454	{0}. How to use the simulator
+455	Breaker opening time (ms)
+456	Load supplied at the end (A)
+457	Simulation settings
+458	Geometric mean distance
+459	GMD = ∛(Dab·Dbc·Dac) = {0}
+460	Compact line spacer
+461	Load power factor
+462	IEEE Moderately Inverse
+463	Go to the end of the simulation
+464	Number of openings of {0}
+465	Number of openings of {0}
+466	Backup adder (ms)
+467	First trip time (s)
+468	{0}. Conventional x IEC {1}
+469	{0}. Laboratory tests
+470	Diagram layers
+471	full cycle until lockout
+472	Set: Field settings.
+473	Coordination and sensitivity
+474	Residual current ({0}) (A)
+475	Bus short circuits
+476	Breaker stays open.
+477	Edit AQZ_MT · Single group
+478	Relay settings table
+479	AQZ_MT trip after the fault
+480	breaker failure trip
+481	{0} uncoordinated pair(s)
+482	{0}. Fault detection ({1})
+483	Grey dashed: de-energized.
+484	end of {0} zone, SLG {1} A
+485	Interval between switching operations (s)
+486	Timing diagram window
+487	Main bus protection
+488	Fault resistance in ohms
+489	SL blocking only {0} + {1}
+490	Backup (normally open)
+491	{0} trip of {1} after the fault
+492	{0} trip → AQZ_MT trip
+493	backup {0} (+ adder)
+494	backup {0} (Phase TOC)
+495	{0} closed (reclosing {1}).
+496	{0}. Breaker failure ({1})
+497	opens {0}, opens {1}, closes {2}
+498	Open {0} to split the island
+499	ACSR {0} MCM (Partridge) ({1})
+500	Close Laboratory tests
+501	Simulator compared with the thesis
+502	{0} trip of {1} → {2} trip
+503	{0} trip → {1} trip of {2}
+504	{0}. Network data and validation
+505	Opened together: {0} ({1} backup).
+506	CONCRETE CROSSARM · TANGENT
+507	Data, modeling and references
+508	Close Simulation parameters
+509	Manual insertion tools
+510	Diagram and chart font
+511	Technical information panel
+512	Tie recloser (NO)
+513	{0} (GOOSE {1} ms before {2})
+514	{0}. Reclosing cycle ({1})
+515	Compare both on the same fault.
+516	Settings: IEC {0} scheme.
+517	Short-circuit currents at the point (A)
+518	Simulation timing diagram
+519	Permanent fault just after {0}.
+520	Close Section loading
+521	Close Overcurrent tests
+522	Single group (author's spreadsheet)
+523	Click for substation options
+524	Same scheme without the {0} trip
+525	There are four openings: {0} and {1}.
+526	BLQ badge: reclosing locked out.
+527	FLISR: no switching needed.
+528	{0} trip → {1} trip of AQZ_MT
+529	{0}: pickup ({1}) with I = {2} A.
+530	{0}. Automatic reclosing ({1})
+531	longer delay than in the previous case
+532	Load not supplied at the end (A)
+533	Injected current (secondary A)
+534	Relay curves and measured points
+535	Dab = {0} · Dac = {1} · Dbc = {2}
+536	Dab = {0} · Dbc = {1} · Dac = {2}
+537	FLISR opens {0} and restores only {1}.
+538	Reclosing of one IED ({0} = {1})
+539	Reclosing of one IED (AQZ = {0})
+540	Time since fault inception (s)
+541	· compact line with covered conductor
+542	{0} blocks {1}; {2} blocks {3}
+543	The sequence is in Step by step.
+544	Loading of all sections ↗
+545	Click to see settings and commands
+546	Close Bus short circuits
+547	Close Relay settings table
+548	Step by step shows each stage.
+549	AQUIRAZ II REGIONAL (CHESF) {0} kV
+550	Full event log ({0})
+551	Time since fault inception (ms)
+552	They apply to the next simulations.
+553	{0}. Overview of the Aquiraz network
+554	Set: Study settings (base).
+555	Current: {0} A ({1} of ampacity)
+556	Dimensions between conductor axes
+557	Discrepancies found in the sources
+558	Inverse-time curve families
+559	Message quality supervision
+560	CTs: maximum short circuit and load per relay
+561	{0}: LOCKOUT (remote trip by {1}).
+562	{0}. Overcurrent protection ({1})
+563	AQZ_MT: pickup ({0}) with I = {1} A.
+564	Settings: Conventional scheme.
+565	Single-line diagram of the Aquiraz network
+566	Test: SL blocking only {0} + {1}
+567	Require minimum voltage in restoration
+568	Show only pairs outside the criterion
+569	Pickup multiple (M = I / Ipickup)
+570	Self-healing opens {0} and closes {1}.
+571	The simulator uses the settings table.
+572	Reclosing of two IEDs (AQZ + {0})
+573	Logic selectivity and {0}: {1} and {2}
+574	Logic selectivity and {0}: AQZ and {1}
+575	Sections supplied in normal operation.
+576	Go back, switch to IEC {0} and repeat.
+577	{0} blocks AQZ_MT; {1} blocks {2}
+578	{0}: LOCKOUT (attempts exhausted).
+579	The choice is saved in this browser.
+580	Stages light up as they happen.
+581	Section currents and animated flow
+582	ready-made faults on the control bar.
+583	Blue number: dead-time countdown.
+584	The {0} delays are not given.
+585	Relay processing, {0} and {1} (ms)
+586	Logic selectivity + {0} (three-phase)
+587	Message times in the test: {0} ms.
+588	Aquiraz Self-Healing · t = {0} s · {1}
+589	Peak load: {0} A · ampacity {1} A
+590	Reclosing, logic selectivity and {0}
+591	Play or pause (space bar)
+592	Logic selectivity + {0} (phase-to-ground)
+593	Self-healing (automatic restoration)
+594	{0} opens four times ({1}) and locks out.
+595	Opened together: AQZ_MT ({0}), {1} ({2}).
+596	AQZ_MT: LOCKOUT (remote trip by {0}).
+597	Choose one and press ▶ to start.
+598	Cable impedances calculated in the thesis
+599	Logic selectivity and {0}: AQZ_MT and AQZ
+600	{0} is now supplied by Eusébio SS.
+601	Below each value, the thesis value and the error.
+602	Coordination and sensitivity criteria
+603	Test: Same scheme without the {0} trip
+604	Breaker failure ({0}) with remote trip
+605	Group {0}, fed by {1} ({2} side)
+606	Restore original settings and parameters
+607	{0}: LOCKOUT (reclosing disabled).
+608	Cycles used in the network (study settings)
+609	Test: Reclosing of one IED ({0} = {1})
+610	Test: Reclosing of one IED (AQZ = {0})
+611	Collapse the technical information panel
+612	Close Inverse-time curve families
+613	Close CTs: maximum short circuit and load per relay
+614	Both phase instantaneous elements operate together.
+615	The values apply to the next simulation.
+616	{0}. First case: permanent fault in {1}
+617	Dbc equals Dac by the symmetry of the spacer.
+618	Relays out of service in this test: AQZ_MT.
+619	Feeder outlet recloser/breaker
+620	Logic selectivity only, without {0} (three-phase)
+621	AQZ_MT: LOCKOUT (reclosing disabled).
+622	Reclosing cycle by the author's criterion.
+623	Click the point of the section where you want the fault.
+624	Click to set up a fault at this point
+625	Custom combination of the functions below.
+626	Bus short circuits: simulator x thesis
+627	Edit {0} · Single group (author's spreadsheet)
+628	Test: Reclosing of two IEDs (AQZ + {0})
+629	Diamond spacer in the current Enel standard
+630	Times shown are always those of the study.
+631	Logic selectivity only, without {0} (phase-to-ground)
+632	Aquiraz Self-Healing: simulation results
+633	Test: Logic selectivity + {0} (three-phase)
+634	Red line: fault current path.
+635	Without logic selectivity and without {0} (three-phase)
+636	Spacer {0} mm² ({1}) + Bare copper {2} mm² ({3})
+637	{0}: pickup ({1}) with I = {2} A, {3} = {4} A.
+638	{0}. IEC {1}: GOOSE, logic selectivity and {2}
+639	The {0} curve of {1} operates before the {2} trip.
+640	The last simulation exchanged no GOOSE messages.
+641	Click a row to edit the active group.
+642	Test: Logic selectivity + {0} (phase-to-ground)
+643	Without logic selectivity and without {0} (phase-to-ground)
+644	{0}. Self-healing: locate, isolate and restore
+645	Close Coordination and sensitivity criteria
+646	At the end: {0} A supplied and {1} A not supplied.
+647	Extend the block to {0} with a backup {1}
+648	Close Test: Reclosing of one IED (AQZ = {0})
+649	Bus protection instantaneous enabled
+650	Red square: closed switch. Green: open.
+651	Relays out of service in this test: {0}, AQZ_MT.
+652	SL badge: relay blocked by logic selectivity.
+653	{0}: reclosing blocked (breaker did not open).
+654	Feeder and main bus protection ({0} and {1})
+655	AQZ_MT: pickup ({0}) with I = {1} A, {2} = {3} A.
+656	Welcome to the Aquiraz self-healing simulator
+657	With IEC {0} blocks {1} by GOOSE and only {2} opens.
+658	Message lost (simulated communication failure).
+659	Close {0}: restores {1} A (minimum spare {2} A)
+660	Pickup, block, trip and reclosing of each relay
+661	A red square is a closed switch and a green one is open.
+662	The comparison with the measured values is in the test window.
+663	Test: Logic selectivity only, without {0} (three-phase)
+664	Overcurrent tests: curves and measured points ↗
+665	Current × time chart of the overcurrent test
+666	Without remote trip, {0} clears the fault by the MI curve.
+667	SL blocking {0} and {1} + backup ({2} ms) + {3}
+668	{0}: TRIP by {1} (phase, inverse time) (I = {2} A).
+669	Utility field settings, attached to the thesis.
+670	ACSR {0} MCM (Partridge) ({1}) + Spacer {2} mm² ({3})
+671	Laboratory test: SL blocking only {0} + {1}.
+672	Test: Logic selectivity only, without {0} (phase-to-ground)
+673	Summary, fault point currents and events in one spreadsheet
+674	FLISR started: location, isolation and restoration.
+675	{0}: TRIP by {1} (phase, definite time) (I = {2} A).
+676	Most faults on overhead lines are temporary.
+677	operated by element {0} (phase, time-delayed) in {1} s.
+678	Edit {0} · Group {1}, fed by {2} ({3} side)
+679	Test: Without logic selectivity and without {0} (three-phase)
+680	Manual insertion, "Breaker failure": click {0}.
+681	Reopen this tour at any time with the ? button.
+682	{0}: TRIP by remote trip via {1} (GOOSE) (I = {2} A).
+683	operated by element {0} (phase, instantaneous) in {1} ms.
+684	operated by element {0} (phase, time-delayed) in {1} ms.
+685	ACSR {0} MCM (Partridge) ({1}) + Bare copper {2} mm² ({3})
+686	Test: Without logic selectivity and without {0} (phase-to-ground)
+687	GOOSE {0} = {1}: {2} releases {3} (logic selectivity).
+688	The thesis tested four {0} relays with the Conprove {1} test set.
+689	The spreadsheet neutral dials match the table.
+690	Hover to read the times and use ⤢ to enlarge.
+691	"Insert fault": click the start of {0} and press ▶.
+692	{0} blocks AQZ_MT; {1} blocks {2}; {3} blocks {4}
+693	{0}: dead time of {1} s until reclosing {2} of {3}.
+694	AQZ_MT: TRIP by {0} (phase, inverse time) (I = {1} A).
+695	{0} delay of {1} equal to the tested relay ({2} s).
+696	operated by element {0} (neutral, time-delayed) in {1} s.
+697	In Base faults, click "Fault in {0}" and press ▶.
+698	Run a test in Tutorials, Laboratory tests.
+699	Three-phase fault injected with the test set Manual program.
+700	IEC MI, dial {0}, pickup {1} A; {2} at {3} A with {4} ms
+701	IEC NI, dial {0}, pickup {1} A; {2} at {3} A with {4} ms
+702	Island {0} ({1} A): no tie switch available.
+703	The tests between {0} and {1} use the laboratory value.
+704	{0}: TRIP by backup {1} (+ adder) (I = {2} A).
+705	AQZ_MT: TRIP by {0} (phase, definite time) (I = {1} A).
+706	operated by element {0} (neutral, time-delayed) in {1} ms.
+707	Maximum short circuit and load per relay (CT sizing)
+708	Uncoordinated: margin smaller than the breaker opening time.
+709	Laboratory test: Same scheme without the {0} trip.
+710	GOOSE {0} = {1}: {2} blocks {3} (logic selectivity).
+711	Times shown in the panels are always those of the study.
+712	{0}: the breaker did not open (simulated breaker failure).
+713	The thesis settings table prints "{0}" for this group.
+714	When run, the site goes back to the diagram and opens the result.
+715	AQZ_MT: TRIP by remote trip via {0} (GOOSE) (I = {1} A).
+716	ACSR {0} MCM (Partridge) ({1}) + ACSR {2} AWG (Poppy) ({3})
+717	Laboratory test: Reclosing of one IED ({0} = {1}).
+718	Laboratory test: Reclosing of one IED (AQZ = {0}).
+719	GOOSE {0} = {1}: {2} releases AQZ_MT (logic selectivity).
+720	Isolation: FLISR opens the switches that bound that zone.
+721	Names used in the thesis: AQZ_MT = {0}, AQZ = {1} = {2} = {3}.
+722	Drawing sheet of the normal crossarm {0} with the phase spacing
+723	{0}: reclosing {1}; next operation with {2} enabled.
+724	Single group (spreadsheet and line recloser criterion)
+725	Test: SL blocking {0} and {1} + backup ({2} ms) + {3}
+726	Fault just after {0} ({1}) with the breaker of {2} failing to open.
+727	GOOSE {0} = {1}: {2} blocks AQZ_MT (logic selectivity).
+728	Feeder outlet ({0}) and main bus protection ({1}).
+729	{0} clears the fault by the phase MI curve ({1} kA, M = {2}).
+730	Click another element of the diagram to see its data.
+731	Normal crossarm {0}: drawing with the spacing between conductors
+732	Laboratory test: Reclosing of two IEDs (AQZ + {0}).
+733	Instant {0} s · load supplied {1} A · not supplied {2} A.
+734	For this tour, a three-phase fault was placed in {0}.
+735	Press ▶ (or the space bar) to start the simulation.
+736	Laboratory test: Logic selectivity + {0} (three-phase).
+737	IEC {0} and IEC {1} (GOOSE); IEC {2} (inverse-time curves).
+738	The value on each link is the dead time before each reclosing.
+739	Laboratory test: Logic selectivity + {0} (phase-to-ground).
+740	ESB, AGF and {0} checked against the author's calculation spreadsheet.
+741	This simulation has no fault (substation loss or switching).
+742	Informative: the thesis restoration criterion is ampacity.
+743	Self-healing is off in this simulation (Settings).
+744	If the full transfer does not fit, the de-energized area is split.
+745	"Measured" comes from the {0} test set reports (GOOSE instants).
+746	{0}: {1} operated (current of {2} A persists {3} ms after the trip).
+747	{0}: successful reclosing; attempt counter reset.
+748	The Aquiraz substation ({0} kV) has four feeders with {1} sections.
+749	AQZ_MT clears the fault by the phase NI curve ({0} kA, M = {1}).
+750	Click a row to take the animation to the sending instant.
+751	Detailed methodology and validation: documentacao/ folder of the repository.
+752	In the simulator, it is the trip plus the {0} ms breaker opening time.
+753	Fault located in zone {0} (last pickup indicator: {1}).
+754	GOOSE {0} = {1}: {2} sends a breaker failure trip to {3}.
+755	Instant shown: {0} s · {1} A supplied · {2} A not supplied.
+756	The line reclosers with dial {0} are already at the relay minimum.
+757	{0}: TRIP by {1} (phase, inverse time) (I = {2} A, {3} = {4} A).
+758	It opens when a fault is chosen and can be collapsed with the arrow.
+759	Two relays in series opening together indicate a lack of selectivity.
+760	Drawing sheet of the compact line spacer with the phase spacing
+761	Estimated minimum voltage: {0} pu (PF {1}; substation buses at {2} pu).
+762	{0}: TRIP by {1} (phase, definite time) (I = {2} A, {3} = {4} A).
+763	{0}: reclosing {1}; next operation time-delayed ({2} blocked).
+764	{0}: TRIP by {1} (neutral, inverse time) (I = {2} A, {3} = {4} A).
+765	Laboratory test: Logic selectivity only, without {0} (three-phase).
+766	GOOSE {0} = {1}: {2} sends a breaker failure trip to AQZ_MT.
+767	Both reclosers operate by the instantaneous element (lack of selectivity).
+768	(operated without selectivity; the fault is already isolated): restores {0} A
+769	{0} trips without opening; {1} ms later {2} opens {3} by remote trip.
+770	{0}: no upstream protection is modeled to receive the remote trip.
+771	{0}: TRIP by {1} (neutral, definite time) (I = {2} A, {3} = {4} A).
+772	Laboratory test: Logic selectivity only, without {0} (phase-to-ground).
+773	Compact line spacer: drawing with the spacing between conductors
+774	Logic selectivity, {0} and bus instantaneous by GOOSE messages.
+775	Coordination by time only; bus protection instantaneous blocked.
+776	Laboratory test: Without logic selectivity and without {0} (three-phase).
+777	Diamond spacer (Enel): drawing with the spacing between conductors
+778	Close {0}: island {1} ({2} A) feasible, smallest ampacity spare {3} A.
+779	Feeders in the maximum-reach configuration, conventional scheme.
+780	Four feeders leave the bus, each with a recloser at the outlet.
+781	Laboratory test: Without logic selectivity and without {0} (phase-to-ground).
+782	The insulators are {0} to the left of the pole and {1} and {2} to the right.
+783	{0} has {1} = {2} (three instantaneous operations) and a dead time of {3} s.
+784	Feeders in the maximum-reach configuration, custom scheme.
+785	Each test can be reproduced here and compared with what was measured.
+786	This is the configuration of the tested relay, which made three reclosings in the test.
+787	Edit {0} · Single group (spreadsheet and line recloser criterion)
+788	FLISR isolates the bus without a source and transfers {0} and {1} to the AQZ SS.
+789	{0}: settings group "Group {1}, fed by {2} ({3} side)" activated.
+790	Extra set active: CT ratio and reference currents are those of the base.
+791	For this reason the test is simulated with the neutral elements out of service.
+792	Protection operates in milliseconds and dead times last the real {0} s.
+793	Simulator base: the topology and settings of the thesis protection study.
+794	Click a recloser to lock its breaker and then insert a fault.
+795	No thesis result uses "{0}" for this group; the simulator uses "{1}".
+796	CSV tables open in spreadsheets; the figures are in SVG (vector) and PNG.
+797	The specification applies to Enel Ceará, Goiás, Rio de Janeiro and São Paulo.
+798	Automatic: imperial units in English and the study units in the other languages.
+799	In the conventional scheme the bus protection instantaneous is blocked.
+800	Tables, coordination charts, timing diagram and single-line diagram in a .zip
+801	Real time: the animation runs in study time ({0} = {1} s per second).
+802	Reference values from the study, compared with what the simulator calculates.
+803	, {0} below the margin criterion and {1} relay(s) below the minimum multiple.
+804	{0} does not open (breaker failure): zone {1} joins the faulted area.
+805	Maximum load: highest current through the relay in the maximum-reach configurations.
+806	Section color: substation supplying it (blue AQZ, purple ESB, orange AGF).
+807	Laboratory test: SL blocking {0} and {1} + backup ({2} ms) + {3}.
+808	Close {0}: island {1} ({2} A) infeasible: {3} with {4} A > ampacity of {5} A.
+809	Manual insertion: three-phase fault at the start of {0} (just after {1}) and ▶.
+810	The neutral and reclosing of {0} follow the line recloser criterion.
+811	Aquiraz distribution system, topology studied in the thesis (Rodrigues, {0})
+812	Dashed arcs: GOOSE messages (light blue for block, pink for {0}).
+813	How the network, protection and self-healing work, and how to use the simulator.
+814	Data: RODRIGUES ({0}), network protection study and laboratory tests.
+815	Test recorded in the test set reports but not detailed in the thesis text.
+816	Permanent fault just after {0}, with AQZ in {1} (openings {2}) and {3} in {4}.
+817	The next button goes straight to the end and the circular arrow returns to normal operation.
+818	To simulate the loss of this substation, use Manual insertion, Operate switches.
+819	ACSR {0} MCM (Partridge) ({1}) + Spacer {2} mm² ({3}) + Bare copper {4} mm² ({5})
+821	Fault located in zone SE AQZ {0} kV (last pickup indicator: AQZ_MT).
+822	Temporary fault extinguished: the section was de-energized during the dead time.
+823	Relay without a setting in the study table; values from the author's calculation spreadsheet
+824	Download CSV creates a spreadsheet with the summary, the fault point currents and the events.
+825	With logic selectivity, the upstream {0} is considered blocked by GOOSE.
+826	Phases in the side and bottom cradles; the top hook holds the messenger.
+827	In the conventional scheme the {0} of the main bus protection ({1}) is blocked.
+828	Click a section, recloser or bus in the diagram to see its data.
+829	Close {0}: island {1} ({2} A) infeasible: minimum voltage of {3} pu below {4} pu.
+830	The simulator uses the final study settings and the spreadsheet, which agree with each other.
+831	In the field, with {0} connected, the dead time counts from the breaker opening.
 
-72	{0} (A)
-95	{0} dial
-137	Dial (TD)
-152	trip (ms)
-239	{0} pickup (A)
-250	GOOSE datasets
-259	Spacer {0} mm²
-265	{0} equivalent
-363	ACSR {0} AWG (Poppy)
-887	Protection cleared the fault without leaving a healthy section de-energized, or the fault was temporary.
-888	The AGF SS cannot take {0} and {1} together ({2} would reach {3} A, above the {4} A of the cable).
-889	The simulation stays paused at t = {0} until you press play (or the space bar).
-890	When off, the diagram shows only the substation colors, without numbers or animation.
-891	t = TD · (β / (M^α − {0}) + L), with M limited to {1} as in the rest of the simulator.
-892	Self-healing transfers the sections to the Aquiraz substation as far as ampacity allows.
-893	Without remote trip, AQZ_MT (with the instantaneous blocked) clears the fault by the NI curve.
-894	Zone {0} ({1} A) stays off: no feasible alternative without violating limits.
-895	{0} does not open (breaker failure): zone SE AQZ {1} kV joins the faulted area.
-896	{0} ({1} in the test) fed by {2}, fault just after {3} with the breaker failing to open.
-897	With loss of the block messages, the relay inhibits its own {0} and operates by the {1} curve.
-898	The relay that picks up sends a pickup GOOSE and blocks the instantaneous of the upstream relay.
-899	Results (.zip) gathers tables, coordination charts, timing diagram and single-line diagram.
-900	{0} has two settings groups depending on the side feeding it; the table shows the first one.
-901	The drawing sheets place the phases by Dab, Dac and Dbc, which are the values used in the GMD.
-902	Each test uses its own configuration, without changing what was chosen in Settings.
-904	Fault with a contact resistance of {0} Ω: only the neutral elements see the current.
-905	Permanent fault just after {0} (fed by {1}), with the other relays out of service.
-906	Location: the fault is between the last relay that picked up and the next downstream recloser.
-907	The drawing sheets above redraw these figures with the dimensions used to calculate the impedances.
-908	So each level has one reclosing fewer than the previous one, as the author's criterion requires.
-909	Source: thesis by Rodrigues ({0}), adapted from the Coelce structure standard (now Enel CE).
-910	Instantaneous blocked (in the conventional scheme the {0} of the bus protection is blocked).
-911	If the current persists for BFD after the trip, the relay sends a trip GOOSE to the upstream relay.
-912	opens {0}, opens {1}, opens {2}, opens {3}, closes {4}, closes {5}, closes {6}, opens {7}, closes {8}
-913	Click any point of a section (or the Aquiraz substation bus) to apply the fault.
-914	Base faults: "ESB SS loss" (or Manual insertion, Operate switches, click the substation bus).
-915	panel that opens when a fault is chosen: Step by step, Fault information and Network section.
-916	Feeders in the maximum-reach configuration, IEC {0} scheme (logic selectivity + {1}).
-917	This way the instantaneous can stay enabled at every level without two relays opening together.
-918	IEEE moderately inverse with the IEEE {0} coefficients (the thesis prints α = {1} and L = {2}).
-919	resumo.json holds the same data in a format for programs, with the original event text.
-920	AGF SS bus without a source: its breakers are opened so that it is not re-energized by the network.
-921	ESB SS bus without a source: its breakers are opened so that it is not re-energized by the network.
-922	No relay operated: the fault current stayed below the pickups or the section was de-energized.
-923	In the single-phase tests the test set injected only the phases ({0} to {1} in one relay, {2} to {3} in the other).
-924	On line reclosers the notation counts openings: "{0}" means three openings by the instantaneous element.
-925	Conventional (time only) or IEC {0} (logic selectivity, {1} and bus instantaneous by GOOSE).
-926	Click a recloser to open or close it, or a substation bus to take it out of service.
-927	Fault point currents, settings of the relay that operated and the time × current curve with the operating point.
-928	Maximum short circuit: the larger of {0} and SLG at the relay bus, among all sources that can feed it.
-929	Phase-to-ground fault just after {0}: {1} A in AQZ (CT ratio {2}) and {3} A in {4} (CT ratio {5}), about {6} kA.
-930	The single-line diagram shows the end of the simulation. Times are those of the study (thesis by Rodrigues, {0}).
-931	The recloser opens, waits for the dead time and closes again; if the fault persists, it repeats until lockout.
-932	Data sources, assumptions where the sources do not give the value, and discrepancies found.
-933	{0} recloses three times and locks out; FLISR opens {1} and closes {2}, and {3} is now supplied by the ESB SS.
-934	The exchanged messages are in Technical information, GOOSE button; the datasets are in Tutorials.
-935	When the attempts are exhausted, the recloser locks out and closes only by command or by self-healing.
-936	Permanent fault just after {0}, with the other relays out of service, as in the isolated test-set test.
-937	{0} and {1}: the same elements applied to the residual current ({2}), which only appears in ground faults.
-938	SE AQZ {0} kV bus without a source: its breakers are opened so that it is not re-energized by the network.
-939	At {0} the animation slows down in the protection milliseconds and speeds up in the reclosing dead times.
-940	Reclose {0} (operated without selectivity; the fault is already isolated): restores {1} A (minimum spare {2} A)
-941	Language, length units (metric or imperial), interface and diagram font size.
-942	On line reclosers the notation counts openings ("{0}" = three openings, {1} = {2} in the {3} test).
-943	The section color shows the substation feeding it: blue (Aquiraz), purple (Eusébio) and orange (Água Fria).
-944	The solution proposed in the thesis extends the block to {0} and adds a backup {1} delayed by {2} ms more.
-945	Instantaneous elements enabled in both relays without blocking: both open and the fault leaves the whole bus off.
-946	Each recloser has a {0} relay with instantaneous ({1}) and time-delayed ({2}) elements, for phase and neutral.
-947	With a fault in {0}, the Água Fria substation cannot take {1} and {2} together: {3} would reach {4} A, above the {5} A of the cable.
-948	FLISR decides {0} s after the lockout and performs one switching operation per second (adjustable in Settings).
-949	Times in ms for fault clearing and in s for reclosing and restoration; zero is the fault inception.
-950	Choose three-phase, phase-to-phase, phase-to-ground or minimum phase-to-ground, the fault resistance and whether it is temporary.
-951	The thesis text cites {0} ms; the report of this test records {1} ms ({2} ms is the value of the previous test).
-952	Solution proposed in the thesis: {0} is also blocked and a backup {1} with an adder covers the failure of {2}.
-953	protection scheme, self-healing, section currents, settings set, IEC {0} functions and parameters.
-954	GOOSE with fixed latency ({0} ms, class {1} of IEC {2}); breakers with fixed interrupting time ({3} ms).
-955	Margin = upstream time − downstream time, with the fault at the downstream relay bus and at the end of its zone.
-956	{0} are supplied by the Eusébio substation ({1}), {2} and {3} also by the Eusébio substation ({4}) and {5} by the Água Fria substation ({6}).
-957	Currents in primary amperes; in the overcurrent tests, in secondary amperes, as on the test set.
-958	Thesis criterion: {0} s between the main bus protection and the feeders and {1} s along the feeders.
-959	This is the test that shows the neutral did not take part: the {0} of {1} ({2} A, dial {3}) would operate in about {4} ms.
-960	{0} (instantaneous): operates in definite time (with a small adjustable delay) when the current exceeds the setting.
-961	Source: Enel, Technical Specification no. {0}, Spacers for Compact Lines (PM-Br {1}), version {2}, figure {3}.
-962	On substation reclosers, "{0}" means three reclosings: one with the instantaneous enabled and two time-delayed.
-963	The relay that sees the fault sends a block message to the upstream relay, which holds back its own instantaneous.
-964	AQZ SS transformers bus without a source: its breakers are opened so that it is not re-energized by the network.
-965	Injected current: {0} A in both relays (CT ratio {1}), that is, {2} A, the three-phase short circuit at bus {3} calculated in the thesis.
-966	{0} fed by {1} (group {2}): the thesis settings table prints "{3}" (no reclosing), the same as group {4}.
-967	The theory is here: network, {0} protection, reclosing, IEC {1}, self-healing, laboratory tests, data and sources.
-968	Each level has one reclosing fewer than the previous one, and the dead time grows {0} s per level ({1} s at the substation).
-969	Didactic: slow motion in the protection milliseconds, fast forward in the dead times and a short pause at each event.
-970	The laboratory {0} ({1} in the field, group {2}) was tested with {3} = {4} s, against {5} s in the thesis settings table.
-971	Relays in series must operate in order: the one closest to the fault opens first and the upstream one operates only if it fails.
-972	Close {0}: island {1} ({2} A) infeasible: {3} with {4} A > ampacity of {5} A; minimum voltage of {6} pu below {7} pu.
-973	Cycle: substation reclosers count reclosings ({0} = openings {1}); line reclosers count openings ({2} = three openings).
-974	CT sizing: on the AQZ SS feeders, Isc/SF = {0} A exceeds the primary of the chosen CT ({1} A) by {2}.
-975	Same scheme as test (a) with a phase-to-ground fault: {0} A in AQZ_MT (CT ratio {1}) and {2} A in AQZ (CT ratio {3}), about {4} kA.
-976	Tests performed in the laboratory with four {0} relays and the Conprove {1} test set, using the settings of feeder {2}.
-977	The official drawing of crossarm {0} (drawing {1} of standard PE-C {2} of Enel CE) is not published on the utility's website.
-978	The main bus protection ({0}) clears the fault; FLISR opens the four feeders and restores what the ampacity allows.
-980	After protection locks out, the automatic restoration system (FLISR) recloses as much load as possible without the faulted part.
-981	The didactic pace puts protection in slow motion and speeds up the dead times; Settings also has a real-time mode.
-982	The relays exchange GOOSE messages over the Ethernet network in a few milliseconds, which enables distributed protection functions.
-983	Field settings attached to the thesis: the "Setting {0} (s)" column holds currents in amperes (e.g. {1} and {2}), not times.
-984	Choose a fault, start the simulation and follow protection and self-healing on the diagram and in the technical information panel.
-985	Equivalent impedances of the ESB and AGF substations taken from the ANAFAS report attached to the thesis, for the calculations with restoration.
-986	If the block messages stop arriving, the relay that receives them inhibits its own instantaneous and operates by the {0} curve.
-987	Simulated curve in blue, {0} and {1} pickups in dashed green; measured points in green (pass) or red (fail).
-988	In the settings table, "spreadsheet" marks a relay set by the author's calculation spreadsheet and "edited" a relay changed by the user.
-989	Numbers under the section: length and, with currents on, the current; the moving dotted line shows the direction of flow.
-990	The thesis adopted crossarm {0} to calculate the impedances of all bare cables, as it is the predominant structure in this rural network.
-991	The thesis text states that all operations were within the margin; the thesis's own result tables do not confirm this.
-992	Close {0}: island {1} ({2} A) infeasible: {3} with {4} A > ampacity of {5} A; load of {6} A at {7} above the phase pickup ({8} A).
-994	The study criterion requires {0} s of margin between relays along the feeder and {1} s between the bus protection and the feeders.
-995	Conductor, loading, backup, impedances and the structure drawing (crossarm {0} or compact line spacer) with the thesis dimensions.
-996	No backup switching: there was no healthy section off to restore, or no transfer fit without violating ampacity or pickup.
-997	Solution proposed in the thesis: the block extends to {0} and a backup {1} with a {2} s adder ensures protection if {3} fails.
-998	Restoration example from the study: {0} recloses three times and locks out; FLISR opens {1} and closes {2}, and {3} is now supplied by the ESB SS.
-999	Short circuit by symmetrical components with accumulated series impedances (radial network), base {0} MVA / {1} kV, pre-fault voltage {2} pu.
-1000	The simulated values use the engine equations (IEC curve and definite time with {0} ms processing) and the secondary settings of the tested relay.
-1001	The remote trip by {0} does not arrive (GOOSE loss in the simulator; {1} off in the test): {2} opens by the backup {3}, with a longer delay.
-1002	Restoration: closes the normally open reclosers that return the most load without exceeding cable ampacity or relay pickup.
-1003	Reclosing per attempt: "I" enables {0} in the operation; on substation reclosers the cycle counts reclosings, on line reclosers it counts openings.
-1004	If the current continues {0} ms after the trip (stuck breaker), the relay sends a remote trip to the upstream relay, which opens in its place.
-1005	Each stage lights up with the animation: fault, detection, reclosing cycle (serpentine, with the dead times), isolation and restoration.
-1006	Export the diagram as PNG, open Mário Sérgio's thesis, change the language, switch light or dark theme and reopen this tour with the ? button.
-1007	Fault just after {0} with the breaker of {1} failing to open. {2} blocks the AQZ_MT instantaneous by GOOSE and, {3} ms after the trip, sends a trip by {4}.
-1008	Manual insertion (start) to create any fault, Base faults with ready-made cases, Settings, and Tutorials with the theory and the study data.
-1009	Main bus protection ({0}) modeled as a single equivalent that sees the whole fault current of the AQZ SS, as in the thesis calculations.
-1010	The thesis network diagram gives {0} = {1}, but the cable composition of the section adds up to {2} ({3} + {4}), a value consistent with the published impedance.
-1011	According to the test records, both open on the first and second faults; on the third AQZ already has {0} blocked and only {1} opens, until lockout.
-1012	Logical nodes: PIOC (instantaneous overcurrent), PTOC (time overcurrent), RBRF (breaker failure), PTRC (trip conditioning), GGIO (generic I/O).
-1013	Load of {0} and {1}: the thesis load table gives only the total of the three sections ({2} A); it was split in proportion to length.
-1014	{0} (time-delayed): operates with time inverse to the current, t = TD · (β / (M^α − {1}) + L), where M = I / Ipickup is the pickup multiple, limited to {2}.
-1015	See where to click to insert faults, follow protection and reclosing, compare the conventional scheme with IEC {0} and export the results.
-1016	In the maximum-reach diagram of feeder {0}, the thesis gives {1} = {2} A at bus {3}; the short-circuit table and the √{4}·{5} ratio give {6} A.
-1017	The tested {0} ({1} in the field, group {2}) has {3} = {4}: two openings and a dead time of {5} s, as the author's criterion requires for line reclosers.
-1018	The field setting order (OAP {0}) uses the same notation "{1}" for three openings (dead times {2} s), and the field settings were read that way.
-1019	IEC curves (NI, MI, EI) with the multiple limited to {0}; definite-time {1} elements; {2} integrated over time (induction disk) with instantaneous reset.
-1020	Insert fault (click the point of the section), Operate switches (reclosers and substation loss) and Breaker failure (locks a recloser before the fault).
-1021	The settings of {0} and most thesis tables refer to the maximum-reach configurations, in which the line reclosers are fed by the AQZ SS.
-1022	{0}: pickup (A) / dial and curve; {1}: pickup (A) / delay (ms). "spreadsheet": relay without a setting in the study table, set by the author's calculation spreadsheet.
-1023	The spacer figure in the thesis is schematic: the {0} and {1} dimensions to the messenger do not match {2} and {3} between phases (they would give about {4} from A to C).
-1025	Cable impedances were calculated with the arrangement of the Coelce standard structures: normal crossarm {0} for bare cables and spacer for the compact line.
-1026	In the maximum-reach diagram of feeder {0}, the thesis gives IccFTm = {1} A at bus {2}; the short-circuit table gives {3} A, the value the simulator reproduces.
-1027	Logic selectivity messages unavailable: by message quality supervision, the relays that receive them have {0} blocked and operate by the {1} curve.
-1028	For sensitivity, the phase pickup must be seen with a multiple of at least {0} for the phase-to-phase fault at the remote bus, and the neutral pickup with {1} for the phase-to-ground fault.
-1029	Aquiraz substation (AQZ, {0} kV), four radial feeders with {1} sections and normally open ties with the Eusébio (ESB) and Água Fria (AGF) substations.
-1030	The tests use the settings of the tested relay when they differ from the study and a processing time of {0} ms in the {1} elements and in {2}, calibrated on these reports.
-1031	Close {0}: island {1} ({2} A) infeasible: {3} with {4} A > ampacity of {5} A; {6} with {7} A > ampacity of {8} A; load of {9} A at {10} above the phase pickup ({11} A).
-1032	Bus short circuits of each feeder in the maximum-reach configuration (each feeder extended to the farthest point it can supply), calculated by the simulator.
-1033	The measured {0} trip ({1} ms) is about {2} ms slower than in the three-phase test because the current is only {3} above the {4} pickup; the simulator does not model this dependence.
-1034	The AQZ SS receives {0} kV from the Aquiraz II Regional substation (CHESF) and has two {1} MVA transformers that feed the {2} kV bus, protected by the main bus relay ({3}).
-1035	Insert fault, Operate switches (open and close reclosers or take a substation out of service) and Breaker failure (locks a recloser before the fault, to test {0}).
-1036	FLISR: location by the most downstream relay that picked up, zone isolation and restoration by the alternative that returns the most load without violating ampacity or phase pickup.
-1037	It leaves the distances between cradles to the manufacturer, respecting the creepage distances, so it does not replace the thesis dimensions in the impedance calculation.
-1038	The ProteCAD files in the thesis folder ({0}) hold an earlier iteration of the study, with line settings different from the final ones (e.g. {1} with {2} A and {3} with {4} A).
-1039	¹ In the report, clearing is the start of the test set post-fault state, which advances {0} ms (programmed delay) after receiving the trip GOOSE; reception adds {1} to {2} ms.
-1040	In {0} the {1} elements measure the IN channel, which received no current: the measured times are consistent only with the phase elements (with neutral, {2} would open by {3} in about {4} ms).
-1041	Along the lines, normally closed reclosers (RS) split the feeder into sections, and normally open reclosers (RL) tie the feeder to another substation for backup.
-1042	Calculation spreadsheet: the neutral pickups of the line reclosers ({0} A, {1} A, {2} A) follow an earlier criterion; the thesis settings table and the tested relays use {3} to {4} A.
-1043	Feeder relays up to the farthest point it can supply (maximum-reach configuration), with the active set settings and the group matching the feeding direction.
-1044	In the laboratory the {0} contact was not wired ({1} = {2}) and the dead time only started counting at the end of the trip pulse (TDURD = {3} s); so the reclosing came about {4} s after the setting.
-1045	{0} delays: {1} s on the AQZ SS feeders (setting order OAP {2}) and those of the study on the line reclosers, because the field settings do not give them. {3} and {4} keep the base settings.
-1046	Calculation spreadsheet, "SE AQZ" sheet: {0} of the main bus protection at {1} A and {2} A and {3} dial at {4}; the thesis settings table and the tested relay use {5} A ({6} of the phase-to-phase fault) and dial {7}.
-1047	On substation reclosers the thesis counts reclosings: "{0}" is "one instantaneous reclosing and two time-delayed", with {1} blocked from the second reclosing on, that is, openings {2} and {3} ({4} = {5}).
-1048	The {0} pickup measured with a ramp was {1} to {2} above the setting in all relays, and "Fail" in {3} and {4}: with rising current, the ramp records the instant of the time-delayed trip, not of the pickup.
-1049	The thesis text says AQZ "no longer operated during the subsequent faults", but the GOOSE table of the test records an AQZ trip on the second fault too ({0} at {1} s), consistent with {2} enabled in {3} and {4}.
-1050	The author's criterion for line reclosers (one opening fewer than {0}, which has {1}), the tested relay ({2} = {3}; two openings and a dead time of {4} s in the reclosing test) and the field settings give "{5}".
-1051	The definite-time "Fail" points ({0} and {1}) fell outside the ±{2} window configured on the test set because it does not account for relay processing ({3} to {4} ms beyond the setting, the same effect measured in the GOOSE tests).
-1052	Thesis cycle {0} (one instantaneous reclosing and two time-delayed, substation recloser criterion), implemented in {1} with {2} = {3} and torque control "AND ({4} OR {5})": {6} enabled in the first two openings and three reclosings.
-1053	Minimum multiple: {0} for phase (phase-to-phase fault) and {1} for neutral (phase-to-ground fault) at the first remote bus. {2} at the bus: curve time for a three-phase fault at the relay's own bus, in ms; the target is {3} ms on substation reclosers and {4} ms along the feeder.
-1054	Relays without a setting in this study ({0} and {1} of the ESB SS, {2} of the AGF SS and {3}) use the author's calculations in the thesis spreadsheet: "SE ESB" and "SE AGF" sheets ({4} and cycle {5} with a dead time of {6} s, the same criterion as substation reclosers) and "Dimensionamento TC e TP" (CT ratio).
-1055	Source: {0}
-1056	Loss of {0}.
-1057	Loss of {0}: bus de-energized.
-1058	Choose or insert a fault to see this result.
-1059	Permanent {0} fault at bus J: I = {1} A, fed by {2}.
-1060	Permanent {0} fault at bus {1}: I = {2} A, fed by {3}.
-1061	Permanent {0} fault at bus SE AGF: I = {1} A, fed by {2}.
-1062	Permanent {0} fault at bus SE ESB: I = {1} A, fed by {2}.
-1063	Permanent {0} fault at bus SE AQZ {1} kV: I = {2} A, fed by {3}.
-1064	Permanent {0} fault in section {1} ({2} of its length): I = {3} A, fed by {4}.
-1065	Temporary {0} fault in section {1} ({2} of its length): I = {3} A, fed by {4}.
-1066	{0} fault in section {1} ({2} of its length): section de-energized, no fault current.
-1067	Permanent {0} fault at bus AQZ SS transformers: I = {1} A, fed by {2}.
-1068	Permanent {0} fault in section {1} ({2} of its length): I = {3} A ({4} = {5} A), fed by {6}.
+70	{0} (A)
+93	{0} dial
+131	Dial (TD)
+146	trip (ms)
+226	{0} pickup (A)
+236	GOOSE datasets
+244	Spacer {0} mm²
+250	{0} equivalent
+340	ACSR {0} AWG (Poppy)
+832	Protection cleared the fault without leaving a healthy section de-energized, or the fault was temporary.
+833	The AGF SS cannot take {0} and {1} together ({2} would reach {3} A, above the {4} A of the cable).
+834	The simulation stays paused at t = {0} until you press play (or the space bar).
+835	When off, the diagram shows only the substation colors, without numbers or animation.
+836	t = TD · (β / (M^α − {0}) + L), with M limited to {1} as in the rest of the simulator.
+837	Self-healing transfers the sections to the Aquiraz substation as far as ampacity allows.
+838	Without remote trip, AQZ_MT (with the instantaneous blocked) clears the fault by the NI curve.
+839	Zone {0} ({1} A) stays off: no feasible alternative without violating limits.
+840	{0} does not open (breaker failure): zone SE AQZ {1} kV joins the faulted area.
+841	{0} ({1} in the test) fed by {2}, fault just after {3} with the breaker failing to open.
+842	With loss of the block messages, the relay inhibits its own {0} and operates by the {1} curve.
+843	The relay that picks up sends a pickup GOOSE and blocks the instantaneous of the upstream relay.
+844	Results (.zip) gathers tables, coordination charts, timing diagram and single-line diagram.
+845	{0} has two settings groups depending on the side feeding it; the table shows the first one.
+846	The drawing sheets place the phases by Dab, Dac and Dbc, which are the values used in the GMD.
+847	Each test uses its own configuration, without changing what was chosen in Settings.
+849	Fault with a contact resistance of {0} Ω: only the neutral elements see the current.
+850	Permanent fault just after {0} (fed by {1}), with the other relays out of service.
+851	Location: the fault is between the last relay that picked up and the next downstream recloser.
+852	The drawing sheets above redraw these figures with the dimensions used to calculate the impedances.
+853	So each level has one reclosing fewer than the previous one, as the author's criterion requires.
+854	Source: thesis by Rodrigues ({0}), adapted from the Coelce structure standard (now Enel CE).
+855	If the current persists for BFD after the trip, the relay sends a trip GOOSE to the upstream relay.
+856	Click any point of a section (or the Aquiraz substation bus) to apply the fault.
+857	Base faults: "ESB SS loss" (or Manual insertion, Operate switches, click the substation bus).
+858	panel that opens when a fault is chosen: Step by step, Fault information and Network section.
+859	Feeders in the maximum-reach configuration, IEC {0} scheme (logic selectivity + {1}).
+860	This way the instantaneous can stay enabled at every level without two relays opening together.
+861	IEEE moderately inverse with the IEEE {0} coefficients (the thesis prints α = {1} and L = {2}).
+862	resumo.json holds the same data in a format for programs, with the original event text.
+863	AGF SS bus without a source: its breakers are opened so that it is not re-energized by the network.
+864	ESB SS bus without a source: its breakers are opened so that it is not re-energized by the network.
+865	No relay operated: the fault current stayed below the pickups or the section was de-energized.
+866	In the single-phase tests the test set injected only the phases ({0} to {1} in one relay, {2} to {3} in the other).
+867	On line reclosers the notation counts openings: "{0}" means three openings by the instantaneous element.
+868	Conventional (time only) or IEC {0} (logic selectivity, {1} and bus instantaneous by GOOSE).
+869	Click a recloser to open or close it, or a substation bus to take it out of service.
+870	Maximum short circuit: the larger of {0} and SLG at the relay bus, among all sources that can feed it.
+871	Phase-to-ground fault just after {0}: {1} A in AQZ (CT ratio {2}) and {3} A in {4} (CT ratio {5}), about {6} kA.
+872	The single-line diagram shows the end of the simulation. Times are those of the study (thesis by Rodrigues, {0}).
+873	The recloser opens, waits for the dead time and closes again; if the fault persists, it repeats until lockout.
+874	Data sources, assumptions where the sources do not give the value, and discrepancies found.
+875	{0} recloses three times and locks out; FLISR opens {1} and closes {2}, and {3} is now supplied by the ESB SS.
+876	The exchanged messages are in Technical information, GOOSE button; the datasets are in Tutorials.
+877	When the attempts are exhausted, the recloser locks out and closes only by command or by self-healing.
+878	Permanent fault just after {0}, with the other relays out of service, as in the isolated test-set test.
+879	{0} and {1}: the same elements applied to the residual current ({2}), which only appears in ground faults.
+880	SE AQZ {0} kV bus without a source: its breakers are opened so that it is not re-energized by the network.
+881	At {0} the animation slows down in the protection milliseconds and speeds up in the reclosing dead times.
+882	Reclose {0} (operated without selectivity; the fault is already isolated): restores {1} A (minimum spare {2} A)
+883	Language, length units (metric or imperial), interface and diagram font size.
+884	On line reclosers the notation counts openings ("{0}" = three openings, {1} = {2} in the {3} test).
+885	The section color shows the substation feeding it: blue (Aquiraz), purple (Eusébio) and orange (Água Fria).
+886	The solution proposed in the thesis extends the block to {0} and adds a backup {1} delayed by {2} ms more.
+887	Instantaneous elements enabled in both relays without blocking: both open and the fault leaves the whole bus off.
+888	Each recloser has a {0} relay with instantaneous ({1}) and time-delayed ({2}) elements, for phase and neutral.
+889	With a fault in {0}, the Água Fria substation cannot take {1} and {2} together: {3} would reach {4} A, above the {5} A of the cable.
+890	FLISR decides {0} s after the lockout and performs one switching operation per second (adjustable in Settings).
+891	Times in ms for fault clearing and in s for reclosing and restoration; zero is the fault inception.
+892	Choose three-phase, phase-to-phase, phase-to-ground or minimum phase-to-ground, the fault resistance and whether it is temporary.
+893	The thesis text cites {0} ms; the report of this test records {1} ms ({2} ms is the value of the previous test).
+894	Solution proposed in the thesis: {0} is also blocked and a backup {1} with an adder covers the failure of {2}.
+895	protection scheme, self-healing, section currents, settings set, IEC {0} functions and parameters.
+896	GOOSE with fixed latency ({0} ms, class {1} of IEC {2}); breakers with fixed interrupting time ({3} ms).
+897	Margin = upstream time − downstream time, with the fault at the downstream relay bus and at the end of its zone.
+898	{0} are supplied by the Eusébio substation ({1}), {2} and {3} also by the Eusébio substation ({4}) and {5} by the Água Fria substation ({6}).
+899	Currents in primary amperes; in the overcurrent tests, in secondary amperes, as on the test set.
+900	Thesis criterion: {0} s between the main bus protection and the feeders and {1} s along the feeders.
+901	This is the test that shows the neutral did not take part: the {0} of {1} ({2} A, dial {3}) would operate in about {4} ms.
+902	{0} (instantaneous): operates in definite time (with a small adjustable delay) when the current exceeds the setting.
+903	Source: Enel, Technical Specification no. {0}, Spacers for Compact Lines (PM-Br {1}), version {2}, figure {3}.
+904	On substation reclosers, "{0}" means three reclosings: one with the instantaneous enabled and two time-delayed.
+905	The relay that sees the fault sends a block message to the upstream relay, which holds back its own instantaneous.
+906	AQZ SS transformers bus without a source: its breakers are opened so that it is not re-energized by the network.
+907	Injected current: {0} A in both relays (CT ratio {1}), that is, {2} A, the three-phase short circuit at bus {3} calculated in the thesis.
+908	{0} fed by {1} (group {2}): the thesis settings table prints "{3}" (no reclosing), the same as group {4}.
+909	The theory is here: network, {0} protection, reclosing, IEC {1}, self-healing, laboratory tests, data and sources.
+910	Each level has one reclosing fewer than the previous one, and the dead time grows {0} s per level ({1} s at the substation).
+911	Didactic: slow motion in the protection milliseconds, fast forward in the dead times and a short pause at each event.
+912	The laboratory {0} ({1} in the field, group {2}) was tested with {3} = {4} s, against {5} s in the thesis settings table.
+913	Relays in series must operate in order: the one closest to the fault opens first and the upstream one operates only if it fails.
+914	Close {0}: island {1} ({2} A) infeasible: {3} with {4} A > ampacity of {5} A; minimum voltage of {6} pu below {7} pu.
+915	Cycle: substation reclosers count reclosings ({0} = openings {1}); line reclosers count openings ({2} = three openings).
+916	CT sizing: on the AQZ SS feeders, Isc/SF = {0} A exceeds the primary of the chosen CT ({1} A) by {2}.
+917	Same scheme as test (a) with a phase-to-ground fault: {0} A in AQZ_MT (CT ratio {1}) and {2} A in AQZ (CT ratio {3}), about {4} kA.
+918	Tests performed in the laboratory with four {0} relays and the Conprove {1} test set, using the settings of feeder {2}.
+919	The official drawing of crossarm {0} (drawing {1} of standard PE-C {2} of Enel CE) is not published on the utility's website.
+920	The main bus protection ({0}) clears the fault; FLISR opens the four feeders and restores what the ampacity allows.
+922	After protection locks out, the automatic restoration system (FLISR) recloses as much load as possible without the faulted part.
+923	The didactic pace puts protection in slow motion and speeds up the dead times; Settings also has a real-time mode.
+924	The relays exchange GOOSE messages over the Ethernet network in a few milliseconds, which enables distributed protection functions.
+925	Field settings attached to the thesis: the "Setting {0} (s)" column holds currents in amperes (e.g. {1} and {2}), not times.
+926	Choose a fault, start the simulation and follow protection and self-healing on the diagram and in the technical information panel.
+927	Equivalent impedances of the ESB and AGF substations taken from the ANAFAS report attached to the thesis, for the calculations with restoration.
+928	If the block messages stop arriving, the relay that receives them inhibits its own instantaneous and operates by the {0} curve.
+929	Simulated curve in blue, {0} and {1} pickups in dashed green; measured points in green (pass) or red (fail).
+930	In the settings table, "spreadsheet" marks a relay set by the author's calculation spreadsheet and "edited" a relay changed by the user.
+931	Numbers under the section: length and, with currents on, the current; the moving dotted line shows the direction of flow.
+932	The thesis adopted crossarm {0} to calculate the impedances of all bare cables, as it is the predominant structure in this rural network.
+933	The thesis text states that all operations were within the margin; the thesis's own result tables do not confirm this.
+934	Close {0}: island {1} ({2} A) infeasible: {3} with {4} A > ampacity of {5} A; load of {6} A at {7} above the phase pickup ({8} A).
+936	The study criterion requires {0} s of margin between relays along the feeder and {1} s between the bus protection and the feeders.
+937	No backup switching: there was no healthy section off to restore, or no transfer fit without violating ampacity or pickup.
+938	Solution proposed in the thesis: the block extends to {0} and a backup {1} with a {2} s adder ensures protection if {3} fails.
+939	Restoration example from the study: {0} recloses three times and locks out; FLISR opens {1} and closes {2}, and {3} is now supplied by the ESB SS.
+940	Short circuit by symmetrical components with accumulated series impedances (radial network), base {0} MVA / {1} kV, pre-fault voltage {2} pu.
+941	The simulated values use the engine equations (IEC curve and definite time with {0} ms processing) and the secondary settings of the tested relay.
+942	The remote trip by {0} does not arrive (GOOSE loss in the simulator; {1} off in the test): {2} opens by the backup {3}, with a longer delay.
+943	Restoration: closes the normally open reclosers that return the most load without exceeding cable ampacity or relay pickup.
+944	Reclosing per attempt: "I" enables {0} in the operation; on substation reclosers the cycle counts reclosings, on line reclosers it counts openings.
+945	If the current continues {0} ms after the trip (stuck breaker), the relay sends a remote trip to the upstream relay, which opens in its place.
+946	Export the diagram as PNG, open Mário Sérgio's thesis, change the language, switch light or dark theme and reopen this tour with the ? button.
+947	Fault just after {0} with the breaker of {1} failing to open. {2} blocks the AQZ_MT instantaneous by GOOSE and, {3} ms after the trip, sends a trip by {4}.
+948	Manual insertion (start) to create any fault, Base faults with ready-made cases, Settings, and Tutorials with the theory and the study data.
+949	Main bus protection ({0}) modeled as a single equivalent that sees the whole fault current of the AQZ SS, as in the thesis calculations.
+950	The thesis network diagram gives {0} = {1}, but the cable composition of the section adds up to {2} ({3} + {4}), a value consistent with the published impedance.
+951	According to the test records, both open on the first and second faults; on the third AQZ already has {0} blocked and only {1} opens, until lockout.
+952	Logical nodes: PIOC (instantaneous overcurrent), PTOC (time overcurrent), RBRF (breaker failure), PTRC (trip conditioning), GGIO (generic I/O).
+953	Load of {0} and {1}: the thesis load table gives only the total of the three sections ({2} A); it was split in proportion to length.
+954	{0} (time-delayed): operates with time inverse to the current, t = TD · (β / (M^α − {1}) + L), where M = I / Ipickup is the pickup multiple, limited to {2}.
+955	See where to click to insert faults, follow protection and reclosing, compare the conventional scheme with IEC {0} and export the results.
+956	In the maximum-reach diagram of feeder {0}, the thesis gives {1} = {2} A at bus {3}; the short-circuit table and the √{4}·{5} ratio give {6} A.
+957	The tested {0} ({1} in the field, group {2}) has {3} = {4}: two openings and a dead time of {5} s, as the author's criterion requires for line reclosers.
+958	The field setting order (OAP {0}) uses the same notation "{1}" for three openings (dead times {2} s), and the field settings were read that way.
+959	IEC curves (NI, MI, EI) with the multiple limited to {0}; definite-time {1} elements; {2} integrated over time (induction disk) with instantaneous reset.
+960	Insert fault (click the point of the section), Operate switches (reclosers and substation loss) and Breaker failure (locks a recloser before the fault).
+961	The settings of {0} and most thesis tables refer to the maximum-reach configurations, in which the line reclosers are fed by the AQZ SS.
+962	{0}: pickup (A) / dial and curve; {1}: pickup (A) / delay (ms). "spreadsheet": relay without a setting in the study table, set by the author's calculation spreadsheet.
+963	The spacer figure in the thesis is schematic: the {0} and {1} dimensions to the messenger do not match {2} and {3} between phases (they would give about {4} from A to C).
+965	Cable impedances were calculated with the arrangement of the Coelce standard structures: normal crossarm {0} for bare cables and spacer for the compact line.
+966	In the maximum-reach diagram of feeder {0}, the thesis gives IccFTm = {1} A at bus {2}; the short-circuit table gives {3} A, the value the simulator reproduces.
+967	Logic selectivity messages unavailable: by message quality supervision, the relays that receive them have {0} blocked and operate by the {1} curve.
+968	For sensitivity, the phase pickup must be seen with a multiple of at least {0} for the phase-to-phase fault at the remote bus, and the neutral pickup with {1} for the phase-to-ground fault.
+969	Aquiraz substation (AQZ, {0} kV), four radial feeders with {1} sections and normally open ties with the Eusébio (ESB) and Água Fria (AGF) substations.
+970	The tests use the settings of the tested relay when they differ from the study and a processing time of {0} ms in the {1} elements and in {2}, calibrated on these reports.
+971	Close {0}: island {1} ({2} A) infeasible: {3} with {4} A > ampacity of {5} A; {6} with {7} A > ampacity of {8} A; load of {9} A at {10} above the phase pickup ({11} A).
+972	Bus short circuits of each feeder in the maximum-reach configuration (each feeder extended to the farthest point it can supply), calculated by the simulator.
+973	The measured {0} trip ({1} ms) is about {2} ms slower than in the three-phase test because the current is only {3} above the {4} pickup; the simulator does not model this dependence.
+974	The AQZ SS receives {0} kV from the Aquiraz II Regional substation (CHESF) and has two {1} MVA transformers that feed the {2} kV bus, protected by the main bus relay ({3}).
+975	Insert fault, Operate switches (open and close reclosers or take a substation out of service) and Breaker failure (locks a recloser before the fault, to test {0}).
+976	FLISR: location by the most downstream relay that picked up, zone isolation and restoration by the alternative that returns the most load without violating ampacity or phase pickup.
+977	It leaves the distances between cradles to the manufacturer, respecting the creepage distances, so it does not replace the thesis dimensions in the impedance calculation.
+978	The ProteCAD files in the thesis folder ({0}) hold an earlier iteration of the study, with line settings different from the final ones (e.g. {1} with {2} A and {3} with {4} A).
+979	¹ In the report, clearing is the start of the test set post-fault state, which advances {0} ms (programmed delay) after receiving the trip GOOSE; reception adds {1} to {2} ms.
+980	In {0} the {1} elements measure the IN channel, which received no current: the measured times are consistent only with the phase elements (with neutral, {2} would open by {3} in about {4} ms).
+981	Along the lines, normally closed reclosers (RS) split the feeder into sections, and normally open reclosers (RL) tie the feeder to another substation for backup.
+982	Calculation spreadsheet: the neutral pickups of the line reclosers ({0} A, {1} A, {2} A) follow an earlier criterion; the thesis settings table and the tested relays use {3} to {4} A.
+983	Feeder relays up to the farthest point it can supply (maximum-reach configuration), with the active set settings and the group matching the feeding direction.
+984	In the laboratory the {0} contact was not wired ({1} = {2}) and the dead time only started counting at the end of the trip pulse (TDURD = {3} s); so the reclosing came about {4} s after the setting.
+985	{0} delays: {1} s on the AQZ SS feeders (setting order OAP {2}) and those of the study on the line reclosers, because the field settings do not give them. {3} and {4} keep the base settings.
+986	Calculation spreadsheet, "SE AQZ" sheet: {0} of the main bus protection at {1} A and {2} A and {3} dial at {4}; the thesis settings table and the tested relay use {5} A ({6} of the phase-to-phase fault) and dial {7}.
+987	On substation reclosers the thesis counts reclosings: "{0}" is "one instantaneous reclosing and two time-delayed", with {1} blocked from the second reclosing on, that is, openings {2} and {3} ({4} = {5}).
+988	The {0} pickup measured with a ramp was {1} to {2} above the setting in all relays, and "Fail" in {3} and {4}: with rising current, the ramp records the instant of the time-delayed trip, not of the pickup.
+989	The thesis text says AQZ "no longer operated during the subsequent faults", but the GOOSE table of the test records an AQZ trip on the second fault too ({0} at {1} s), consistent with {2} enabled in {3} and {4}.
+990	The author's criterion for line reclosers (one opening fewer than {0}, which has {1}), the tested relay ({2} = {3}; two openings and a dead time of {4} s in the reclosing test) and the field settings give "{5}".
+991	The definite-time "Fail" points ({0} and {1}) fell outside the ±{2} window configured on the test set because it does not account for relay processing ({3} to {4} ms beyond the setting, the same effect measured in the GOOSE tests).
+992	Thesis cycle {0} (one instantaneous reclosing and two time-delayed, substation recloser criterion), implemented in {1} with {2} = {3} and torque control "AND ({4} OR {5})": {6} enabled in the first two openings and three reclosings.
+993	Minimum multiple: {0} for phase (phase-to-phase fault) and {1} for neutral (phase-to-ground fault) at the first remote bus. {2} at the bus: curve time for a three-phase fault at the relay's own bus, in ms; the target is {3} ms on substation reclosers and {4} ms along the feeder.
+994	Relays without a setting in this study ({0} and {1} of the ESB SS, {2} of the AGF SS and {3}) use the author's calculations in the thesis spreadsheet: "SE ESB" and "SE AGF" sheets ({4} and cycle {5} with a dead time of {6} s, the same criterion as substation reclosers) and "Dimensionamento TC e TP" (CT ratio).
+995	Source: {0}
+996	Loss of {0}.
+997	Loss of {0}: bus de-energized.
+998	Choose or insert a fault to see this result.
+999	Permanent {0} fault at bus J: I = {1} A, fed by {2}.
+1000	Permanent {0} fault at bus {1}: I = {2} A, fed by {3}.
+1001	Permanent {0} fault at bus SE AGF: I = {1} A, fed by {2}.
+1002	Permanent {0} fault at bus SE ESB: I = {1} A, fed by {2}.
+1003	Permanent {0} fault at bus SE AQZ {1} kV: I = {2} A, fed by {3}.
+1004	Permanent {0} fault in section {1} ({2} of its length): I = {3} A, fed by {4}.
+1005	Temporary {0} fault in section {1} ({2} of its length): I = {3} A, fed by {4}.
+1006	{0} fault in section {1} ({2} of its length): section de-energized, no fault current.
+1007	Permanent {0} fault at bus AQZ SS transformers: I = {1} A, fed by {2}.
+1008	Permanent {0} fault in section {1} ({2} of its length): I = {3} A ({4} = {5} A), fed by {6}.
 E	SE Aquiraz (AQZ)	Aquiraz SS (AQZ)
 E	SE Eusébio (ESB)	Eusébio SS (ESB)
 E	SE Água Fria (AGF)	Água Fria SS (AGF)
@@ -1032,40 +974,185 @@ E	Bifásica (2F)	Phase-to-phase (2F)
 E	Fase-terra franca (FT)	Bolted phase-to-ground (FT)
 E	Fase-terra mínima (FTm, Rc = 100 Ω)	Minimum phase-to-ground (FTm, Rc = 100 Ω)
 
-1069	Mode
-1070	Dark theme
-1071	Export PNG
-1072	Single-line diagram
-1073	Simulation controls
-1074	Download the diagram as PNG
-1075	Open Mário Sérgio's thesis (PDF)
-1076	Light theme (click for dark)
-1077	Single-line diagram of the Aquiraz distribution network
-1078	IEC {0} protection and automatic restoration · SE AQZ {1} kV
-1079	Dark theme (click for light)
+1009	Mode
+1010	Dark theme
+1011	Export PNG
+1012	Single-line diagram
+1013	Simulation controls
+1014	Download the diagram as PNG
+1015	Open Mário Sérgio's thesis (PDF)
+1016	Light theme (click for dark)
+1017	Single-line diagram of the Aquiraz distribution network
+1018	IEC {0} protection and automatic restoration · SE AQZ {1} kV
+1019	Dark theme (click for light)
 
-1101	Conductor geometry
-1102	Electrical data and topology
-1103	Type of the section faults
-1104	{0} · ACSR {1} MCM (Partridge)
-1105	Blocked (dead time {0} s)
-1106	Summary and Thévenin impedances
-1107	Protection and time × current curve
-1108	{0} A / {1} A ({2} · {3} A spare)
-1109	{0} ms ({1} ms relay + {2} ms breaker)
-1110	{0} ({1}) · IEC Very Inverse (TD = {2})
-1111	Normal crossarm {0} · overhead line with bare conductors
-1112	AQZ_MT ({0}) · IEC Normally Inverse (TD = {1})
-1113	Section {0} ({1} of its length) · feeder {2}
-1114	Hover to see what happens in each one.
-1115	{0} · Spacer {1} mm² ({2}) + Bare copper {3} mm² ({4})
-1116	{0} · ACSR {1} MCM (Partridge) ({2}) + Spacer {3} mm² ({4})
-1117	{0} · ACSR {1} MCM (Partridge) ({2}) + Bare copper {3} mm² ({4})
-1118	Compact line spacer · compact line with covered conductor
-1119	With the Temporary option, the first reclosing succeeds.
-1120	{0} · ACSR {1} MCM (Partridge) ({2}) + ACSR {3} AWG (Poppy) ({4})
-1121	{0} · ACSR {1} MCM (Partridge) ({2}) + Spacer {3} mm² ({4}) + Bare copper {5} mm² ({6})
-1122	The thesis column appears when the fault is at the bus at the end of the section, as in the base faults.
-1123	{0} opens three times by the {1} curve and locks out; the section lies between {2} and {3}, which is already open, and there is no downstream load to restore.
-1124	{0}, at the AGF SS, opens twice by the instantaneous and twice by the {1} curve and locks out; FLISR opens {2} and closes {3}, and {4} is now supplied by the AQZ SS.
-1125	Faults at the end of sections {0} and {1}, with the type and regime (permanent or temporary) chosen beside them, plus minimum phase-to-ground in {2}, loss of the Eusébio substation and a bus fault.
+1037	Conductor geometry
+1038	Electrical data and topology
+1039	Type of the section faults
+1040	{0} · ACSR {1} MCM (Partridge)
+1041	Summary and Thévenin impedances
+1042	{0} A / {1} A ({2} · {3} A spare)
+1043	{0} ms ({1} ms relay + {2} ms breaker)
+1044	Normal crossarm {0} · overhead line with bare conductors
+1045	Hover to see what happens in each one.
+1046	{0} · Spacer {1} mm² ({2}) + Bare copper {3} mm² ({4})
+1047	{0} · ACSR {1} MCM (Partridge) ({2}) + Bare copper {3} mm² ({4})
+1048	Compact line spacer · compact line with covered conductor
+1049	With the Temporary option, the first reclosing succeeds.
+1050	{0} · ACSR {1} MCM (Partridge) ({2}) + ACSR {3} AWG (Poppy) ({4})
+1051	{0} opens three times by the {1} curve and locks out; the section lies between {2} and {3}, which is already open, and there is no downstream load to restore.
+1052	{0}, at the AGF SS, opens twice by the instantaneous and twice by the {1} curve and locks out; FLISR opens {2} and closes {3}, and {4} is now supplied by the AQZ SS.
+1053	Faults at the end of sections {0} and {1}, with the type and regime (permanent or temporary) chosen beside them, plus minimum phase-to-ground in {2}, loss of the Eusébio substation and a bus fault.
+1020	Calculated
+1021	Cycle ({0})
+1022	IED / curve
+1023	Pickup (Ip)
+1024	Loading
+1025	Thévenin {0}
+1026	Fault / regime
+1027	Impedance {0}
+1028	Fault point
+1029	Length / cable
+1030	{0} · permanent
+1031	{0} · temporary
+1032	{0} · backup: {1}
+1033	{0} A (M = {1} × Ip)
+1034	Base fault type
+1035	Section / feeder
+1036	{0} · backup: {1}, {2}
+1055	n/a
+1056	Block.
+1057	Phase ({0})
+1058	Isolation
+1059	No pickup
+1060	Neutral ({0})
+1061	Substation recloser
+1062	t (Isc (FT))
+1063	TCC Table {0}
+1064	{0} (Operating)
+1065	t (Isc ({0}))
+1066	t (Isc (FTm))
+1067	Automation (SRA)
+1068	Isc (FT) = {0} A
+1069	Isc ({0}) = {1} A
+1070	Isc (FTm) = {0} A
+1071	Tie (NO)
+1072	{0} (dead time: {1} s)
+1073	Phase protection ({0})
+1074	Operation: {0} ({1} s)
+1075	Protection and TCC curve
+1076	Operation: {0} ({1} ms)
+1077	Neutral protection ({0})
+1078	Enlarge the relay curve
+1079	TCC coordination charts ↗
+1080	Blocked (dead time: {0} s)
+1081	Feeder coordination chart
+1082	Section {0} · feeder {1}
+1083	Feeder of the selected section
+1084	{0} (phase, instantaneous) · Total time
+1085	{0} (phase, time-delayed) · Total time
+1086	Plotted reference: Isc (FT) = {0} A.
+1087	Plotted reference: Isc ({0}) = {1} A.
+1088	Plotted reference: Isc (FTm) = {0} A.
+1089	{0} (neutral, time-delayed) · Total time
+1090	Section {0} at {1} of its length · feeder {2}
+1091	At Isc ({0}) = {1} A: backup {2} has Δt = {3} ms on the curves.
+1092	At Isc (FT) = {0} A: backup {1} has Δt = {2} ms (tight margin without GOOSE SL).
+1093	At Isc ({0}) = {1} A: backup {2} has Δt = {3} ms (tight margin without GOOSE SL).
+1094	Fault point currents compared with TCC Table {0}, relay settings and the time × current curve with the operating point.
+1095	Each stage lights up with the animation: detection, reclosing cycle (as a serpentine, with the dead times), isolation and restoration.
+1096	TCC Table {0} gives the currents at the buses at the end of the sections fed by the Aquiraz substation; for other points the column has no value.
+1097	Electrical data, the structure drawing with the TCC dimensions, the feeder coordination chart in phase and neutral, with the reference current and the backup margin, and the SRA switches.
+1098	At Isc (FT) = {0} A: backup {1} has Δt = {2} ms on the curves.
+1099	At Isc (FTm) = {0} A: backup {1} has Δt = {2} ms on the curves.
+1100	At Isc (FTm) = {0} A: backup {1} has Δt = {2} ms (tight margin without GOOSE SL).
+1101	{0} (NO)
+1102	{0} (NO), {1} (NO)
+1133	State
+1134	Function
+1135	blocked
+1136	{0} (phase)
+1137	Equipment
+1138	Active group
+1139	{0} (neutral)
+1140	Present current
+1141	Edit settings ↗
+1143	Feeder outlet
+1144	Relay settings ({0})
+1145	Reclosing state
+1146	{0} · Bare copper {1} mm²
+1147	{0} · dead time {1} s
+1148	AQZ SS transformers
+1149	Reclosing cycle ({0})
+1150	open (normally closed)
+1151	closed (normally open)
+1152	Blocked · dead time {0} s
+1153	closed (normally closed)
+1154	{0} A · IEC Very Inverse · TD {1}
+1155	Opened together: {0} ({1}), {2} ({3}).
+1156	{0} (neutral, instantaneous) · Total time
+1157	{0} A · IEC Normally Inverse · TD {1}
+1158	Line recloser (normally closed)
+1159	Tie recloser (normally open)
+1160	De-energized section: no relay feeds this point.
+1161	operated by element {0} (neutral, instantaneous) in {1} ms.
+1162	{0} · ACSR {1} MCM (Partridge) ({2}) + Spacer {3} mm² ({4})
+1163	Main bus protection (secondary breakers {0})
+1164	To open, close or lock this breaker, use Manual insertion.
+1165	{0} · ACSR {1} MCM (Partridge) ({2}) + Spacer {3} mm² ({4}) + Bare copper {5} mm² ({6})
+1166	Instantaneous blocked (in the conventional scheme the {0} of the bus protection is blocked).
+1167	opens {0}, opens {1}, opens {2}, opens {3}, closes {4}, closes {5}, closes {6}, opens {7}, closes {8}
+1170	Ref. FT
+1171	Ref. {0}
+1172	t (Ref. FT)
+1173	t (Ref. {0})
+1174	Plotted reference: Ref. FT = {0} A.
+1175	Plotted reference: Ref. {0} = {1} A.
+1176	At Ref. FT = {0} A: backup {1} has Δt = {2} ms on the curves.
+1177	At Ref. {0} = {1} A: backup {2} has Δt = {3} ms on the curves.
+1178	At Ref. FT = {0} A: backup {1} has Δt = {2} ms (tight margin without GOOSE SL).
+1179	At Ref. {0} = {1} A: backup {2} has Δt = {3} ms (tight margin without GOOSE SL).
+1181	Remote trip by {0} (backup foreseen in the scheme): {1} in {2} ms.
+1103	Opens {0}
+1104	Trip {0}
+1105	Permanent
+1106	{0} timer
+1107	Fault regime
+1108	{0} failure ({1} ms)
+1142	{0} failure ({1} s)
+1109	Self-healing (SRA)
+1110	Temp. (reclose {0})
+1111	Time × current curve
+1112	Later recloses
+1113	{0}. Detection and trip ({1})
+1114	Protection and automation (TCC)
+1115	Close Protection and TCC curve
+1116	Logic selectivity (GOOSE)
+1117	Clears in dead time {0}
+1118	Later recloses ({0})
+1119	Temporary (reclose {0})
+1120	Permanent (until lockout and SRA)
+1121	Clears in dead time {0} ({1} s)
+1122	Simulate a fault to see the relay curve.
+1123	Persists through all {0} reclosing attempts
+1124	Automatic isolation and restoration through the NO switches
+1125	Turn logic selectivity, self-healing and {0} on or off
+1126	Permanent or temporary fault (cleared during the reclosing cycle)
+1127	Temporary fault cleared in dead time {0}: the section was de-energized.
+1128	Applies to the next fault placed; the options follow the cycle of the relay that operates.
+1130	Instantaneous blocking between series relays ({0}); enables the bus protection {1}
+1131	Locks the breaker of the operating relay ({0} = {1}): GOOSE BFT and remote trip of the backup at BFD = {2} ms
+1132	With the {0} breaker stuck ({1} = {2}), {3} waits for BFD and GOOSE BFT sends the remote trip to {4}, which opens and locks out: reclosing ({5}) does not happen.
+1168	tripped by {0} in {1} s, but the breaker did not open ({2} = {3}): simulated breaker failure.
+1169	tripped by {0} in {1} ms, but the breaker did not open ({2} = {3}): simulated breaker failure.
+1180	Remote trip by {0} (backup foreseen in the scheme): {1} in {2} s.
+1191	SL = {0} (block) · {1} ms
+1189	SL = {0} · {1} ms
+1190	{0}: remote trip · {1} ms
+1188	SL = {0} (block) · lost
+1186	SL = {0} · lost
+1187	{0}: remote trip · lost
+1184	SRA: open
+1185	SRA: close
+1182	opened
+1183	closed

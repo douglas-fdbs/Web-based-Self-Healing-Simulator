@@ -44,6 +44,7 @@ O Claude também foi ajustada nesta rodada para usar o mesmo ponto de falta (fim
 | Abertura do disjuntor | 50 ms | 50 ms | ambos |
 | Religamento (ciclos e tempos mortos) | igual | igual | ambos |
 | Seletividade lógica e 50BF | SL ligada por padrão, 50BF opcional | ambos opcionais, convencional por padrão | não decide (escolha de interface) |
+| Instantâneo da proteção de barramento (01Z1/01Z2, 4.079 A) | sempre habilitado no coordenograma | bloqueado no esquema convencional, habilitado no IEC 61850 | Claude: seção 3.3.2 do TCC (bloqueado no esquema tradicional) |
 | Recomposição (SRA) | plano fixo por trecho (chaves de isolamento e de socorro) | busca as manobras e verifica ampacidade e pickup de cada trecho energizado | Claude: a Fig. 4.3 e o critério de carregamento do TCC exigem a verificação |
 
 ---
