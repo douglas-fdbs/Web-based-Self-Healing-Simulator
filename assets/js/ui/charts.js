@@ -77,14 +77,86 @@
         if (isFinite(r.t)) ops.push({ i, t: r.t, el: r.el, color, label: d.label });
       }
     });
+    const clampT = (t) => Math.min(ymax, Math.max(ymin, t));
+    const chip = (x, y, text, color, anchor = 'middle') => {
+      const w = text.length * 5.6 + 8;
+      const x0 = anchor === 'start' ? x : anchor === 'end' ? x - w : x - w / 2;
+      root.append(svg('rect', { class: 'op-chip', x: x0, y: y - 8, width: w, height: 13, rx: 3, fill: color }),
+        svg('text', { class: 'op-chip-tx', x: x0 + w / 2, y: y + 1.5, 'text-anchor': 'middle', text }));
+    };
+    // um relé só: linhas do pickup do 51 e do instantâneo, como nos coordenogramas de campo
+    if (devices.length === 1) {
+      const s = kind === 'phase' ? devices[0].group.phase : devices[0].group.ground;
+      if (s && s.pickup > 0 && s.pickup > xmin && s.pickup < xmax) {
+        root.append(svg('line', { class: 'pk-line', x1: X(s.pickup), y1: m.t + 14, x2: X(s.pickup), y2: H - m.b }));
+        chip(X(s.pickup), m.t + 6, `Ip ${fmt.num(s.pickup, 0)} A`, '#b7791f');
+      }
+      if (s && s.inst > 0 && devices[0].inst50 !== false && s.inst < xmax) {
+        root.append(svg('line', { class: 'pk-line inst', x1: X(s.inst), y1: m.t + 14, x2: X(s.inst), y2: H - m.b }));
+        chip(X(s.inst), m.t + 6, `${kind === 'phase' ? '50' : '50N'} ${fmt.num(s.inst, 0)} A`, '#7c3aed');
+      }
+    }
     if (opts.faultI > 0 && opts.faultI < xmax) {
-      root.append(svg('line', { class: 'fault-line', x1: X(opts.faultI), y1: m.t, x2: X(opts.faultI), y2: H - m.b }));
-      root.append(svg('text', { class: 'op-tx', x: X(opts.faultI) + 4, y: m.t + 10, fill: 'var(--fault)', text: `If = ${fmt.amp(opts.faultI)}` }));
-      ops.sort((a, b) => a.t - b.t).forEach((o, k) => {
-        const y = Y(Math.min(ymax, Math.max(ymin, o.t)));
-        root.append(svg('circle', { class: 'op-pt', cx: X(opts.faultI), cy: y, r: 4, fill: o.color }));
-        root.append(svg('text', { class: 'op-tx', x: X(opts.faultI) - 6, y: y - 5 - (k % 2) * 9, 'text-anchor': 'end', fill: o.color, text: o.t < 1 ? `${fmt.num(o.t * 1000, 0)} ms` : `${fmt.num(o.t, 2)} s` }));
+      const xf = X(opts.faultI);
+      root.append(svg('line', { class: 'fault-line', x1: xf, y1: m.t, x2: xf, y2: H - m.b }));
+      chip(xf, H - m.b + 6, `If ${fmt.num(opts.faultI, 0)} A`, 'var(--fault)');
+      const sorted = ops.sort((a, b) => a.t - b.t);
+      const tTx = (t) => (t < 1 ? `${fmt.num(t * 1000, 0)} ms` : `${fmt.num(t, 2)} s`);
+      sorted.forEach((o, k) => {
+        const y = Y(clampT(o.t));
+        if (k === 0) {
+          root.append(svg('line', { class: 'op-hline', x1: m.l, y1: y, x2: xf, y2: y }));
+          chip(m.l + 1, y, tTx(o.t), 'var(--fault)', 'start');
+        } else {
+          root.append(svg('text', { class: 'op-tx', x: xf - 6, y: y - 5 - (k % 2) * 9, 'text-anchor': 'end', fill: o.color, text: tTx(o.t) }));
+        }
+        root.append(svg('circle', { class: 'op-pt', cx: xf, cy: y, r: k === 0 ? 4.5 : 3.5, fill: o.color }));
       });
+      if (sorted.length) {
+        const o = sorted[0];
+        const y = Y(clampT(o.t));
+        const ring = svg('circle', { class: 'op-ring', cx: xf, cy: y, r: 7 });
+        root.append(ring);
+        const lines = [`${o.label}: ${o.el ? `${o.el} · ` : ''}${tTx(o.t)}`, `If = ${fmt.amp(opts.faultI)}`];
+        const bw = Math.max(...lines.map((l) => l.length)) * 5.4 + 12;
+        const left = xf - bw - 12 > m.l + 4;
+        const bx = left ? xf - bw - 12 : Math.min(W - m.r - bw, xf + 12);
+        const by = Math.min(H - m.b - 30, Math.max(m.t + 18, y + 10));
+        root.append(svg('rect', { class: 'op-callout', x: bx, y: by, width: bw, height: 28, rx: 4 }),
+          svg('text', { class: 'op-callout-tx', x: bx + 6, y: by + 11, text: lines[0] }),
+          svg('text', { class: 'op-callout-tx sub', x: bx + 6, y: by + 23, text: lines[1] }));
+      }
+    }
+    // leitura ao passar o mouse: corrente e tempo de cada curva
+    const curves = devices.map((d, i) => ({ d, color: CURVE_COLORS[i % CURVE_COLORS.length], s: kind === 'phase' ? d.group.phase : d.group.ground })).filter((c) => c.s && c.s.pickup > 0);
+    if (curves.length && opts.hover !== false) {
+      const hv = svg('g', { class: 'hover-g', style: 'display:none' });
+      const vline = svg('line', { class: 'hover-line', y1: m.t, y2: H - m.b });
+      const box = svg('rect', { class: 'hover-box', rx: 4 });
+      const txs = [svg('text', { class: 'hover-tx strong' }), ...curves.map((c) => svg('text', { class: 'hover-tx', fill: c.color }))];
+      hv.append(vline, box, ...txs);
+      const hit = svg('rect', { x: m.l, y: m.t, width: W - m.l - m.r, height: H - m.t - m.b, fill: 'transparent', style: 'cursor:crosshair' });
+      root.append(hit, hv);
+      const move = (ev) => {
+        const pt = root.createSVGPoint();
+        pt.x = ev.clientX; pt.y = ev.clientY;
+        const p = pt.matrixTransform(root.getScreenCTM().inverse());
+        const I = Math.pow(10, Math.log10(xmin) + ((p.x - m.l) / (W - m.l - m.r)) * (Math.log10(xmax) - Math.log10(xmin)));
+        const rows = [`I = ${fmt.amp(I)}`, ...curves.map((c) => {
+          const r = PR.staticTime(c.d.group, I, kind, { Mmax: opts.Mmax, inst: c.d.inst50 !== false });
+          return `${c.d.label}: ${isFinite(r.t) ? (r.t < 1 ? `${fmt.num(r.t * 1000, 0)} ms` : `${fmt.num(r.t, 2)} s`) : '-'}`;
+        })];
+        vline.setAttribute('x1', p.x); vline.setAttribute('x2', p.x);
+        const bw = Math.max(...rows.map((r) => r.length)) * 5.4 + 12;
+        const bh = rows.length * 11 + 6;
+        const bx = p.x + bw + 10 > W - m.r ? p.x - bw - 8 : p.x + 8;
+        const by = m.t + 4;
+        box.setAttribute('x', bx); box.setAttribute('y', by); box.setAttribute('width', bw); box.setAttribute('height', bh);
+        rows.forEach((r, i) => { txs[i].setAttribute('x', bx + 6); txs[i].setAttribute('y', by + 12 + i * 11); txs[i].textContent = r; });
+        hv.style.display = '';
+      };
+      hit.addEventListener('mousemove', move);
+      hit.addEventListener('mouseleave', () => { hv.style.display = 'none'; });
     }
     container.append(root);
     return ops;

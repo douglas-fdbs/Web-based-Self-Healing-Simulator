@@ -412,9 +412,19 @@
       const motion = svg('animateMotion', { dur: `${realDur / 1000}s`, fill: 'freeze', keyPoints: msg.lost ? '0;0.55' : '0;1', keyTimes: '0;1', calcMode: 'linear' });
       motion.append(svg('mpath', { href: `#${id}` }));
       dot.append(motion);
-      const txt = msg.kind === 'SL' ? (msg.value ? 'GOOSE SL = 1 (bloqueio)' : 'GOOSE SL = 0') : 'GOOSE 50BF (trip remoto)';
-      const lab = svg('text', { class: `goose-lab ${kind}`, x: sameRow ? mx : cx + 6, y: sameRow ? cy + 24 : cy, 'text-anchor': sameRow ? 'middle' : 'start', text: msg.lost ? `${txt} · perdida` : txt });
-      const g = svg('g', {}, arc, dot, lab);
+      const lat = !msg.lost && msg.tRecv != null ? ` · ${Math.round((msg.tRecv - msg.tSend) * 1000)} ms` : '';
+      const txt = msg.kind === 'SL' ? (msg.value ? `SL = 1 (bloqueio)${lat}` : `SL = 0${lat}`) : `50BF: trip remoto${lat}`;
+      const label = msg.lost ? `${txt} · perdida` : txt;
+      const lx = sameRow ? mx : cx + 6;
+      const ly = sameRow ? cy + 24 : cy;
+      const lw = label.length * 6.1 + 12;
+      const lx0 = sameRow ? lx - lw / 2 : lx;
+      const chipG = svg('g', { class: `goose-chip ${kind}` },
+        svg('rect', { x: lx0, y: ly - 10, width: lw, height: 15, rx: 7.5 }),
+        svg('text', { class: `goose-lab ${kind}`, x: lx0 + lw / 2, y: ly + 1, 'text-anchor': 'middle', text: label }));
+      // anel no relé que recebe a mensagem
+      const ring = msg.lost ? null : svg('circle', { class: `goose-ring ${kind}`, cx: B.x, cy: B.y, r: 10, style: `animation-delay:${realDur / 1000}s` });
+      const g = svg('g', {}, arc, dot, chipG, ring);
       gGoose.append(g);
       try { motion.beginElement(); } catch (e) { /* SMIL indisponível */ }
       setTimeout(() => { g.style.transition = 'opacity .4s'; g.style.opacity = '0'; }, realDur + 900);

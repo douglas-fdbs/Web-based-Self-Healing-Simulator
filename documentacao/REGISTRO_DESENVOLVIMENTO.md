@@ -30,7 +30,7 @@ Como cada fonte chegou ao agente: na primeira rodada só os PDFs dos TCCs estava
 | 2 | 30/10 | revisar a pasta ARTIGO_REI e corrigir o que faltasse | ajustes de 21S7, 21S1, 21I2 e RS7 pela planilha; 42 curtos da planilha; valores medidos nos 13 relatórios; tempo de processamento do relé calibrado em 13 ms; cinco ensaios fase-terra | 0926a56 |
 | 3 | 30/10 | verificar se o simulador reproduz tudo o que o TCC defende | ensaios de sobrecorrente (Apêndice A) e de religamento (Apêndice B), qualidade da mensagem GOOSE, verificação automática dos critérios de coordenação, curvas IEEE; varredura de 384 faltas | 73e7224 |
 | 4 | 30/10 | usar como base o que o TCC documenta como final e conferir tudo com o TCC e a planilha | base = Fig. 4.2 e Tab. 4.13; Anexo B como conjunto extra; RTCs e alcance de 21I4 corrigidos; Tab. 4.8 conferida | 9f77129 |
-| 5 | 30/10 | verificar o critério de religamento do autor; o que o TCC faz e o site não; guia de uso | ciclo corrigido para o critério do autor; coordenogramas por alimentador, gráficos I × t, diagrama de tempos, famílias de curvas; `docs/GUIA_DE_USO.md` | 2d9d3c8 |
+| 5 | 30/10 | verificar o critério de religamento do autor; o que o TCC faz e o site não; guia de uso | ciclo corrigido para o critério do autor; coordenogramas por alimentador, gráficos I × t, diagrama de tempos, famílias de curvas; `documentacao/GUIA_DE_USO.md` | 2d9d3c8 |
 | 6 | 09/11 | tema claro e escuro; tabelas em janelas; comparar com a Equipe 2; remover a Fig. 4.1; link pelo GitHub | janelas flutuantes, tema, remoção da primeira topologia, GitHub Pages | d041048, d474304 |
 | 7 | 28/11 | simplificar a interface comparando com a Equipe 2 (oito itens: menos poluição, sem "Fig./Tab." no site, PNG, sem sequência de eventos, correntes ligadas, velocidade 1x a 5x, manual em tópicos, casos e painel lateral) | versão com casos na barra e manual em tópicos | a9373a0 |
 | 8 | 28/11 | versão anterior recusada; interface por modos como a da Equipe 2 ("Faltas base", painel só depois de iniciar a falta) | abas de modo, lobby só com o diagrama, painel *Informações técnicas* | aa70452 |
@@ -38,7 +38,8 @@ Como cada fonte chegou ao agente: na primeira rodada só os PDFs dos TCCs estava
 | 10 | 28/11 | por que as estruturas eram desenhos; buscar as imagens reais; pasta `fontes/` como a da Equipe 2 | recortes da figura do TCC, figura da ET 2078, `fontes/` com o TCC e a tarefa | f34e2c1 |
 | 11 | 28/11 | figuras mais vivas, como a prancha da Equipe 2 | pranchas técnicas em SVG com cotas, selo e legenda | 88e39cb |
 | 12 | 28/11 | revisar a documentação, confirmar os resultados, listar o que falta do TCC, excluir o que não é usado | conferência das DMGs pela reatância, lista do que fica fora, remoção de código sem uso | aae5061, 0d0dd01 |
-| 13 | 29/11 | refazer os documentos com o estado atual | este registro, metodologia, guia, README e relatório de validação revisados | (este) |
+| 13 | 29/11 | refazer os documentos com o estado atual | registro, metodologia, guia e README revisados | 4367c8e, 0f446e6 |
+| 14 | 30/11 | trazer as novidades da versão de 30/11 da Equipe 2: idiomas, botão do TCC, tutorial guiado com Pular, início em Inserção manual, mudanças no painel e no coordenograma, exportação CSV e .zip, animações e novas configurações | tradução PT/EN/ES (DE e ZH na interface), unidades métricas ou inglesas, tutorial guiado, coordenograma com ponto de operação e leitura com o mouse, pílulas e anel nas mensagens GOOSE, exportação CSV e .zip, ritmo didático ou tempo real, tamanho das fontes | (este) |
 
 Pedidos sem alteração de código (abertura dos PRs, perguntas sobre o andamento) não entram na tabela.
 
@@ -48,7 +49,7 @@ Pedidos sem alteração de código (abertura dos PRs, perguntas sobre o andament
 - **Primeira topologia (Fig. 4.1, Nobre, 2013):** implementada na rodada 1 e removida na rodada 6.
 - **Interface:** adotar a organização do simulador da Equipe 2 (rodadas 8 e 9) depois de recusar a versão da rodada 7. Os textos do site descrevem o conteúdo sem números de figuras e tabelas do TCC, porque o usuário nem sempre tem o TCC em mãos; a correspondência fica no guia de uso.
 - **Estruturas:** mostrar as cotas do TCC em prancha técnica no estilo da Equipe 2, com a figura original do TCC disponível no painel (rodadas 10 e 11).
-- **Repositório:** pasta `fontes/` no formato da Equipe 2; a pasta `docs/` manteve o nome para não quebrar links publicados.
+- **Repositório:** formato do repositório da Equipe 2 (rodadas 10 e 15): `fontes/`, `documentacao/`, `assets/` (css, js e imagens) e README curto com o endereço do site.
 
 ## 5. Erros do agente e como foram detectados
 
@@ -63,6 +64,8 @@ Pedidos sem alteração de código (abertura dos PRs, perguntas sobre o andament
 | 9 | passo a passo descrevia o trip remoto do 50BF como falta de seletividade e um trip sem abertura (disjuntor travado) como abertura; coordenograma depois de um caso mostrava o caminho da rede já recomposta | o agente, nos testes da interface | rodada 9 |
 | 9 | estruturas desenhadas a partir das cotas sem procurar as figuras oficiais | a equipe perguntou por que não havia a imagem do padrão | rodada 10 |
 | 10 | afirmação de que commits tinham entrado no PR #5, já mergeado | o agente, ao consultar o PR na rodada 12 | os commits chegaram à `main` pelo PR #6, aberto pela equipe |
+| 7 | a função `noSim` saiu do código na reorganização da interface, e a janela Diagrama de tempos mostrava "noSim is not defined" quando aberta sem simulação | o agente, ao coletar os textos para a tradução (rodada 14) | rodada 14 |
+| 7 a 13 | a janela Resultado do ensaio mostrava a palavra "null" (o append do DOM converte null em texto) | o agente, na mesma coleta | rodada 14: o append passou a ignorar null |
 | 13 | ao refazer este registro, o agente cortou o detalhamento das rodadas (de 390 para 109 linhas), perdendo dados úteis ao artigo: validação e métricas da primeira versão, varredura de faltas, mudanças da interface por rodada | a equipe perguntou se os cortes eram necessários | seção 9 restaurada, com as frases desatualizadas reescritas no passado |
 
 ## 6. Divergências encontradas no TCC e nos arquivos do autor
@@ -86,9 +89,11 @@ Pedidos sem alteração de código (abertura dos PRs, perguntas sobre o andament
 
 ## 7. Comparação com o simulador da Equipe 2
 
-Repositório `pvictor25/self-healing-aquiraz-gemini`, último commit consultado 1c4addc (11/11/2026). O site publicado é o `index.html` desse commit.
+Repositório `pvictor25/self-healing-aquiraz-gemini`, último commit consultado 07ebc17 (30/11/2026). O site publicado é o `index.html` desse commit.
 
-- **Funções IEC 61850.** O `index.html` não tem nenhuma ocorrência de GOOSE, 50BF ou seletividade lógica. Existe um módulo `simulacao/src/core/goose_simulator.js` na pasta de desenvolvimento, mas a página publicada não o usa. Por isso essas funções não podem ser comparadas entre as equipes por enquanto.
+- **Funções IEC 61850.** Até o commit 1c4addc (11/11) o `index.html` não tinha GOOSE, 50BF nem seletividade lógica; havia só um módulo `simulacao/src/core/goose_simulator.js` fora da página. No commit 07ebc17 (30/11) a página passou a ter seletividade lógica com animação das mensagens GOOSE e a opção de 50BF no menu Proteção. A fidelidade desses modelos ao TCC ainda não foi conferida.
+- **Versão de 30/11 (07ebc17).** Interface em português e inglês, tutorial guiado com boas-vindas e partes, botão para o PDF do TCC, configurações com modo didático ou tempo real, tamanho das fontes da interface e dos diagramas, unidade em metros ou quilômetros, e coordenograma filtrado pelo caminho energizado até a falta, com ampliação e leitura ao passar o mouse. Na rodada 14 a Equipe 3 trouxe esses recursos, com espanhol, alemão e chinês, unidades inglesas e exportação CSV e .zip, que a Equipe 2 não tem.
+- **Critérios conferidos na rodada 15** (falta trifásica permanente na barra do fim de cada um dos 16 trechos, seletividade lógica ligada e 50BF desligado nos dois). Os dados de entrada são os mesmos (Tab. 4.6, Tab. 4.13, tempos mortos, ciclos, GOOSE de 3 ms, BFD de 200 ms, disjuntor de 50 ms), salvo o Z0 de T2 (0,9701 no código da Equipe 2, 0,9698 no TCC) e os ajustes de RS7, que a Equipe 2 não tirou da planilha do autor. Nos trechos alimentados pela SE AQZ (T1, T2, T5, T6, T8, T9, T12, T13 e T14) as correntes de curto, o relé que atua, o elemento e o número de aberturas coincidem; os tempos da Equipe 2 ficam 13 ms maiores porque ela soma o processamento do relé a todos os elementos, inclusive o 51, enquanto aqui ele vale 0 na simulação livre (13 ms só nos ensaios, nos elementos 50 e no 50BF, como medido nos relatórios). As diferenças de critério que mudam o resultado estão no simulador da Equipe 2: (a) o curto é sempre calculado pelo caminho a partir da SE AQZ, também nos trechos alimentados normalmente pelas SEs ESB e AGF (T3, T4, T7, T10, T11, T15 e T16), o que dá correntes da configuração de alcance máximo e faz atuar relés que, na rede normal, não veem a falta; (b) a recomposição usa um plano fixo por trecho, sem verificar ampacidade: com falta em T12 o fechamento de RL4 deixa T16 com 454 A, acima dos 438 A do cabo; (c) com falta em T11 o fechamento de RL2 religa a própria zona em falta (T7, T10 e T11 não têm chave entre si) e 1.123 A circulam por cinco trechos.
 - **Independência.** O plano de implementação da Equipe 2 (`documentacao/PLANO_IMPLEMENTACAO_RECURSOS_SIMULADOR.md`, versão de 9/11) declara como objetivo incorporar os recursos do simulador da Equipe 3 e compara item a item as duas versões. A Equipe 3, por sua vez, adotou a organização da interface e o estilo das pranchas da Equipe 2 nas rodadas 8 a 11. O artigo precisa registrar o que cada equipe viu do trabalho da outra e quando.
 - **Divergências do tutorial da Equipe 2 com o TCC:** transformadores de 15 MVA no texto e 25 MVA no diagrama; RL3 descrito como ligação com a SE Água Fria (no TCC ele liga T9 a T10, que vai à SE Eusébio); alimentador 3 com cabo CAA 4/0 AWG (o TCC dá CAA 266,8 MCM e CAA 1/0 AWG).
 - **Prancha da N1 da Equipe 2:** o poste fica a cerca de 1,0 m da fase A e 0,2 m da fase B, e a cruzeta está deslocada; o TCC dá 900 mm e 300 mm, com a cruzeta centrada no poste. As distâncias entre fases (1,20, 0,60 e 1,80 m) estão certas.
@@ -100,18 +105,18 @@ Protocolo sugerido para a comparação, com as mesmas entradas para as duas equi
 
 | Item | Situação |
 |---|---|
-| Código | 5.655 linhas de JavaScript e 570 de CSS, sem bibliotecas externas; motor independente da interface, executável no Node.js |
-| Testes | 25 verificações automáticas (`npm test`), todas passando |
-| Validação | `docs/VALIDACAO.md`, gerado do código: curtos da Tab. 4.7 com erro máximo de 0,061%, curtos da planilha com 0,0098%, Tab. 4.8 com 0,01%, ensaios a até 12 ms dos medidos, curvas do Apêndice A a até 1,74% |
-| Interface | modos Faltas base, Inserção manual, Configurações e Tutoriais; painel *Informações técnicas* com Passo a passo, Informações da falta e Trecho da rede; janelas para diagrama de tempos, GOOSE, ajustes, coordenogramas, critérios e ensaios; exportação PNG; tema claro e escuro |
+| Código | cerca de 6.500 linhas de JavaScript (sem contar os dicionários de tradução) e 640 de CSS, sem bibliotecas externas; motor independente da interface, executável no Node.js |
+| Testes | 29 verificações automáticas (`npm test`): 25 de validação do motor e 4 do tradutor, todas passando |
+| Validação | `documentacao/VALIDACAO.md`, gerado do código: curtos da Tab. 4.7 com erro máximo de 0,061%, curtos da planilha com 0,0098%, Tab. 4.8 com 0,01%, ensaios a até 12 ms dos medidos, curvas do Apêndice A a até 1,74% |
+| Interface | abre em Inserção manual; modos Faltas base, Inserção manual, Configurações e Tutoriais; painel *Informações técnicas* com Passo a passo, Informações da falta e Trecho da rede; janelas para diagrama de tempos, GOOSE, ajustes, coordenogramas, critérios e ensaios; exportação PNG, CSV e .zip; tutorial guiado; cinco idiomas; unidades métricas ou inglesas; tema claro e escuro |
 | Publicação | <https://douglas-fdbs.github.io/Web-based-Self-Healing-Simulator/> (GitHub Pages, branch `main`) e arquivo único gerado por `npm run build:standalone` |
-| Documentos | `README.md`, `docs/GUIA_DE_USO.md`, `docs/METODOLOGIA.md` (modelos, premissas e o que fica fora), `docs/VALIDACAO.md`, este registro e `fontes/README.md` |
+| Documentos | `README.md` (curto, com o site), `documentacao/DESCRICAO_DO_SIMULADOR.md`, `documentacao/GUIA_DE_USO.md`, `documentacao/METODOLOGIA.md` (modelos, premissas e o que fica fora), `documentacao/VALIDACAO.md`, este registro e `fontes/README.md` |
 
-O que do TCC não foi implementado está em `docs/METODOLOGIA.md`, seção 9.
+O que do TCC não foi implementado está em `documentacao/METODOLOGIA.md`, seção 9.
 
 ## 9. Detalhes por rodada
 
-Registro feito ao fim de cada rodada, mantido para documentar o processo. Os valores e as listas de cada rodada valiam naquele momento; o estado atual está nas seções 1 a 8, em `docs/METODOLOGIA.md` e em `docs/VALIDACAO.md`.
+Registro feito ao fim de cada rodada, mantido para documentar o processo. Os valores, as listas e os caminhos de arquivo de cada rodada valiam naquele momento (até a rodada 14 a documentação ficava em `docs/` e o código em `js/` e `css/`); o estado atual está nas seções 1 a 8, em `documentacao/METODOLOGIA.md` e em `documentacao/VALIDACAO.md`.
 
 ### 9.1 Rodada 1: primeira versão
 
@@ -468,3 +473,31 @@ Duas diferenças em relação à prancha da Equipe 2, porque ela diverge do TCC:
 
 - Registro reorganizado: seções 1 a 8 com o estado atual e esta seção 9 com o detalhamento por rodada. A primeira versão da reorganização cortou o detalhamento; ele foi restaurado depois que a equipe questionou os cortes (seção 5).
 - METODOLOGIA, guia e README: referências a abas e seções antigas corrigidas; METODOLOGIA, seção 9, passou a listar também o que o simulador reproduz do TCC.
+
+### 9.13 Rodada 14: novidades da versão de 30/11 da Equipe 2
+
+**Pedido:** verificar a versão atualizada do simulador da Equipe 2 e trazer: (1) idiomas, com prioridade para inglês, espanhol e português, e alemão e chinês se possível; (2) botão pequeno para o TCC; (3) tutorial completo no botão ?, com vários passos e a opção de pular; (4) abrir em Inserção manual; (5) mudanças nas informações técnicas, como no coordenograma; (6) exportação CSV da falta e um .zip com coordenograma, curtos e demais resultados; (7) animações novas; (8) configurações novas (fonte da interface e dos diagramas, metros, quilômetros ou unidades inglesas, automáticas no inglês mas sempre alteráveis, e simulação didática ou em tempo real), mantendo a tela limpa e o texto nos tutoriais.
+
+**Como foi feito.**
+
+- **Idiomas.** Em vez de reescrever cada texto do código com chaves de tradução, um tradutor observa o DOM e troca o texto renderizado por modelos (números, identificadores e listas viram marcadores). Os modelos foram coletados automaticamente: 1.135 textos, navegando por todas as telas, casos, janelas, ensaios e tutoriais com o Playwright e rodando simulações variadas no Node para as mensagens do motor. Inglês e espanhol cobrem 1.097 modelos (os demais são códigos e títulos bibliográficos, mantidos no original); alemão e chinês, 567, com o inglês nos textos longos. Ao voltar ao português o texto fica idêntico ao original, e a animação continua a 60 quadros por segundo com a tradução ativa.
+- **Unidades.** Automático (inglesas no inglês), metros, quilômetros ou inglesas, em qualquer idioma.
+- **TCC.** Botão no cabeçalho que abre o PDF de `fontes/`.
+- **Tutorial guiado.** Boas-vindas na primeira visita com tutorial completo (19 passos), cinco partes avulsas e Pular; destaque do elemento, Anterior, Avançar, teclado e Esc.
+- **Início em Inserção manual**, sem mudar a ordem das abas.
+- **Coordenograma.** Ponto de operação com linha até o eixo do tempo, etiqueta da corrente de falta e quadro com o relé e o elemento que atuou; com um relé só, linhas do pickup e do instantâneo; leitura do tempo de cada curva ao passar o mouse; botão ⤢ para ampliar. A Equipe 2 filtra as curvas pelo caminho energizado até a falta; aqui isso já era feito desde a rodada 9 (rede no instante da falta).
+- **Animações.** Mensagens GOOSE com etiqueta em pílula e a latência ("SL = 1 (bloqueio) · 3 ms"), anel no relé que recebe e anel pulsante no ponto de operação do coordenograma.
+- **Exportação.** *Baixar CSV* e *Resultados (.zip)* no Passo a passo, no idioma escolhido.
+- **Configurações.** Fonte da interface e dos diagramas (pequena, média, grande) e ritmo didático ou tempo real.
+
+**Erros antigos encontrados pela coleta de textos.** A janela Diagrama de tempos quebrava quando aberta sem simulação (função `noSim` removida na rodada 7) e a janela Resultado do ensaio mostrava a palavra "null". Os dois foram corrigidos. A coleta também mostrou que algumas mensagens do motor usavam ponto decimal no português ("10.0 s"), agora com vírgula.
+
+### 9.14 Rodada 15: painel, idioma no tutorial, repositório e critérios do comparativo
+
+**Pedido:** (1) seletor de idioma com globo no tutorial e o tutorial nos idiomas do site; (2) tirar o diagrama de tempos do Passo a passo e aproximar o painel do da Equipe 2, mantendo o que for importante; (3) repositório no formato do da Equipe 2, com README curto e a menção ao site; (4) conferir se os critérios das duas simulações batem, para o comparativo do artigo, que fica fora do repositório.
+
+- **Tutorial.** Globo no canto superior direito das boas-vindas e de cada passo; os textos do tutorial foram traduzidos também para alemão e chinês.
+- **Painel.** Passo a passo em quatro cartões numerados com o estado à direita (a frase da falta fica acima); o diagrama de tempos saiu do Passo a passo e continua nos resultados de ensaio e no .zip. Informações da falta em dois cartões (resumo e Thévenin; proteção e curva) mais os relés do caminho. Trecho da rede em dois cartões (dados elétricos e topologia; geometria).
+- **Repositório.** `css/` e `js/` passaram para `assets/`, `docs/` virou `documentacao/` e o README ficou curto (identificação, site, estrutura, execução e links); o conteúdo longo foi para `documentacao/DESCRICAO_DO_SIMULADOR.md`.
+- **Critérios.** Para comparar nas mesmas condições, as faltas base passaram para a barra do fim do trecho (o ponto da tabela de curtos do TCC, que a Equipe 2 usa), "Temporária T2" deu lugar a "Falta em T2" permanente, e o tipo e o regime das faltas base passaram a ser escolhidos na barra, como na Equipe 2. Os dados de entrada das duas equipes foram comparados valor a valor e os 16 trechos simulados nos dois simuladores; as diferenças restantes estão na seção 7.
+- **Desempenho.** Os dicionários de tradução (287 KB) passaram a ser baixados só quando outro idioma é escolhido.

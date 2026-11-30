@@ -1,5 +1,5 @@
 /*
- * Gera docs/VALIDACAO.md a partir das simulações, para que as tabelas do
+ * Gera documentacao/VALIDACAO.md a partir das simulações, para que as tabelas do
  * relatório saiam diretamente do código validado.
  *   node tools/validation-report.js
  */
@@ -7,7 +7,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 
-const root = path.join(__dirname, '..', 'js');
+const root = path.join(__dirname, '..', 'assets', 'js');
 ['core/complex', 'core/network', 'core/shortcircuit', 'core/protection', 'core/selfhealing', 'core/simulator', 'core/coordination',
   'data/aquiraz_tcc2015', 'data/lab_tests'].forEach((f) => require(path.join(root, `${f}.js`)));
 const SH = globalThis.SH;
@@ -142,7 +142,7 @@ p();
 // ---------------------------------------------------------------- Critérios
 p('## 5. Critérios de coordenação e sensibilidade (seção 4.7.1) e pontos críticos (seção 4.7.3)');
 p();
-p('Verificação estática nas cadeias de alcance máximo da Fig. 4.6 (módulo `js/core/coordination.js`), com falta trifásica e fase-terra na barra de cada relé a jusante e no fim da zona dele. "Descoordenado" = margem menor que a abertura do disjuntor (50 ms); critério = 0,4 s entre barra e alimentador (Tab. 4.9) e 0,3 s ao longo do alimentador.');
+p('Verificação estática nas cadeias de alcance máximo da Fig. 4.6 (módulo `assets/js/core/coordination.js`), com falta trifásica e fase-terra na barra de cada relé a jusante e no fim da zona dele. "Descoordenado" = margem menor que a abertura do disjuntor (50 ms); critério = 0,4 s entre barra e alimentador (Tab. 4.9) e 0,3 s ao longo do alimentador.');
 p();
 const schemesC = [
   ['Convencional (50 da barra bloqueado, seção 3.3.2)', {}],
@@ -227,5 +227,5 @@ schemesC.forEach(([name, o]) => {
 p();
 p('No Anexo B, RS6 e RL4 têm ajustes idênticos (400 A, dial 0,12, 50 em 1.300 A): a margem entre eles é nula em qualquer falta, o que a Tab. 4.13 corrige.');
 p();
-fs.writeFileSync(path.join(__dirname, '..', 'docs', 'VALIDACAO.md'), `${out.join('\n')}\n`);
-console.log(`docs/VALIDACAO.md gerado (${out.length} linhas).`);
+fs.writeFileSync(path.join(__dirname, '..', 'documentacao', 'VALIDACAO.md'), `${out.join('\n')}\n`);
+console.log(`documentacao/VALIDACAO.md gerado (${out.length} linhas).`);

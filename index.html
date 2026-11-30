@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
 <header class="topbar">
@@ -19,9 +19,14 @@
   </div>
   <div class="ctrl">
     <button type="button" class="btn" id="btnPng" title="Baixar o diagrama em PNG"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M7.2 1.5h1.6v7.1l2.4-2.4 1.1 1.1L8 11.6 3.7 7.3l1.1-1.1 2.4 2.4zM2 12.5h1.6v1.4h8.8v-1.4H14V15.5H2z"/></svg>Exportar PNG</button>
+    <a class="btn" id="lnkTcc" target="_blank" rel="noopener" title="Abrir o TCC de Mário Sérgio (PDF)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5h6.5L13 5v9.5H3zM9 2.6V5.5h2.9zM5 8h6v1.2H5zm0 2.4h6v1.2H5z"/></svg>TCC</a>
+    <select id="langSel" class="lang-sel" aria-label="Idioma" title="Idioma" translate="no">
+      <option value="pt">PT</option><option value="en">EN</option><option value="es">ES</option><option value="de">DE</option><option value="zh">中文</option>
+    </select>
     <button type="button" class="theme-switch" id="btnTheme" role="switch" aria-checked="false" aria-label="Tema escuro">
       <span class="ts-track"><svg class="ts-ic ts-sun" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M7.4 1h1.2v2H7.4zM7.4 13h1.2v2H7.4zM1 7.4h2v1.2H1zM13 7.4h2v1.2h-2zM2.7 3.5l.8-.8 1.4 1.4-.8.8zM11.1 11.9l.8-.8 1.4 1.4-.8.8zM2.7 12.5l1.4-1.4.8.8-1.4 1.4zM11.1 4.1l1.4-1.4.8.8-1.4 1.4z"/></svg><svg class="ts-ic ts-moon" viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 1.5a6.5 6.5 0 1 0 8 8A5.3 5.3 0 0 1 6.5 1.5z"/></svg><span class="ts-knob"></span></span>
     </button>
+    <button type="button" class="btn icon help-btn" id="btnHelp" title="Tutorial guiado" aria-label="Tutorial guiado">?</button>
   </div>
 </header>
 
@@ -47,22 +52,25 @@
   <section class="page card" id="page" hidden></section>
 </main>
 
-<script src="js/core/complex.js"></script>
-<script src="js/core/network.js"></script>
-<script src="js/core/shortcircuit.js"></script>
-<script src="js/core/protection.js"></script>
-<script src="js/core/selfhealing.js"></script>
-<script src="js/core/simulator.js"></script>
-<script src="js/core/coordination.js"></script>
-<script src="js/data/aquiraz_tcc2015.js"></script>
-<script src="js/data/lab_tests.js"></script>
-<script src="js/data/guide.js"></script>
-<script src="js/ui/util.js"></script>
-<script src="js/ui/diagram.js"></script>
-<script src="js/ui/charts.js"></script>
-<script src="js/ui/windows.js"></script>
-<script src="js/ui/export.js"></script>
-<script src="js/ui/panels.js"></script>
-<script src="js/app.js"></script>
+<script src="assets/js/core/complex.js"></script>
+<script src="assets/js/core/network.js"></script>
+<script src="assets/js/core/shortcircuit.js"></script>
+<script src="assets/js/core/protection.js"></script>
+<script src="assets/js/core/selfhealing.js"></script>
+<script src="assets/js/core/simulator.js"></script>
+<script src="assets/js/core/coordination.js"></script>
+<script src="assets/js/data/aquiraz_tcc2015.js"></script>
+<script src="assets/js/data/lab_tests.js"></script>
+<script src="assets/js/data/guide.js"></script>
+<script src="assets/js/ui/util.js"></script>
+<script src="assets/js/ui/i18n.js"></script>
+<script src="assets/js/ui/diagram.js"></script>
+<script src="assets/js/ui/charts.js"></script>
+<script src="assets/js/ui/windows.js"></script>
+<script src="assets/js/ui/export.js"></script>
+<script src="assets/js/ui/zip.js"></script>
+<script src="assets/js/ui/tour.js"></script>
+<script src="assets/js/ui/panels.js"></script>
+<script src="assets/js/app.js"></script>
 </body>
 </html>

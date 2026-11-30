@@ -10,13 +10,13 @@ Este guia explica, passo a passo, como usar o site, o que cada parte da tela mos
 | Arquivo local | Abra `index.html` (pasta do repositório) no Chrome, Edge ou Firefox. Funciona sem servidor e sem internet (só as fontes tipográficas vêm da internet). |
 | Arquivo único | Rode `npm run build:standalone` e envie `dist/aquiraz-self-healing.html`. |
 
-O site guarda no navegador o tema, a velocidade, o conjunto de ajustes e as opções da última visita. O botão **Restaurar ajustes e parâmetros originais** (Configurações) volta tudo ao padrão.
+O site guarda no navegador o tema, o idioma, as unidades, o tamanho das fontes, o ritmo, a velocidade, o conjunto de ajustes e as opções da última visita. O botão **Restaurar ajustes e parâmetros originais** (Configurações) volta tudo ao padrão.
 
 ## 2. Mapa da tela
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────┐
-│ Cabeçalho: nome · Exportar PNG · tema claro/escuro                        │
+│ Cabeçalho: nome · Exportar PNG · TCC · idioma · tema · ? (tutorial)       │
 ├──────────────────────────────────────────────────────────────────────────┤
 │ Abas de modo: Faltas base · Inserção manual · Configurações · Tutoriais   │
 ├──────────────────────────────────────────────────────────────────────────┤
@@ -32,13 +32,19 @@ O site guarda no navegador o tema, a velocidade, o conjunto de ajustes e as opç
 └───────────────────────────────────────────────┴──────────────────────────┘
 ```
 
-Ao abrir, o site mostra só o diagrama e as faltas para escolher. Ao escolher uma falta, aparecem a reprodução e o painel de informações, e a simulação fica parada em t = 0 até você pressionar **▶** (ou a barra de espaço). **⟲** volta à operação normal e fecha o painel. No computador a tela é fixa: o diagrama se ajusta à altura da janela e só o painel rola por dentro. Configurações e Tutoriais abrem em página própria, com o botão **Voltar ao diagrama**.
+O site abre em **Inserção manual**, só com o diagrama e as ferramentas. Ao escolher uma falta, aparecem a reprodução e o painel de informações, e a simulação fica parada em t = 0 até você pressionar **▶** (ou a barra de espaço). **⟲** volta à operação normal e fecha o painel. No computador a tela é fixa: o diagrama se ajusta à altura da janela e só o painel rola por dentro. Configurações e Tutoriais abrem em página própria, com o botão **Voltar ao diagrama**.
 
 **Diagrama.** Cada trecho tem a cor da subestação que o alimenta: azul (Aquiraz), roxo (Eusébio) e laranja (Água Fria); cinza tracejado é trecho sem tensão. Quadrado vermelho é chave fechada e verde, aberta. Durante a simulação aparecem o raio no ponto da falta, a corrente de falta em vermelho, os selos **SL** (bloqueio por seletividade lógica) e **BLQ** (religamento bloqueado), a contagem do tempo morto e os arcos das mensagens GOOSE. As correntes dos trechos e o fluxo animado vêm ligados; a chave **Correntes nos trechos** fica na legenda (e em Configurações).
 
-**Velocidade.** O botão de velocidade abre um controle deslizante de 0,25x a 5x, com marcas em 0,25x, 0,5x, 1x, 2x, 3x e 5x e valores intermediários. Em **1x** o tempo corre em câmera lenta nos transitórios de milissegundos e acelera nos tempos mortos, com uma pausa curta em cada evento. **2x, 3x e 5x** aceleram tudo nessa proporção; **0,5x e 0,25x** desaceleram.
+**Velocidade.** O botão de velocidade abre um controle deslizante de 0,25x a 5x, com marcas em 0,25x, 0,5x, 1x, 2x, 3x e 5x e valores intermediários. No ritmo **didático** (padrão), em **1x** o tempo corre em câmera lenta nos transitórios de milissegundos e acelera nos tempos mortos, com uma pausa curta em cada evento. No ritmo **tempo real** (Configurações), 1x é 1 s simulado por segundo. **2x, 3x e 5x** aceleram tudo nessa proporção; **0,5x e 0,25x** desaceleram.
 
 **Exportar PNG.** Baixa o diagrama no instante exibido, com legenda, instante e esquema.
+
+**TCC.** Abre o PDF do TCC de Mário Sérgio (pasta `fontes/` do repositório).
+
+**Idioma.** Português, inglês e espanhol em todo o site; alemão e chinês nos menus, botões, títulos e tabelas, com o inglês nos textos longos. Os números seguem o separador decimal do idioma.
+
+**Tutorial guiado (?).** Abre sozinho na primeira visita: tutorial completo, uma parte avulsa ou Pular tutorial. O globo no canto superior direito do tutorial troca o idioma. Cada passo destaca um elemento da tela; as setas do teclado avançam e voltam e Esc fecha.
 
 **Janelas.** Diagrama de tempos, mensagens GOOSE, tabela de ajustes, coordenogramas por alimentador, critérios e resultado de ensaio abrem em janelas que podem ser arrastadas, redimensionadas e fechadas no X ou com Esc.
 
@@ -46,16 +52,16 @@ Ao abrir, o site mostra só o diagrama e as faltas para escolher. Ao escolher um
 
 | Modo | O que faz |
 |---|---|
-| **Faltas base** | Faltas prontas na barra: T1 (exemplo de recomposição do estudo), temporária em T2, T5, T8, T12 (recomposição parcial), T16, fase-terra mínima em T5, perda da SE ESB e falta na barra AQZ. Passe o mouse sobre o botão para ver o que acontece. |
+| **Faltas base** | Faltas prontas na barra, como no simulador da Equipe 2: T1 (exemplo de recomposição do estudo), T2, T5, T8, T12 (recomposição parcial) e T16, todas na barra do fim do trecho (os pontos da tabela de curtos do TCC), com o tipo e o regime (permanente ou temporária) escolhidos ao lado. Também fase-terra mínima em T5, perda da SE ESB e falta na barra AQZ. Passe o mouse sobre o botão para ver o que acontece. |
 | **Inserção manual** | Três ferramentas. **Inserir falta**: escolha tipo, resistência e se é temporária, e clique no ponto do trecho (ou no barramento da SE Aquiraz); a simulação começa na hora. **Manobrar chaves**: clique em um religador para abrir ou fechar, ou no barramento de uma SE para tirá-la ou devolvê-la ao serviço. **Falha de disjuntor**: clique em um religador para travar o disjuntor (o relé dá trip, mas ele não abre) e depois insira uma falta. |
-| **Configurações** | Esquema de proteção (Convencional ou IEC 61850), self-healing, camadas visuais, conjunto de ajustes (do estudo ou de campo), funções IEC 61850 (seletividade lógica, 50BF, instantâneo da barra, bloqueio estendido ao 51, qualidade da mensagem, latência, BFD, somador, perda de mensagens) e parâmetros da simulação. |
+| **Configurações** | Esquema de proteção (Convencional ou IEC 61850), self-healing, camadas visuais, idioma, unidades de comprimento (automático, metros, quilômetros ou inglesas), fonte da interface e dos diagramas, ritmo da animação (didático ou tempo real), conjunto de ajustes (do estudo ou de campo), funções IEC 61850 (seletividade lógica, 50BF, instantâneo da barra, bloqueio estendido ao 51, qualidade da mensagem, latência, BFD, somador, perda de mensagens) e parâmetros da simulação. |
 | **Tutoriais** | Só informação de ajuda, em nove tópicos com Anterior e Próximo: visão geral da rede, como usar, proteção de sobrecorrente, religamento, IEC 61850, self-healing, ensaios de laboratório, dados da rede e validação (estruturas, cabos, curtos, TCs) e fontes. O que é configurável fica em Configurações. |
 
 | Aba do painel | Conteúdo |
 |---|---|
-| **Passo a passo** | Corrente de falta, primeiro relé com o ciclo e primeira abertura com o tempo morto; depois, uma linha de etapas que acende conforme a animação: falta aplicada, detecção (elemento e tempo, seletividade lógica, 50BF), ciclo de religamento em serpentina (aberturas, religamentos, tempos mortos nas ligações, bloqueio ou sucesso), isolamento e recomposição. Etapas futuras mostram só o título. Embaixo: Diagrama de tempos, GOOSE, Copiar CSV e o registro completo de eventos. |
-| **Informações da falta** | Cartões com localização e tipo de defeito, impedância de Thévenin no ponto e correntes 3F, 2F, FT e FTm, atuação e ajustes do relé que abriu (curva, dial, pickup, múltiplo, tempo, ciclo), curva tempo × corrente do relé que atuou ou do caminho completo, e os relés entre a fonte e a falta. |
-| **Trecho da rede** | Identificação e topologia (alimentador, suprimento normal, socorro interligado), condutor e carregamento, geometria da estrutura em prancha técnica com cotas, selo e DMG, e a figura original do TCC (cruzeta normal N1 para cabo nu, espaçador para rede compacta, como no TCC), impedâncias do trecho e por km, e chaves de isolamento e socorro. Para um religador: estado e ajustes, com Editar ajustes. Para o barramento de uma SE: equivalente e curto na barra. |
+| **Passo a passo** | Três cartões de resumo (corrente de falta, relé e ciclo, primeira abertura e tempo morto), a frase da falta aplicada e quatro cartões numerados, como no simulador da Equipe 2, com o estado à direita: detecção (elemento e tempo, seletividade lógica, 50BF), ciclo de religamento em serpentina, isolamento e recomposição. O cartão da etapa atual fica destacado. Embaixo: GOOSE, **Baixar CSV**, **Resultados (.zip)** e o registro completo de eventos. |
+| **Informações da falta** | **Resumo e impedâncias de Thévenin**: tipo e regime, ponto da falta, Z1 e Z0 e as correntes 3F, 2F, FT e FTm, com a coluna do TCC quando a falta está na barra do fim do trecho. **Proteção e curva tempo × corrente**: relé que atuou (curva, dial, pickup e múltiplo, instantâneo, ciclo, tempo total com a abertura do disjuntor) e a curva com o ponto de operação, leitura ao passar o mouse e ⤢ para ampliar. Depois, os relés entre a fonte e a falta. |
+| **Trecho da rede** | **Dados elétricos e topologia** (trecho e alimentador, suprimento e socorro, extensão e cabo, carregamento, Z1 e Z0, chaves que isolam e de socorro, manobras da simulação) e **Geometria dos condutores** (prancha técnica, espaçamentos, DMG e a figura original do TCC). Para um religador: estado e ajustes, com Editar ajustes. Para o barramento de uma SE: equivalente e curto na barra. |
 
 ## 4. Roteiros passo a passo
 
@@ -101,7 +107,7 @@ Em **Configurações**, troque para **Ajustes de campo (extra)** e repita os rot
 
 ### Roteiro 9. Exportar resultados
 
-**Exportar PNG** (cabeçalho) baixa o diagrama no instante exibido. **Copiar CSV** (Passo a passo) copia o registro de eventos para uma planilha.
+**Exportar PNG** (cabeçalho) baixa o diagrama no instante exibido. No Passo a passo, **Baixar CSV** gera uma planilha com o resumo da falta, as correntes de curto no ponto e os eventos, e **Resultados (.zip)** junta as tabelas (resumo, eventos, curtos, relés do caminho, GOOSE, recomposição, trechos), os coordenogramas de fase e neutro, o diagrama de tempos e o diagrama unifilar ao fim da simulação, em SVG e PNG. O texto sai no idioma escolhido; o separador de colunas é ponto e vírgula nos idiomas com vírgula decimal.
 
 ## 5. Onde está cada item do TCC
 
@@ -132,4 +138,4 @@ Em **Configurações**, troque para **Ajustes de campo (extra)** e repita os rot
 
 ## 7. Limitações
 
-Fluxo de carga simplificado, relés não direcionais, sem saturação de TC nem transitórios eletromagnéticos, tempos fixos de abertura do disjuntor (50 ms) e de GOOSE (3 ms), sem modelar a rede Ethernet. A lista completa está em `docs/METODOLOGIA.md` (seções 8 e 9) e no tutorial Fontes e premissas.
+Fluxo de carga simplificado, relés não direcionais, sem saturação de TC nem transitórios eletromagnéticos, tempos fixos de abertura do disjuntor (50 ms) e de GOOSE (3 ms), sem modelar a rede Ethernet. A lista completa está em `documentacao/METODOLOGIA.md` (seções 8 e 9) e no tutorial Fontes e premissas.

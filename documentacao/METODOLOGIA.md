@@ -100,7 +100,7 @@ Os 40 pontos I × t do Apêndice A são comparados com as equações do motor, u
 
 ### 5.3 Verificação dos critérios de coordenação (seção 4.7.1)
 
-O módulo `js/core/coordination.js` percorre as cadeias de alcance máximo da Fig. 4.6 e, para cada par montante/jusante, calcula os tempos estáticos com falta trifásica e fase-terra em dois pontos: a barra do relé a jusante e o fim da zona dele. O par é classificado como descoordenado quando a margem é menor que a abertura do disjuntor, e como abaixo do critério quando a margem é menor que 0,4 s (barra x alimentador, Tab. 4.9) ou 0,3 s (ao longo do alimentador). A sensibilidade é verificada na primeira barra remota: múltiplo do pickup de fase com o curto bifásico (≥ 2,4) e do pickup de neutro com o curto fase-terra (≥ 4,0). O TCC não informa qual curto usa nesse critério. A verificação respeita o esquema escolhido: com seletividade lógica, o 50 do montante é tratado como bloqueado; com o bloqueio estendido ao 51, vale a 51 de retaguarda.
+O módulo `assets/js/core/coordination.js` percorre as cadeias de alcance máximo da Fig. 4.6 e, para cada par montante/jusante, calcula os tempos estáticos com falta trifásica e fase-terra em dois pontos: a barra do relé a jusante e o fim da zona dele. O par é classificado como descoordenado quando a margem é menor que a abertura do disjuntor, e como abaixo do critério quando a margem é menor que 0,4 s (barra x alimentador, Tab. 4.9) ou 0,3 s (ao longo do alimentador). A sensibilidade é verificada na primeira barra remota: múltiplo do pickup de fase com o curto bifásico (≥ 2,4) e do pickup de neutro com o curto fase-terra (≥ 4,0). O TCC não informa qual curto usa nesse critério. A verificação respeita o esquema escolhido: com seletividade lógica, o 50 do montante é tratado como bloqueado; com o bloqueio estendido ao 51, vale a 51 de retaguarda.
 
 ## 6. Simulador de eventos discretos
 
@@ -150,3 +150,14 @@ Itens do TCC que não foram implementados e o motivo. A lista foi feita conferin
 | Fluxo de carga iterativo e queda de tensão exata | o TCC também soma as correntes em módulo (seção 2.5.3) |
 
 O que o simulador reproduz do TCC: topologia final e recomposição da Fig. 4.3; Tabs. 4.1 a 4.8 e 4.13; critérios das Tabs. 4.9 a 4.12 como verificação; coordenogramas das Figs. 4.9 a 4.13; pontos críticos da seção 4.7.3; curvas da Tab. 2.1; lógicas de seletividade lógica, 50BF e qualidade da mensagem (Cap. 3); estados do religamento (Fig. 3.13); datasets da Tab. 5.1; todos os ensaios do Cap. 5 e dos Apêndices A a C; Anexos A e B.
+
+## 10. Interface: idiomas, unidades e exportação
+
+Estes recursos não mudam nenhum cálculo.
+
+- **Faltas base.** T1, T2, T5, T8, T12 e T16 ficam na barra do fim do trecho, que é o ponto da tabela de curtos do TCC e o mesmo usado pelo simulador da Equipe 2; o tipo e o regime são escolhidos na barra de controles.
+
+- **Tradução.** O código gera o texto em português. O módulo `assets/js/ui/i18n.js` observa o DOM e troca cada texto pela tradução: números, identificadores (21I7, T1, 1I+2T) e listas viram marcadores {0}, {1}; nomes que variam dentro da mesma frase (subestações e tipos de falta) são tratados como valores com tradução própria; parágrafos sem tradução inteira são traduzidos frase a frase. Os dicionários (`assets/js/i18n/*.js`) são gerados a partir de `tools/i18n/`, com a lista de modelos coletada nas telas do site e nas mensagens do motor. Português, inglês e espanhol cobrem todos os textos; alemão e chinês, os rótulos da interface e o tutorial guiado, com o inglês como reserva. Os dicionários só são baixados quando outro idioma é escolhido (no arquivo único eles vêm embutidos).
+- **Números e unidades.** O separador decimal segue o idioma (vírgula em português, espanhol e alemão; ponto em inglês e chinês). Comprimentos em m ou km podem ser mostrados em metros, quilômetros ou unidades inglesas (pés abaixo de 1 milha, milhas acima; polegadas nas cotas em mm). No modo automático, as unidades inglesas valem para o inglês. Impedâncias por quilômetro continuam em Ω/km, como nas tabelas do TCC.
+- **Ritmo da reprodução.** Didático: 0,25 s simulado por segundo nos transitórios, 6 s por segundo nos intervalos acima de 1,2 s e pausa de 0,45 s em cada evento, tudo multiplicado pela velocidade. Tempo real: 1 s simulado por segundo vezes a velocidade, sem pausas.
+- **Exportação.** CSV com separador ";" nos idiomas de vírgula decimal e "," nos demais, com BOM UTF-8 para abrir direto em planilhas. O .zip é gerado no navegador sem compressão (`assets/js/ui/zip.js`); as figuras saem em SVG com os estilos embutidos e em PNG com escala 2.

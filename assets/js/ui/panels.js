@@ -40,6 +40,8 @@
       toggle, box, legend);
   }
 
+  const noSim = (root) => root.append(el('p', { class: 'muted', text: 'Escolha ou insira uma falta para ver este resultado.' }));
+
   // ------------------------------------------------------------------ Falta
   function winTempos(app, root) {
     const res = app.result;
@@ -207,7 +209,7 @@
     const model = app.model;
     const chains = model.scn.coordination || [];
     const FIGS = [
-      ['path', 'Caminho da falta (estado atual da rede)'],
+      ['path', 'Caminho da falta (rede no instante da falta)'],
       ...(chains.length ? [['21I7', 'Alimentador 21I7 (AQ7)'], ['21I6', 'Alimentador 21I6 (AQ6)'], ['21I5', 'Alimentador 21I5 (AQ5)'], ['21I4', 'Alimentador 21I4 (AQ4)'], ['bus', 'Alimentador e proteção geral de barra (21I5 e 01Z2)']] : []),
     ];
     const fig = FIGS.some(([k]) => k === app.coordFig) ? app.coordFig : 'path';
@@ -534,7 +536,7 @@
       'NOBRE, F. W. de M. Estudo para a definição dos grupos de ajuste da proteção da rede de distribuição Aquiraz. TCC (Eng. Elétrica), UFC, 2013 (critério de recomposição pela maior carga restabelecida e grupos de ajuste por contingência, adotados no TCC).',
       'VIEIRA, R. B. Estudo das proteções para implantação no projeto piloto de redes inteligentes da Companhia Energética do Ceará em Aquiraz. TCC (Eng. Elétrica), UFC, 2015 (citado no TCC; confirmação qualitativa da recomposição).',
       'IEC 61850-5 e IEC 61850-8-1 (GOOSE); IEC 60255-151 (curvas de tempo inverso).',
-    ])), el('p', { class: 'small muted', text: 'Metodologia e validação detalhadas: pasta docs/ do repositório.' }));
+    ])), el('p', { class: 'small muted', text: 'Metodologia e validação detalhadas: pasta documentacao/ do repositório.' }));
   }
 
   // ------------------------------------------------------------------ Guia
@@ -665,7 +667,7 @@
 
     const steps = [];
     const ev0 = log[0];
-    if (ev0) steps.push({ title: lf ? 'Falta aplicada' : 'Evento', t: ev0.t, st: ['ocorreu', 'info'], body: el('p', { class: 'small', text: ev0.text }) });
+    if (ev0) root.append(el('p', { class: 'small muted pv-event', text: ev0.text }));
 
     const blocks = log.filter((e) => e.cat === 'goose' && / bloqueia /.test(e.text));
     const alerts = log.filter((e) => e.cat === 'alerta');
@@ -726,28 +728,24 @@
     // estado de cada etapa: concluída, atual ou pendente
     let cur = -1;
     steps.forEach((s, i) => { if (s.t == null || reached(app, s.t)) cur = i; });
-    root.append(el('ol', { class: 'stepper' }, steps.map((s, i) => {
+    root.append(el('div', { class: 'pv-steps' }, steps.map((s, i) => {
       const state = i < cur ? 'done' : i === cur ? 'current' : 'pending';
-      return el('li', { class: `st ${state}` },
-        el('span', { class: 'st-dot', 'aria-hidden': 'true', text: state === 'done' ? '✓' : String(i + 1) }),
-        el('div', { class: 'st-card' },
-          el('div', { class: 'st-head' }, el('b', { text: `${i + 1}. ${s.title}` }), pill(state === 'pending' ? 'aguardando' : s.st[0], state === 'pending' ? '' : s.st[1])),
-          state === 'pending' ? null : s.body));
+      return el('section', { class: `pv-step ${state}` },
+        el('div', { class: 'pv-step-head' }, el('b', { text: `${i + 1}. ${s.title}` }),
+          el('span', { class: `pv-st ${state === 'pending' ? '' : s.st[1]}`, text: state === 'pending' ? 'aguardando' : s.st[0] })),
+        s.body);
     })));
     root.append(el('p', { class: 'small muted', text: `Instante exibido: ${fmt.evt(app.pt)} · ${fmt.amp(snap.served)} supridos · ${fmt.amp(snap.unserved)} sem suprimento.` }));
 
     // ferramentas e registro completo
-    const ta = el('textarea', { hidden: true, rows: 4, style: { width: '100%' }, 'aria-label': 'CSV dos eventos' });
-    const copyBtn = el('button', { type: 'button', class: 'btn' }, 'Copiar CSV');
-    copyBtn.addEventListener('click', async () => {
-      const csv = ['t_s;categoria;dispositivo;descricao'].concat(res.log.map((e) => `${e.t.toFixed(6).replace('.', ',')};${e.cat};${e.dev || ''};"${e.text.replace(/"/g, "'")}"`)).join('\n');
-      const okc = await SH.ui.copyText(csv, ta);
-      copyBtn.textContent = okc ? 'CSV copiado' : 'Selecione e copie abaixo';
-    });
+    const busy = (btn, fn) => async () => { btn.disabled = true; try { await fn(); } catch (e) { console.error(e); } finally { btn.disabled = false; } };
+    const csvBtn = el('button', { type: 'button', class: 'btn', title: 'Resumo, correntes no ponto e eventos em uma planilha' }, 'Baixar CSV');
+    csvBtn.addEventListener('click', busy(csvBtn, () => exportCsv(app)));
+    const zipBtn = el('button', { type: 'button', class: 'btn', title: 'Tabelas, coordenogramas, diagrama de tempos e diagrama unifilar em um .zip' }, 'Resultados (.zip)');
+    zipBtn.addEventListener('click', busy(zipBtn, () => exportZip(app)));
     root.append(el('div', { class: 'row' },
-      el('button', { type: 'button', class: 'btn', 'aria-haspopup': 'dialog', onclick: () => app.openWin('tempos') }, 'Diagrama de tempos ↗'),
-      res.goose.length ? el('button', { type: 'button', class: 'btn', 'aria-haspopup': 'dialog', onclick: () => app.openWin('goose') }, `GOOSE (${res.goose.length}) ↗`) : null,
-      copyBtn), ta);
+      res.goose.length ? el('button', { type: 'button', class: 'btn', 'aria-haspopup': 'dialog', onclick: () => app.openWin('goose') }, `GOOSE (${res.goose.length}) ↗`) : null),
+      el('div', { class: 'row export-row', id: 'exportRow' }, el('span', { class: 'small muted', text: 'Exportar:' }), csvBtn, zipBtn));
     const det = el('details', { class: 'log-box', open: app.logOpen ? true : null });
     det.addEventListener('toggle', () => { app.logOpen = det.open; });
     const list = el('ol', { class: 'log', id: 'eventList' });
@@ -769,6 +767,160 @@
         el('label', { class: 'switch', for: 'logPick' }, hidePickup, 'Ocultar partidas')),
       list);
     root.append(det);
+  }
+
+  // ---------- Exportação dos resultados (CSV e .zip)
+  // O texto sai no idioma escolhido; o separador de colunas é ";" nos idiomas
+  // com vírgula decimal e "," nos demais, para abrir direto em planilhas.
+  function csvKit() {
+    const dec = SH.i18n ? SH.i18n.decimal : ',';
+    const sep = dec === ',' ? ';' : ',';
+    const T = (x) => (SH.i18n ? SH.i18n.t(x) : x);
+    const num = (v, d = 3) => (v == null || !isFinite(v) ? '' : Number(v).toFixed(d).replace('.', dec));
+    const cell = (c) => { const s = c == null ? '' : String(c); return s.includes(sep) || /["\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
+    const row = (arr) => arr.map(cell).join(sep);
+    const table = (head, rows) => '﻿' + [row(head.map(T)), ...rows.map(row)].join('\r\n') + '\r\n';
+    return { T, num, row, table };
+  }
+
+  function resultsData(app) {
+    const res = app.result;
+    const model = app.model;
+    const K = csvKit();
+    const { T, num } = K;
+    const lf = lastFault(app);
+    const fi = res.faultInfo;
+    const sp = lf && lf.spec;
+    const fr = sp ? SC.analyzeFault(model, N.analyze(model, lf.state), sp) : null;
+    const ground = sp && ['FT', 'FTm'].includes(sp.type);
+    const feeder = sp && sp.kind === 'segment' ? feederOf(app, sp.seg) : null;
+    const where = sp ? (sp.kind === 'segment' ? `Trecho ${model.segments[sp.seg].label || sp.seg} (${fmt.num((sp.x || 0) * 100, 0)}% do comprimento)` : `Barramento ${(model.nodes[sp.node] || {}).label || sp.node}`) : 'sem falta';
+    const fault0 = res.log.find((e) => e.cat === 'falta');
+    const temporary = fault0 ? /temporária/.test(fault0.text) : false;
+    const summary = [
+      ['Simulador', 'Aquiraz Self-Healing'],
+      ['Gerado em', new Date().toLocaleString(SH.i18n ? SH.i18n.LANGS[SH.i18n.lang].html : 'pt-BR')],
+      ['Esquema', res.test ? `ensaio: ${res.test.title}` : app.schemeLabel()],
+      ['Conjunto de ajustes', app.settingsSet === 'base' ? 'Ajustes do estudo (base)' : (model.scn.settingsSets[app.settingsSet] || {}).name],
+      ['Self-healing', app.options.sra ? 'ligado' : 'desligado'],
+    ];
+    if (sp) {
+      summary.push(['Tipo de falta', (SC.FAULT_TYPES[sp.type] || {}).label || sp.type], ['Regime', temporary ? 'temporária' : 'permanente'], ['Local', where]);
+      if (feeder) summary.push(['Alimentador', feeder.label]);
+      summary.push(['Resistência de falta (Ω)', num(sp.rf || 0, 1)]);
+    }
+    if (fi) summary.push(['Corrente de fase (A)', num(fi.phase, 1)], ['Corrente residual 3I0 (A)', num(fi.residual || 0, 1)], ['Alimentada por', fi.src && model.sources[fi.src] ? model.sources[fi.src].name : '-']);
+    const trips = res.log.filter((e) => e.cat === 'trip');
+    const first = trips.find((e) => e.el !== 'REMTRIP') || trips[0];
+    if (first) summary.push(['Primeiro trip', `${app.swLabel(first.dev)} (${EL_SHORT[first.el] || first.el})`], ['Tempo do primeiro trip (s)', num(first.t - (fault0 ? fault0.t : 0), 4)]);
+    const last = res.snaps[res.snaps.length - 1];
+    summary.push(['Carga sem suprimento ao final (A)', num(last.unserved, 1)], ['Carga suprida ao final (A)', num(last.served, 1)]);
+
+    const t0 = fault0 ? fault0.t : 0;
+    const events = res.log.filter((e) => !e.minor).map((e) => [num(e.t, 4), num(e.t - t0, 4), T(CAT_LABEL[e.cat] || e.cat), e.dev ? app.swLabel(e.dev) : '', T(e.text)]);
+    const icc = fr && fr.energized ? [['3F', fr.std.i3f], ['2F', fr.std.i2f], ['FT', fr.std.ift], ['FTm', fr.std.iftm]].map(([k, v]) => [k, num(v, 1), k === sp.type ? T('sim') : '']) : [];
+    const devs = sp ? pathDevices(app) : [];
+    const Iph = fi ? fi.phase : 0;
+    const Ir = fi ? fi.residual || 0 : 0;
+    const relays = devs.map((x) => {
+      const ph = x.group.phase || {};
+      const gd = x.group.ground || {};
+      const tp = PR.staticTime(x.group, Iph, 'phase', { Mmax: app.options.Mmax, inst: x.inst50 });
+      const tg = Ir > 0 ? PR.staticTime(x.group, Ir, 'ground', { Mmax: app.options.Mmax, inst: x.inst50 }) : { t: NaN };
+      const pick = res.log.find((e) => e.cat === 'partida' && e.dev === x.sw);
+      const trip = res.log.find((e) => e.cat === 'trip' && e.dev === x.sw);
+      return [x.label, cycleText(x.cfg, x.group), ph.curve || '', num(ph.dial, 2), num(ph.pickup, 1), num(ph.inst, 0), num((ph.instDelay || 0) * 1000, 0), num(gd.pickup, 1), num(gd.inst, 0),
+        num(ph.pickup ? Iph / ph.pickup : NaN, 2), num(tp.t * 1000, 1), num(tg.t * 1000, 1), T(pick ? 'sim' : 'não'), trip ? num(trip.t - t0, 4) : '', trip ? EL_SHORT[trip.el] || trip.el : ''];
+    });
+    const goose = res.goose.map((g) => [num(g.tSend, 4), app.swLabel(g.from), app.swLabel(g.to), g.dataset, g.value ? '1' : '0', T(g.lost ? 'perdida' : 'entregue'), g.lost ? '' : num((g.tRecv - g.tSend) * 1000, 1)]);
+    const segs = Object.values(model.segments).map((s) => {
+      const st = last.seg[s.id];
+      return [s.label || s.id, st ? model.sources[st.src].name : T('sem tensão'), num(st ? st.I : 0, 1), num(s.amp, 0), num(st ? (100 * st.I) / s.amp : 0, 1)];
+    });
+    const sra = res.log.filter((e) => e.cat === 'sra').map((e) => [num(e.t, 3), T(e.text)]);
+    return { K, summary: summary.map(([k, v]) => [T(k), T(v)]), events, icc, relays, goose, segs, sra, sp, fr, devs, ground, fi, last };
+  }
+
+  // Desenha um SVG fora da tela (os estilos calculados exigem que ele esteja na página)
+  function offscreen(build) {
+    const host = el('div', { style: { position: 'fixed', left: '-10000px', top: '0', width: '760px' }, 'aria-hidden': 'true' });
+    document.body.append(host);
+    try { build(host); const svgEl = host.querySelector('svg'); return svgEl ? { text: SH.ui.svgString(svgEl, getComputedStyle(document.documentElement).getPropertyValue('--panel').trim() || '#fff'), width: svgEl.viewBox.baseVal.width, height: svgEl.viewBox.baseVal.height } : null; } finally { host.remove(); }
+  }
+
+  const fileStamp = () => { const d = new Date(); const p = (n) => String(n).padStart(2, '0'); return `${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}`; };
+  const slug = (s) => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^\w.-]+/g, '-').replace(/-+/g, '-').replace(/^-|-$/g, '').toLowerCase();
+  function baseName(app) {
+    const lf = lastFault(app);
+    const sp = lf && lf.spec;
+    const what = app.result.test ? `ensaio-${app.result.test.id}` : sp ? `${sp.kind === 'segment' ? app.model.segments[sp.seg].label || sp.seg : sp.node}-${sp.type}` : 'manobra';
+    return `aquiraz-${slug(what)}-${fileStamp()}`;
+  }
+
+  /** CSV único da falta: resumo, correntes no ponto e eventos. */
+  function exportCsv(app) {
+    const D = resultsData(app);
+    const { T, row } = D.K;
+    const lines = ['﻿' + row([T('Resumo da falta')]), ...D.summary.map(row), ''];
+    if (D.icc.length) lines.push(row([T('Correntes de curto no ponto (A)')]), row([T('Tipo'), T('Corrente calculada (A)'), T('Simulada')]), ...D.icc.map(row), '');
+    lines.push(row([T('Eventos')]), row([T('t (s)'), T('t desde a falta (s)'), T('Categoria'), T('Dispositivo'), T('Descrição')]), ...D.events.map(row));
+    SH.ui.download(new Blob([lines.join('\r\n') + '\r\n'], { type: 'text/csv;charset=utf-8' }), `${baseName(app)}.csv`);
+  }
+
+  /** Pacote .zip com tabelas CSV, coordenogramas, diagrama de tempos, diagrama unifilar e resumo. */
+  async function exportZip(app) {
+    const D = resultsData(app);
+    const { T, table } = D.K;
+    const name = baseName(app);
+    const files = [];
+    const add = (n, data) => files.push({ name: `${name}/${n}`, data });
+    add(`${slug(T('resumo'))}.csv`, table(['Item', 'Valor'], D.summary));
+    add(`${slug(T('eventos'))}.csv`, table(['t (s)', 't desde a falta (s)', 'Categoria', 'Dispositivo', 'Descrição'], D.events));
+    if (D.icc.length) add(`${slug(T('curtos no ponto'))}.csv`, table(['Tipo', 'Corrente calculada (A)', 'Simulada'], D.icc));
+    if (D.relays.length) add(`${slug(T('reles do caminho'))}.csv`, table(['Relé', 'Ciclo', 'Curva', 'Dial', 'Pickup fase (A)', '50 fase (A)', 'Atraso do 50 (ms)', 'Pickup neutro (A)', '50N (A)', 'Múltiplo (fase)', 'Tempo fase (ms)', 'Tempo neutro (ms)', 'Partiu', 'Trip (s)', 'Elemento'], D.relays));
+    if (D.goose.length) add(`${slug(T('mensagens GOOSE'))}.csv`, table(['t (s)', 'De', 'Para', 'Dataset', 'Valor', 'Status', 'Latência (ms)'], D.goose));
+    if (D.sra.length) add(`${slug(T('recomposicao'))}.csv`, table(['t (s)', 'Descrição'], D.sra));
+    add(`${slug(T('trechos ao final'))}.csv`, table(['Trecho', 'Suprimento', 'Corrente (A)', 'Ampacidade (A)', 'Ocupação (%)'], D.segs));
+    // figuras
+    const svgs = [];
+    if (D.devs.length) {
+      ['phase', 'ground'].forEach((kind) => {
+        const s = offscreen((host) => SH.ui.charts.coordinogram(host, D.devs, { kind, faultI: kind === 'phase' ? D.fi.phase : D.fi.residual, Mmax: app.options.Mmax }));
+        if (s) svgs.push([`${slug(T(kind === 'phase' ? 'coordenograma fase' : 'coordenograma neutro'))}`, s]);
+      });
+    }
+    const swOf = {};
+    Object.values(app.model.switches).forEach((w) => { if (w.relay) swOf[w.relay] = w.id; });
+    const tim = offscreen((host) => SH.ui.charts.timing(host, app.result, { mode: 'transitorio', width: 700, label: (sw) => app.swLabel(sw), relayOfSw: (sw) => app.model.switches[sw] && app.model.switches[sw].relay, swOfRelay: (id) => swOf[id] }));
+    if (tim) svgs.push([slug(T('diagrama de tempos')), tim]);
+    // diagrama unifilar no fim da simulação
+    const prevT = app.pt;
+    const endT = D.last.t + 1e-6;
+    app.seek(endT);
+    const dg = document.getElementById('diagram');
+    const dgSvg = { text: SH.ui.svgString(dg), width: dg.viewBox.baseVal.width, height: dg.viewBox.baseVal.height };
+    app.seek(prevT);
+    svgs.push([slug(T('diagrama final')), dgSvg]);
+    for (const [n, s] of svgs) {
+      add(`${n}.svg`, s.text);
+      try { add(`${n}.png`, new Uint8Array(await (await SH.ui.svgToPng(s, { scale: 2 })).arrayBuffer())); } catch (e) { console.warn('PNG', n, e); }
+    }
+    add('resumo.json', JSON.stringify({
+      fault: D.sp || null, phaseCurrent: D.fi ? D.fi.phase : null, residualCurrent: D.fi ? D.fi.residual : null,
+      shortCircuit: D.fr && D.fr.energized ? { z1: D.fr.z1, z0: D.fr.z0, i3f: D.fr.std.i3f, i2f: D.fr.std.i2f, ift: D.fr.std.ift, iftm: D.fr.std.iftm } : null,
+      options: app.options, settingsSet: app.settingsSet,
+      log: app.result.log.map((e) => ({ t: e.t, cat: e.cat, dev: e.dev || null, text: e.text })),
+    }, null, 1));
+    const readme = [
+      T('Aquiraz Self-Healing: resultados da simulação'), '',
+      `${T('Arquivos')}:`,
+      ...files.map((f) => `- ${f.name.split('/')[1]}`),
+      '', T('Tabelas CSV abrem em planilhas; as figuras estão em SVG (vetorial) e PNG.'),
+      T('O diagrama unifilar mostra o fim da simulação. Os tempos são os do estudo (TCC de Rodrigues, 2015).'),
+      T('resumo.json traz os mesmos dados em formato para programas, com o texto original dos eventos.'),
+    ].join('\r\n');
+    files.unshift({ name: `${name}/${slug(T('leiame'))}.txt`, data: '﻿' + readme });
+    SH.ui.download(SH.ui.zip(files), `${name}.zip`);
   }
 
   // ---------- Informações da falta
@@ -796,56 +948,63 @@
     const feeder = sp.kind === 'segment' ? feederOf(app, sp.seg) : null;
     const ground = ['FT', 'FTm'].includes(sp.type);
     const Iflt = ground ? fi.residual : fi.phase;
-    root.append(icCard('Localização e tipo de defeito', icRows([
-      ['Tipo de falta', (SC.FAULT_TYPES[sp.type] || {}).label || sp.type, 'val'],
-      ['Local', sp.kind === 'segment' ? `Trecho ${model.segments[sp.seg].label || sp.seg} (${fmt.num((sp.x || 0) * 100, 0)}% do comprimento)` : `Barramento ${(model.nodes[sp.node] || {}).label || sp.node}`, 'val'],
-      feeder ? ['Alimentador', feeder.label, 'val'] : null,
-      sp.rf > 0 ? ['Resistência de falta', `${fmt.num(sp.rf, 0)} Ω`, 'val'] : null,
-      ['Corrente de curto', fmt.amp(Iflt), 'val strong'],
-      ['Alimentada por', fi.src && model.sources[fi.src] ? model.sources[fi.src].name : '-', 'val'],
-      ['Esquema', res.test ? 'configuração do ensaio' : app.schemeLabel(), 'val'],
-    ])));
-    if (fr && fr.energized) {
-      const types = [['3F', fr.std.i3f], ['2F', fr.std.i2f], ['FT', fr.std.ift], ['FTm', fr.std.iftm]];
-      root.append(icCard('Impedância de Thévenin no ponto da falta',
-        icRows([['Sequência positiva (Z1)', `${SH.complex.fmt(fr.z1)} pu`, 'val'], ['Sequência zero (Z0)', `${SH.complex.fmt(fr.z0)} pu`, 'val']]),
-        el('table', { class: 'ic-table' },
-          el('thead', {}, el('tr', {}, el('th', { class: 'l', text: 'Tipo' }), el('th', { text: 'Corrente calculada' }))),
-          el('tbody', {}, types.map(([k, v]) => el('tr', { class: k === sp.type ? 'hl' : '' }, el('td', { class: 'l', text: k }), el('td', { text: fmt.amp(v) })))))));
-    }
+    // valor do TCC quando a falta fica na barra do fim do trecho (como os casos do estudo)
+    const tab = model.scn.validation && model.scn.validation.tab47;
+    let tccRow = null;
+    if (tab && sp.kind === 'segment' && (sp.x || 0) >= 0.999) tccRow = tab.find((v) => (v.source || 'AQZ') === (fi.src || 'AQZ') && v.path[v.path.length - 1] === sp.seg);
+    const fault0 = res.log.find((e) => e.cat === 'falta');
+    const regime = fault0 && /temporária/.test(fault0.text) ? 'temporária' : 'permanente';
+    const where = sp.kind === 'segment' ? `Trecho ${model.segments[sp.seg].label || sp.seg} (${fmt.num((sp.x || 0) * 100, 0)}% do comprimento)` : `Barramento ${(model.nodes[sp.node] || {}).label || sp.node}`;
+    const types = fr && fr.energized ? [['3F', fr.std.i3f, 0], ['2F', fr.std.i2f, 1], ['FT', fr.std.ift, 2], ['FTm', fr.std.iftm, 3]] : [];
+    root.append(icCard('Resumo e impedâncias de Thévenin',
+      icRows([
+        ['Falta / regime', `${(SC.FAULT_TYPES[sp.type] || {}).label || sp.type} · ${regime}`, 'val'],
+        ['Ponto da falta', `${where}${feeder ? ` · alimentador ${feeder.label}` : ''}`, 'val'],
+        sp.rf > 0 ? ['Resistência de falta', `${fmt.num(sp.rf, 0)} Ω`, 'val'] : null,
+        ['Alimentada por', fi.src && model.sources[fi.src] ? model.sources[fi.src].name : '-', 'val'],
+        fr && fr.energized ? ['Thévenin Z1', `${SH.complex.fmt(fr.z1).replace(/\./g, ",")} pu`, 'val'] : null,
+        fr && fr.energized ? ['Thévenin Z0', `${SH.complex.fmt(fr.z0).replace(/\./g, ",")} pu`, 'val'] : null,
+      ]),
+      types.length ? el('table', { class: 'ic-table' },
+        el('thead', {}, el('tr', {}, el('th', { class: 'l', text: 'Tipo' }), el('th', { text: 'Calculado' }), tccRow ? el('th', { text: 'TCC' }) : null)),
+        el('tbody', {}, types.map(([k, v, i]) => el('tr', { class: k === sp.type ? 'hl' : '' }, el('td', { class: 'l', text: k }), el('td', { text: fmt.amp(v, 1) }),
+          tccRow ? el('td', { text: fmt.amp(tccRow.tcc[4 + i], 1) }) : null)))) : null,
+      tccRow ? null : el('p', { class: 'small muted', text: 'A coluna do TCC aparece quando a falta está na barra do fim do trecho, como nas faltas base.' })));
     // relé que atuou primeiro: ajustes e ponto de operação
     const trips = res.log.filter((e) => e.cat === 'trip');
     const first = trips.find((e) => e.el !== 'REMTRIP') || trips[0];
     const devs = pathDevices(app);
     const d = first && devs.find((x) => x.sw === first.dev);
+    let protRows = null;
     if (first && d) {
       const s = ground ? d.group.ground : d.group.phase;
       const st = PR.staticTime(d.group, Iflt, ground ? 'ground' : 'phase', { Mmax: app.options.Mmax, inst: d.inst50 });
       const curve = s && PR.CURVES[s.curve] ? PR.CURVES[s.curve].name : (s && s.curve) || '-';
-      root.append(icCard('Atuação e ajustes da proteção', icRows([
-        ['Relé', `${d.label} (SEL-751)`, 'val'],
-        ['Elemento que atuou', EL_NAME[first.el] || first.el, 'val'],
-        s ? [`Curva / dial (${ground ? '51N' : '51'})`, `${curve} · TD = ${fmt.num(s.dial, 2)}`, 'val'] : null,
-        s ? ['Pickup / múltiplo', `${fmt.amp(s.pickup, s.pickup % 1 ? 1 : 0)} · M = ${fmt.num(Iflt / s.pickup, 2)}`, 'val'] : null,
+      const brk = (app.options.breakerTime || 0.05) * 1000;
+      protRows = icRows([
+        ['IED / curva', `${d.label} (SEL-751) · ${curve}${s ? ` (TD = ${fmt.num(s.dial, 2)})` : ''}`, 'val'],
+        s ? ['Pickup (Ip)', `${fmt.amp(s.pickup, s.pickup % 1 ? 1 : 0)} (M = ${fmt.num(Iflt / s.pickup, 2)} × Ip)`, 'val'] : null,
         s && s.inst > 0 ? [`Instantâneo (${ground ? '50N' : '50'})`, `${fmt.amp(s.inst, 0)} · atraso ${fmt.ms((s.instDelay || 0) * 1000, 0)}${d.inst50 ? '' : ' (bloqueado)'}`, 'val'] : null,
-        ['Tempo de atuação', `${tSince(app, first.t)}${isFinite(st.t) ? ` (curva: ${fmt.ms(st.t * 1000, 0)})` : ''}`, 'val strong'],
-        ['Ciclo de religamento (79)', `${cycleText(d.cfg, d.group)} · tempo morto ${deadText(d.cfg, d.group)}`, 'val'],
-      ])));
+        ['Ciclo (79)', `${cycleText(d.cfg, d.group)} (tempo morto ${deadText(d.cfg, d.group)})`, 'val'],
+        ['Elemento que atuou', EL_NAME[first.el] || first.el, 'val'],
+        ['Tempo total', isFinite(st.t) ? `${fmt.ms(st.t * 1000 + brk, 1)} (${fmt.ms(st.t * 1000, 1)} relé + ${fmt.ms(brk, 0)} disj.)` : tSince(app, first.t), 'val strong'],
+      ]);
     }
     // curva do relé atuante ou coordenograma do caminho
     const mode = app.curveMode || 'relay';
     const kind = app.chartKind || (ground ? 'ground' : 'phase');
     const chart = el('div', { class: 'chart' });
     const list = mode === 'relay' && d ? [d] : devs;
-    const box = icCard('Curva tempo × corrente',
+    const box = icCard('Proteção e curva tempo × corrente', protRows,
       el('div', { class: 'row' },
         el('div', { class: 'seg-toggle', role: 'group', 'aria-label': 'Curvas exibidas' },
           el('button', { type: 'button', 'aria-pressed': mode === 'relay' ? 'true' : 'false', onclick: () => { app.curveMode = 'relay'; app.renderPanel(); } }, 'Relé que atuou'),
           el('button', { type: 'button', 'aria-pressed': mode === 'path' ? 'true' : 'false', onclick: () => { app.curveMode = 'path'; app.renderPanel(); } }, 'Caminho completo')),
         el('div', { class: 'seg-toggle', role: 'group', 'aria-label': 'Grandeza' },
           el('button', { type: 'button', 'aria-pressed': kind === 'phase' ? 'true' : 'false', onclick: () => { app.chartKind = 'phase'; app.renderPanel(); } }, 'Fase'),
-          el('button', { type: 'button', 'aria-pressed': kind === 'ground' ? 'true' : 'false', onclick: () => { app.chartKind = 'ground'; app.renderPanel(); } }, 'Neutro'))),
-      chart, list.length ? coordLegend(list) : null);
+          el('button', { type: 'button', 'aria-pressed': kind === 'ground' ? 'true' : 'false', onclick: () => { app.chartKind = 'ground'; app.renderPanel(); } }, 'Neutro')),
+        el('button', { type: 'button', class: 'btn icon', title: 'Ampliar o coordenograma (fase e neutro)', 'aria-label': 'Ampliar o coordenograma', 'aria-haspopup': 'dialog', onclick: () => { app.coordFig = 'path'; app.openWin('coord'); } }, '⤢')),
+      chart, list.length ? coordLegend(list) : null, el('p', { class: 'small muted', text: 'Passe o mouse sobre o gráfico para ler o tempo de cada curva.' }));
     root.append(box);
     if (list.length) SH.ui.charts.coordinogram(chart, list, { kind, faultI: kind === 'phase' ? fi.phase : fi.residual, Mmax: app.options.Mmax });
     else chart.append(el('p', { class: 'muted small', text: 'Nenhum relé energizado no caminho.' }));
@@ -1087,53 +1246,36 @@
     const occ = st ? (100 * I) / s.amp : 0;
     root.append(el('div', { class: 'row' }, el('h2', { class: 'ic-title', text: `Trecho ${s.label || s.id}` }),
       st ? el('span', { class: 'chip', style: { color: `var(--src-${model.sources[st.src].color})`, borderColor: 'currentColor' }, text: model.sources[st.src].name }) : el('span', { class: 'chip warn', text: 'sem tensão' })));
-    root.append(icCard('Identificação e topologia', icRows([
-      ['Identificador', `Trecho ${s.label || s.id}`, 'val'],
-      ['Alimentador', feeder ? feeder.label : '-', 'val'],
-      ['Suprimento normal', infoN.energized ? model.sources[infoN.src].name : '-', 'val'],
-      ['Socorro interligado', ties.join('; ') || '-', 'val'],
+    const res0 = app.result;
+    const sraDone = res0 && !res0.idle ? res0.log.filter((e) => e.cat === 'sra' && e.dev) : [];
+    const cableTxt = (s.cable || []).map(([c, L]) => `${scn.cables[c] ? scn.cables[c].name : c}${s.cable.length > 1 ? ` (${fmt.num(L, 0)} m)` : ''}`).join(' + ') || '-';
+    root.append(icCard('Dados elétricos e topologia', icRows([
+      ['Trecho / alimentador', `${s.label || s.id} · ${feeder ? feeder.label : '-'}`, 'val'],
+      ['Suprimento', `${infoN.energized ? model.sources[infoN.src].name : '-'}${ties.length ? ` · socorro: ${ties.map((t) => t.split(' → ')[1]).join(', ')}` : ''}`, 'val'],
       ['Suprimento agora', st ? model.sources[st.src].name : 'sem tensão', st ? 'val' : 'val bad'],
-    ])));
-    root.append(icCard('Condutor e carregamento', icRows([
-      ['Extensão do trecho', len ? `${fmt.num(len, 0)} m` : 'não informada', 'val'],
-      ['Tipo de condutor', (s.cable || []).map(([c, L]) => `${scn.cables[c] ? scn.cables[c].name : c}${s.cable.length > 1 ? ` (${fmt.num(L, 0)} m)` : ''}`).join(' + ') || '-', 'val'],
-      ['Capacidade térmica', fmt.amp(s.amp), 'val'],
+      ['Extensão / cabo', `${len ? `${fmt.num(len, 0)} m` : '-'} · ${cableTxt}`, 'val'],
+      ['Carregamento', st ? `${fmt.amp(I)} / ${fmt.amp(s.amp)} (${fmt.num(occ, 1)}% · ${fmt.amp(s.amp - I)} livres)` : `0 A / ${fmt.amp(s.amp)}`, st ? (occ > 100 ? 'val bad' : occ > 80 ? 'val warnv' : 'val okv') : 'val'],
       ['Carga pesada', fmt.amp(s.load, s.load % 1 ? 1 : 0), 'val'],
-      ['Corrente agora', st ? `${fmt.amp(I)} (${fmt.num(occ, 1)}% de ocupação)` : '-', 'val'],
-      ['Margem operacional', st ? `${fmt.amp(s.amp - I)} livres (${occ > 100 ? 'SOBRECARGA' : occ > 80 ? 'ATENÇÃO' : 'OK'})` : '-', st ? (occ > 100 ? 'val bad' : occ > 80 ? 'val warnv' : 'val okv') : 'val'],
+      ['Impedância Z1', `${SH.complex.fmt(s.z1).replace(/\./g, ",")} pu`, 'val'],
+      ['Impedância Z0', `${SH.complex.fmt(s.z0).replace(/\./g, ",")} pu`, 'val'],
+      ['Chaves que isolam', bounding.join(', ') || '-', 'val'],
+      ['Chave de socorro', ties.map((t) => t.split(' → ')[0]).join(', ') || '-', 'val'],
+      sraDone.length ? ['Manobras nesta simulação', sraDone.map((e) => `${/^Abrir/.test(e.text) ? 'abre' : 'fecha'} ${app.swLabel(e.dev)}`).join(', '), 'val'] : null,
     ])));
     // estruturas dos cabos do trecho
     const kinds = [...new Set((s.cable || []).map(([c]) => structOfCable(c)))];
     kinds.forEach((k) => {
       const S = STRUCT[k];
-      root.append(icCard('Geometria e arranjo dos condutores',
-        el('div', { class: 'row' }, pill(S.name), pill(`DMG = ${fmt.num(dmg(k), k === 'n1' ? 2 : 3)} m`), pill(S.net)),
+      root.append(icCard('Geometria dos condutores',
         structurePlate(k),
-        el('details', { class: 'struct-orig' }, el('summary', { class: 'small', text: 'Figura original do TCC' }), structureFig(k)),
         icRows([
-          ['Estrutura', S.name, 'val'],
+          ['Estrutura', `${S.name} · ${S.net.toLowerCase()}`, 'val'],
           ['Espaçamento entre fases', S.d.map(([n, v]) => `${n} = ${fmt.num(v, k === 'n1' ? 2 : 3)} m`).join(' · '), 'val'],
           ['Distância média geométrica', `DMG = ∛(Dab·Dbc·Dac) = ${fmt.num(dmg(k), 4)} m`, 'val'],
         ]),
+        el('details', { class: 'struct-orig' }, el('summary', { class: 'small', text: 'Figura original do TCC' }), structureFig(k)),
         el('p', { class: 'small muted', text: k === 'n1' ? 'O TCC adotou a cruzeta N1 para calcular as impedâncias de todos os cabos nus, por ser a estrutura predominante nessa rede rural. Os isoladores ficam a 900 mm à esquerda do poste e a 300 mm e 900 mm à direita.' : 'Fases nos berços laterais e no inferior; o gancho de cima prende o mensageiro. Dbc igual a Dac pela simetria do espaçador.' })));
     });
-    const perKm = (s.cable || []).map(([c]) => c).filter((c, i, a) => a.indexOf(c) === i).map((c) => {
-      const k = scn.cables[c];
-      return k ? [`${k.name} (por km)`, `Z1 = ${fmt.num(k.r1, 4)} + j${fmt.num(k.x1, 4)} Ω · Z0 = ${fmt.num(k.r0, 4)} + j${fmt.num(k.x0, 4)} Ω`, 'val'] : null;
-    });
-    root.append(icCard('Impedâncias próprias do trecho', icRows([
-      ['Sequência positiva (Z1)', `${SH.complex.fmt(s.z1)} pu`, 'val'],
-      ['Sequência zero (Z0)', `${SH.complex.fmt(s.z0)} pu`, 'val'],
-      ...perKm,
-    ]), el('p', { class: 'small muted', text: 'Base 100 MVA, 13,8 kV.' })));
-    const res = app.result;
-    const sra = res && !res.idle ? res.log.filter((e) => e.cat === 'sra' && e.dev) : [];
-    root.append(icCard('Manobra e automação (FLISR)', icRows([
-      ['Disjuntor de saída', feeder ? feeder.label : '-', 'val'],
-      ['Chaves que isolam o trecho', bounding.join(', ') || '-', 'val'],
-      ['Chave de socorro', ties.map((t) => t.split(' → ')[0]).join(', ') || '-', 'val'],
-      sra.length ? ['Manobras nesta simulação', sra.map((e) => `${/^Abrir/.test(e.text) ? 'abre' : 'fecha'} ${app.swLabel(e.dev)}`).join(', '), 'val'] : null,
-    ])));
     root.append(el('button', { type: 'button', class: 'btn', style: { alignSelf: 'flex-start' }, 'aria-haspopup': 'dialog', onclick: () => app.openWin('carga') }, 'Carregamento de todos os trechos ↗'));
   }
 
@@ -1179,8 +1321,8 @@
     root.append(el('div', { class: 'row' }, el('h2', { class: 'ic-title', text: n.label }), el('span', { class: `chip ${on ? 'ok' : 'crit'}`, text: on ? 'em serviço' : 'fora de serviço' })));
     if (src) {
       root.append(icCard('Equivalente da subestação', icRows([
-        ['Z1 equivalente', `${SH.complex.fmt(src.z1)} pu`, 'val'],
-        ['Z0 equivalente', `${SH.complex.fmt(src.z0)} pu`, 'val'],
+        ['Z1 equivalente', `${SH.complex.fmt(src.z1).replace(/\./g, ",")} pu`, 'val'],
+        ['Z0 equivalente', `${SH.complex.fmt(src.z0).replace(/\./g, ",")} pu`, 'val'],
         ['Icc 3F na barra', fmt.amp(SC.currents(app.model, src.z1, src.z0).i3f), 'val strong'],
       ])));
     }
@@ -1191,7 +1333,7 @@
   function pageHead(app, title, sub) {
     return el('div', { class: 'page-head' },
       el('div', {}, el('h2', { text: title }), sub ? el('p', { class: 'small muted', text: sub }) : null),
-      el('button', { type: 'button', class: 'btn primary', onclick: () => app.setMode('base') }, 'Voltar ao diagrama'));
+      el('button', { type: 'button', class: 'btn primary', onclick: () => app.setMode(app.lastMain) }, 'Voltar ao diagrama'));
   }
 
   function pageConfig(app, root) {
@@ -1226,6 +1368,22 @@
         app.settingsSet !== 'base' && sets[app.settingsSet] ? el('div', { class: 'callout warn', text: sets[app.settingsSet].note } ) : null,
         el('button', { type: 'button', class: 'btn', style: { alignSelf: 'flex-start' }, 'aria-haspopup': 'dialog', onclick: () => app.openWin('ajustes') }, 'Tabela de ajustes ↗'));
     }
+    // idioma, aparência e reprodução
+    const seg = (label, key, opts) => el('div', { class: 'stack-s' }, el('span', { class: 'small', text: label }),
+      el('div', { class: 'seg-toggle wrap', role: 'group', 'aria-label': label }, opts.map(([v, t, attrs]) => el('button', Object.assign({
+        type: 'button', 'aria-pressed': app.prefs[key] === v ? 'true' : 'false', onclick: () => app.setPref(key, v),
+      }, attrs || {}), t))));
+    card('Idioma e aparência',
+      seg('Idioma', 'lang', [['pt', 'Português', { translate: 'no' }], ['en', 'English', { translate: 'no' }], ['es', 'Español', { translate: 'no' }], ['de', 'Deutsch', { translate: 'no' }], ['zh', '中文', { translate: 'no' }]]),
+      seg('Unidades de comprimento', 'units', [['auto', 'Automático'], ['m', 'Metros'], ['km', 'Quilômetros'], ['imp', 'Inglesas (ft, mi)']]),
+      el('p', { class: 'small muted', text: 'Automático: unidades inglesas em inglês e as do estudo nos demais idiomas.' }),
+      seg('Fonte da interface', 'uiFont', [['sm', 'Pequena'], ['md', 'Média'], ['lg', 'Grande']]),
+      seg('Fonte dos diagramas e gráficos', 'dgFont', [['sm', 'Pequena'], ['md', 'Média'], ['lg', 'Grande']]));
+    card('Reprodução',
+      seg('Ritmo da animação', 'timing', [['didactic', 'Didático'], ['real', 'Tempo real']]),
+      el('p', { class: 'small muted', text: app.prefs.timing === 'real'
+        ? 'Tempo real: a animação corre no tempo do estudo (1x = 1 s por segundo). A proteção atua em milissegundos e os tempos mortos duram os 10 s reais.'
+        : 'Didático: câmera lenta nos milissegundos da proteção, avanço rápido nos tempos mortos e pausa curta em cada evento. Os tempos mostrados são sempre os do estudo.' }));
     // IEC 61850
     const iec = card('Funções IEC 61850 (GOOSE)');
     iecControls(app, iec);
@@ -1341,7 +1499,7 @@
       el('button', { type: 'button', class: 'btn primary', disabled: idx === T.length - 1 ? true : null, onclick: () => go(idx + 1) }, 'Próximo tópico →')));
     root.append(el('div', { class: 'page-head' },
       el('div', {}, el('h2', { text: 'Tutoriais' }), el('p', { class: 'small muted', text: 'Como a rede, a proteção e o self-healing funcionam, e como usar o simulador.' })),
-      el('button', { type: 'button', class: 'btn primary', onclick: () => app.setMode('base') }, 'Voltar ao diagrama')),
+      el('button', { type: 'button', class: 'btn primary', onclick: () => app.setMode(app.lastMain) }, 'Voltar ao diagrama')),
     el('div', { class: 'tut' }, nav, art));
   }
 
@@ -1365,5 +1523,5 @@
   };
 
   const INFO = { passos: infoPassos, falta: infoFalta, trecho: infoTrecho };
-  SH.ui.panels = { WINDOWS, INFO_TABS, INFO, pageConfig, pageTutorial };
+  SH.ui.panels = { WINDOWS, INFO_TABS, INFO, pageConfig, pageTutorial, exportCsv, exportZip };
 })(typeof window !== 'undefined' ? window : globalThis);

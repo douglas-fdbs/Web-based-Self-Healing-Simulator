@@ -62,7 +62,7 @@
       const low = Object.entries(flows.volt).filter(([, v]) => v < vmin);
       if (low.length) {
         const worst = low.reduce((a, b) => (a[1] < b[1] ? a : b));
-        reasons.push(`tensão mínima de ${worst[1].toFixed(3)} pu abaixo de ${vmin} pu`);
+        reasons.push(`tensão mínima de ${worst[1].toFixed(3).replace('.', ',')} pu abaixo de ${String(vmin).replace('.', ',')} pu`);
       }
     }
     return { ok: reasons.length === 0, reasons, topo, flows, served: flows.served, minMargin };
